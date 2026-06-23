@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+use packages\page\src\models\Page;
+use yii\helpers\Html;
+use yii\helpers\ArrayHelper;
+use yii\widgets\ActiveForm;
+
+/** @var Page $model */
+/** @var array $templates */
+
+$this->title = 'Create Page';
+$this->params['breadcrumbs'][] = ['label' => 'Pages', 'url' => ['index']];
+$this->params['breadcrumbs'][] = $this->title;
+?>
+<div class="page-create">
+    <h1><?= Html::encode($this->title) ?></h1>
+
+    <div class="page-form">
+        <?php $form = ActiveForm::begin(); ?>
+
+        <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+
+        <?= $form->field($model, 'slug')->textInput(['maxlength' => true]) ?>
+
+        <?= $form->field($model, 'template_id')->dropDownList(
+            ArrayHelper::map($templates, 'id', 'name'),
+            ['prompt' => 'No Template']
+        ) ?>
+
+        <?= $form->field($model, 'status')->dropDownList([
+            Page::STATUS_DRAFT => 'Draft',
+            Page::STATUS_PUBLISHED => 'Published',
+            Page::STATUS_ARCHIVED => 'Archived',
+        ]) ?>
+
+        <?= $form->field($model, 'content')->textarea(['rows' => 15]) ?>
+
+        <div class="form-group">
+            <?= Html::submitButton('Create', ['class' => 'btn btn-success']) ?>
+        </div>
+
+        <?php ActiveForm::end(); ?>
+    </div>
+</div>
