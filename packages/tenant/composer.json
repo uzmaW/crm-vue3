@@ -1,0 +1,14 @@
+{
+    "name": "piaic/yii2-tenant",
+    "description": "Multi-tenancy package for Yii2",
+    "type": "yii2-extension",
+    "require": {
+        "php": ">=8.2",
+        "yiisoft/yii2": "~2.0.54"
+    },
+    "autoload": {
+        "psr-4": {
+            "packages\\tenant\\src\\": "src/"
+        }
+    }
+}
