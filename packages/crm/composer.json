@@ -1,0 +1,14 @@
+{
+    "name": "piaic/yii2-crm",
+    "description": "CRM package for contact, company, and deal management",
+    "type": "yii2-extension",
+    "require": {
+        "php": ">=8.2",
+        "yiisoft/yii2": "~2.0.54"
+    },
+    "autoload": {
+        "psr-4": {
+            "packages\\crm\\src\\": "src/"
+        }
+    }
+}
