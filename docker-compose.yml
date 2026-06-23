@@ -25,6 +25,19 @@ services:
       - ~/.composer-docker/cache:/root/.composer/cache:delegated
       - ./:/app
 
+  embedding-server:
+    build: packages/rag-chatbot/embedding-server
+    ports:
+      - 8080:8080
+    volumes:
+      - embedding-models:/root/.cache/torch/sentence_transformers
+    environment:
+      - MODEL_NAME=all-MiniLM-L6-v2
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
   mysql:
     image: mysql:8.0
     environment:
@@ -41,3 +54,7 @@ services:
   #    - POSTGRES_DB=yii2advanced
   #    - POSTGRES_USER=yii2advanced
   #    - POSTGRES_PASSWORD=secret
+
+volumes:
+  embedding-models:
+    driver: local
