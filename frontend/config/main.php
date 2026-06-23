@@ -6,14 +6,22 @@ $params = array_merge(
     require __DIR__ . '/../../common/config/params.php',
     require __DIR__ . '/../../common/config/params-local.php',
     require __DIR__ . '/params.php',
-    require __DIR__ . '/params-local.php',
+    require __DIR__ . '/params-local.php'
 );
 
 return [
     'id' => 'app-frontend',
     'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log'],
+    'bootstrap' => ['log', 'tenant'],
     'controllerNamespace' => 'frontend\controllers',
+    'modules' => [
+        'page' => [
+            'class' => \packages\page\src\PageModule::class,
+        ],
+        'face' => [
+            'class' => \packages\face\src\FaceModule::class,
+        ],
+    ],
     'components' => [
         'request' => [
             'csrfParam' => '_csrf-frontend',
@@ -24,7 +32,6 @@ return [
             'identityCookie' => ['name' => '_identity-frontend', 'httpOnly' => true],
         ],
         'session' => [
-            // this is the name of the session cookie used for login on the frontend
             'name' => 'advanced-frontend',
         ],
         'log' => [
@@ -38,6 +45,22 @@ return [
         ],
         'errorHandler' => [
             'errorAction' => 'site/error',
+        ],
+        'tenantContext' => [
+            'class' => \packages\tenant\src\TenantContext::class,
+        ],
+        'storageManager' => [
+            'class' => \packages\upload\src\services\StorageManager::class,
+            'diskConfigs' => [
+                'local' => [
+                    'driver' => 'local',
+                    'root' => dirname(__DIR__) . '/web/uploads',
+                    'base_url' => '/uploads',
+                ],
+            ],
+        ],
+        'uploadHandler' => [
+            'class' => \packages\upload\src\services\UploadHandler::class,
         ],
         /*
         'urlManager' => [

@@ -22,7 +22,13 @@ return [
         'fixture' => [
             'class' => \yii\console\controllers\FixtureController::class,
             'namespace' => 'common\fixtures',
-          ],
+        ],
+        'tenant' => [
+            'class' => \packages\tenant\src\console\TenantController::class,
+        ],
+        'rt' => [
+            'class' => \packages\realtime\src\console\RtcController::class,
+        ],
     ],
     'components' => [
         'log' => [
@@ -32,6 +38,12 @@ return [
                     'levels' => ['error', 'warning'],
                 ],
             ],
+        ],
+        'tenantContext' => [
+            'class' => \packages\tenant\src\TenantContext::class,
+        ],
+        'tenantService' => [
+            'class' => \packages\tenant\src\services\TenantService::class,
         ],
     ],
     'params' => $params,
