@@ -4,255 +4,620 @@
         <source media="(prefers-color-scheme: light)" srcset="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg">
         <img src="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg" alt="Yii Framework" height="100">
     </picture>
-    <h1 align="center">Yii 2 Advanced Project Template</h1>
+    <h1 align="center">Yii 2 Advanced Application</h1>
+    <h3 align="center">Multi-Package Architecture with AI, CRM, RAG Search & More</h3>
     <br>
 </p>
 
-Yii 2 Advanced Project Template is a skeleton [Yii 2](https://www.yiiframework.com/) application best for
-developing complex Web applications with multiple tiers.
+---
 
-The template includes three tiers: front end, back end, and console, each of which
-is a separate Yii application.
+## Features Overview
 
-The template is designed to work in a team development environment. It supports
-deploying the application in different environments.
+| Package | Description | Status |
+|---------|-------------|--------|
+| **Tenant** | Multi-tenancy with shared DB | Working |
+| **Upload** | File upload (Local + S3) | Working |
+| **Page** | CMS page management | Working |
+| **CRM** | Contacts, Companies, Deals, Pipeline | Working |
+| **Real-Time** | WebSocket server (Ratchet) | Working |
+| **AI Agents** | OpenAI + Ollama integration | Working |
+| **Face Detection** | PHP-OpenCV + Azure + Rekognition | Working |
+| **RAG Chatbot** | Domain-specific chatbot | Working |
+| **AI Chat** | General AI chat | Working |
+| **Hybrid Search** | Vector + Fulltext search | Working |
 
-Documentation is at [docs/guide/README.md](docs/guide/README.md).
+---
 
-[![Latest Stable Version](https://img.shields.io/packagist/v/yiisoft/yii2-app-advanced.svg?style=for-the-badge&label=Stable&logo=packagist)](https://packagist.org/packages/yiisoft/yii2-app-advanced)
-[![Total Downloads](https://img.shields.io/packagist/dt/yiisoft/yii2-app-advanced.svg?style=for-the-badge&label=Downloads)](https://packagist.org/packages/yiisoft/yii2-app-advanced)
-[![build](https://img.shields.io/github/actions/workflow/status/yiisoft/yii2-app-advanced/build.yml?style=for-the-badge&logo=github&label=Build)](https://github.com/yiisoft/yii2-app-advanced/actions?query=workflow%3Abuild)
-[![Static Analysis](https://img.shields.io/github/actions/workflow/status/yiisoft/yii2-app-advanced/static.yml?style=for-the-badge&label=Static)](https://github.com/yiisoft/yii2-app-advanced/actions/workflows/static.yml)
+## Quick Start
 
-## Docker
+### Prerequisites
 
-[![Apache](https://img.shields.io/github/actions/workflow/status/yiisoft/yii2-app-advanced/docker.yml?style=for-the-badge&logo=apache&label=Apache)](https://github.com/yiisoft/yii2-app-advanced/actions/workflows/docker.yml)
+- PHP 8.2+
+- MySQL 8.0+
+- Composer
+- Docker (optional)
 
-REQUIREMENTS
-------------
-
-> [!IMPORTANT]
-> - The minimum required [PHP](https://www.php.net/) version of Yii is PHP `8.2`.
-
-## Install via Composer
-
-If you do not have [Composer](https://getcomposer.org/), you may install it by following the instructions
-at [getcomposer.org](https://getcomposer.org/doc/00-intro.md#installation-nix).
-
-You can then install this project template using the following commands:
+### Installation
 
 ```bash
-composer create-project --prefer-dist yiisoft/yii2-app-advanced advanced
-cd advanced
+# Clone the repository
+git clone <repository-url>
+cd yii2
+
+# Install PHP dependencies
+composer update
+
+# Initialize for development
+php init --env=Development --overwrite=All
+
+# Run migrations
+php yii migrate
+
+# Start development server
+php yii serve --port=8080
 ```
+
+### Docker Installation (Recommended)
+
+```bash
+# Start all services
+docker-compose up -d
+
+# Access the application
+# Frontend: http://localhost:20080
+# Backend:  http://localhost:21080
+# WebSocket: ws://localhost:20081
+# Embedding Server: http://localhost:8080
+```
+
+---
+
+## Package Details
+
+### 1. Tenant Package (Multi-Tenancy)
+
+Shared database multi-tenancy with `tenant_id` on every table.
+
+```php
+use packages\tenant\src\models\Tenant;
+use packages\tenant\src\TenantContext;
+
+// Get current tenant
+$tenant = Yii::$app->get('tenantContext')->getTenant();
+
+// Auto-filter by tenant
+$contacts = Contact::find()->where(['tenant_id' => $tenant->id])->all();
+```
+
+**Console Commands:**
+```bash
+php yii tenant/create --name="Company" --domain="company.example.com" --slug="company"
+php yii tenant/list
+```
+
+---
+
+### 2. Upload Package (File Storage)
+
+Local and S3 storage with Flysystem.
+
+```php
+use packages\upload\src\services\StorageManager;
+use packages\upload\src\services\UploadHandler;
+
+// Upload file
+$handler = Yii::$app->get('uploadHandler');
+$media = $handler->upload($uploadedFile);
+
+// Get URL
+$url = $media->getUrl();
+
+// Use S3
+$storage = Yii::$app->get('storageManager')->disk('s3');
+$storage->putContents('hello.txt', 'path/to/file.txt');
+```
+
+---
+
+### 3. Page Package (CMS)
+
+Page management with templates and blocks.
+
+```php
+use packages\page\src\services\PageService;
+
+$service = new PageService();
+
+// Create page
+$page = $service->create([
+    'title' => 'About Us',
+    'slug' => 'about',
+    'content' => '<p>We are awesome</p>',
+    'status' => 'published',
+]);
+
+// Render with blocks
+$html = $service->render($page);
+```
+
+---
+
+### 4. CRM Package
+
+Full CRM with contacts, companies, deals, and pipeline.
+
+```php
+use packages\crm\src\services\CrmService;
+
+$crm = new CrmService();
+
+// Create contact
+$contact = $crm->createContact([
+    'first_name' => 'John',
+    'last_name' => 'Doe',
+    'email' => 'john@example.com',
+]);
+
+// Create deal
+$deal = $crm->createDeal([
+    'title' => 'Big Deal',
+    'amount' => 50000,
+    'pipeline_id' => 1,
+    'stage_id' => 1,
+]);
+
+// Get stats
+$stats = $crm->getDashboardStats($tenantId);
+```
+
+**Routes:**
+- `/crm/contact/index` - Contacts list
+- `/crm/company/index` - Companies list
+- `/crm/deal/index` - Deals list
+- `/crm/dashboard/index` - Dashboard
+
+---
+
+### 5. Real-Time Package (WebSocket)
+
+Ratchet-based WebSocket server.
+
+```javascript
+// Client-side JavaScript
+const ws = new WebSocket('ws://localhost:20081');
+
+ws.onopen = () => {
+    ws.send(JSON.stringify({
+        event: 'subscribe',
+        channel: 'notifications'
+    }));
+};
+
+ws.onmessage = (msg) => {
+    const data = JSON.parse(msg.data);
+    console.log(data);
+};
+```
+
+**Console Command:**
+```bash
+php yii rt/serve --host=0.0.0.0 --port=20081
+```
+
+---
+
+### 6. AI Agents Package
+
+Multi-provider AI integration (OpenAI + Ollama).
+
+```php
+use packages\ai\src\services\ConversationService;
+use packages\ai\src\services\AiProviderFactory;
+
+// Create provider
+$provider = AiProviderFactory::create('openai', [
+    'api_key' => $_ENV['OPENAI_API_KEY'],
+    'model' => 'gpt-4',
+]);
+
+// Or use Ollama (local)
+$provider = AiProviderFactory::create('ollama', [
+    'base_url' => 'http://localhost:11434',
+    'model' => 'llama3',
+]);
+
+// Chat
+$response = $provider->chat([
+    ['role' => 'system', 'content' => 'You are helpful.'],
+    ['role' => 'user', 'content' => 'What is PHP?'],
+]);
+```
+
+**Routes:**
+- `/ai/agent/index` - List agents
+- `/ai/agent/chat?id=1` - Chat with agent
+
+---
+
+### 7. Face Detection Package
+
+Multiple detection backends.
+
+```php
+use packages\face\src\services\FaceDetectorFactory;
+use packages\face\src\services\FaceMatcher;
+
+// Create detector
+$detector = FaceDetectorFactory::create('php-opencv');
+// Or: 'azure', 'rekognition'
+
+$matcher = new FaceMatcher($detector);
+
+// Add face to collection
+$face = $matcher->addFace($collectionId, $tenantId, 'John', '/path/to/image.jpg');
+
+// Recognize face
+$match = $matcher->findMatch($collectionId, '/path/to/test.jpg');
+```
+
+**Routes:**
+- `/face/face/index` - Collections
+- `/face/face/recognize?collectionId=1` - Recognition
+
+---
+
+### 8. RAG Chatbot Package
+
+Domain-specific chatbot with document ingestion.
+
+```php
+use packages\rag\src\services\RagChatService;
+use packages\rag\src\services\EmbeddingCreator;
+
+// Create knowledge base
+$kb = new KnowledgeBase();
+$kb->name = 'Company Docs';
+$kb->save();
+
+// Add document
+$doc = new Document();
+$doc->knowledge_base_id = $kb->id;
+$doc->title = 'Policy';
+$doc->content = file_get_contents('policy.txt');
+$doc->save();
+
+// Process into embeddings
+$creator = new EmbeddingCreator();
+$creator->processDocument($doc);
+
+// Chat with RAG
+$service = new RagChatService(
+    new EmbeddingService($provider),
+    new VectorSearch(),
+    $aiProvider
+);
+
+$chat = $service->createChat($tenantId, $kb->id);
+$response = $service->sendMessage($chat, 'What is our refund policy?');
+```
+
+**Routes:**
+- `/rag/rag/index` - Knowledge bases
+- `/rag/rag/chat?kbId=1` - Chat with KB
+- `/rag/search/index?q=query` - Search
+
+---
+
+### 9. AI Chat Package
+
+General-purpose AI chat.
+
+```php
+use packages\aichat\src\services\AiChatService;
+
+$service = new AiChatService($provider);
+
+// Create session
+$session = $service->createSession($tenantId, $userId);
+
+// Send message
+$response = $service->sendMessage($session, 'Hello!');
+```
+
+**Routes:**
+- `/ai-chat/chat/index` - Chat sessions
+- `/ai-chat/chat/chat?id=1` - Continue chat
+
+---
+
+## Hybrid Search System
+
+### Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                     HYBRID SEARCH                                │
+│                                                                  │
+│  User Query ──────────────────────────────────────────────────┐  │
+│       │                                                      │  │
+│       ▼                                                      │  │
+│  ┌─────────────────┐              ┌─────────────────┐       │  │
+│  │ Vector Search   │              │ Fulltext Search │       │  │
+│  │ (Semantic)      │              │ (Keywords)      │       │  │
+│  │                 │              │                 │       │  │
+│  │ Embed Query     │              │ MySQL FULLTEXT  │       │  │
+│  │ Cosine Similarity│             │ Boolean Mode    │       │  │
+│  └────────┬────────┘              └────────┬────────┘       │  │
+│           │                                │                │  │
+│           └──────────────┬─────────────────┘                │  │
+│                          ▼                                  │  │
+│                  Merge & Re-rank                            │  │
+│               (60% vector + 40% fulltext)                   │  │
+│                          │                                  │  │
+│                          ▼                                  │  │
+│                  Top N Results ◄────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### Usage
+
+```php
+use packages\rag\src\services\HybridSearch;
+use packages\rag\src\services\EmbeddingCreator;
+
+// Initialize search
+$search = new HybridSearch();
+
+// Search (combines vector + fulltext)
+$results = $search->search('What is PHP?', $tenantId);
+
+// Get results
+foreach ($results as $result) {
+    echo $result['document_title'];
+    echo $result['content'];
+    echo "Score: " . $result['combined_score'];
+    echo "Type: " . $result['type']; // 'vector', 'fulltext', or 'hybrid'
+}
+
+// Get RAG context for LLM
+$context = $search->getRagContext('What is PHP?', $tenantId, 5);
+
+// Reindex knowledge base
+$creator = new EmbeddingCreator();
+$creator->processKnowledgeBase($kb);
+```
+
+### Search API
+
+```bash
+# Web search
+GET /rag/search/index?q=What+is+PHP
+
+# API search (JSON)
+GET /rag/search/api?q=What+is+PHP&limit=10
+
+# Search suggestions
+GET /rag/search/suggest?q=php
+
+# Reindex knowledge base
+GET /rag/search/reindex?kbId=1
+
+# Search statistics
+GET /rag/search/stats?kbId=1
+```
+
+### Local Embedding Providers
+
+No external API required:
+
+| Provider | Dimension | Quality | Speed |
+|----------|-----------|---------|-------|
+| `local-random-projection` | 256 | Good | Fast |
+| `local-tfidf` | 256 | Good | Fast |
+| `local-onnx` | 384 | Good | Fast |
+| `local-server` | 384 | Best | Medium |
+
+```php
+use packages\rag\src\providers\EmbeddingProviderFactory;
+
+// Auto-detect best provider
+$provider = EmbeddingProviderFactory::create(
+    EmbeddingProviderFactory::getRecommended()
+);
+
+// Or specify
+$provider = EmbeddingProviderFactory::create('local-random-projection');
+$embedding = $provider->embed('What is PHP?');
+```
+
+### Python Embedding Server (Best Quality)
+
+```bash
+# Start server
+cd packages/rag-chatbot/embedding-server
+pip install -r requirements.txt
+python server.py
+
+# Or Docker
+docker-compose up embedding-server
+```
+
+```php
+// Use server
+$provider = EmbeddingProviderFactory::create('local-server');
+$embedding = $provider->embed('What is PHP?');
+```
+
+---
+
+## Testing
+
+### Unit Tests (Codeception)
+
+```bash
+# Run all unit tests
+vendor/bin/codecept run common tests/unit
+
+# Run specific test suite
+vendor/bin/codecept run common tests/unit/tenant
+vendor/bin/codecept run common tests/unit/crm
+vendor/bin/codecept run common tests/unit/rag
+vendor/bin/codecept run common tests/unit/embedding
+```
+
+### Functional Tests
+
+```bash
+# Run functional tests
+vendor/bin/codecept run frontend tests/functional
+```
+
+### Playwright Browser Tests
+
+```bash
+# Install Playwright
+npm install
+
+# Run all tests
+npx playwright test
+
+# Run specific test
+npx playwright test homepage.spec.ts
+npx playwright test auth.spec.ts
+npx playwright test backend-modules.spec.ts
+npx playwright test search.spec.ts
+
+# Run with UI
+npx playwright test --ui
+
+# Run headed (see browser)
+npx playwright test --headed
+```
+
+### All Tests
+
+```bash
+npm run test:all
+```
+
+---
+
+## Console Commands
+
+| Command | Description |
+|---------|-------------|
+| `php yii tenant/create` | Create a tenant |
+| `php yii tenant/list` | List all tenants |
+| `php yii tenant/delete` | Delete a tenant |
+| `php yii rt/serve` | Start WebSocket server |
+| `php yii migrate` | Run migrations |
+
+---
+
+## Docker Services
+
+| Service | Port | Description |
+|---------|------|-------------|
+| frontend | 20080 | Frontend web app |
+| backend | 21080 | Backend admin panel |
+| websocket | 20081 | WebSocket server |
+| embedding-server | 8080 | Python embedding server |
+| mysql | 3306 | MySQL database |
+
+```bash
+# Start all
+docker-compose up -d
+
+# Start specific
+docker-compose up frontend backend
+
+# View logs
+docker-compose logs -f embedding-server
+```
+
+---
+
+## Environment Variables
+
+```env
+# Database
+DB_HOST=localhost
+DB_NAME=yii2advanced
+DB_USER=yii2advanced
+DB_PASS=secret
+
+# OpenAI (optional)
+OPENAI_API_KEY=sk-...
+
+# Azure Face API (optional)
+AZURE_FACE_ENDPOINT=https://...
+AZURE_FACE_API_KEY=...
+
+# AWS Rekognition (optional)
+AWS_ACCESS_KEY_ID=...
+AWS_SECRET_ACCESS_KEY=...
+AWS_REGION=us-east-1
+```
+
+---
+
+## Directory Structure
+
+```
+yii2/
+├── common/                    # Shared code
+├── frontend/                  # Frontend app
+├── backend/                   # Backend admin
+├── console/                   # CLI commands
+├── packages/                  # Custom packages
+│   ├── tenant/               # Multi-tenancy
+│   ├── upload/               # File upload
+│   ├── page/                 # CMS
+│   ├── crm/                  # CRM
+│   ├── realtime/             # WebSocket
+│   ├── ai-agents/            # AI agents
+│   ├── face-detection/       # Face detection
+│   ├── rag-chatbot/          # RAG chatbot
+│   │   └── embedding-server/ # Python server
+│   └── ai-chat/              # AI chat
+├── tests/
+│   └── playwright/           # Browser tests
+└── vendor/                   # Dependencies
+```
+
+---
+
+## Routes Summary
 
 ### Frontend
-
-<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/frontend/home-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/frontend/home-light.png">
-    <img src="docs/images/frontend/home-light.png" alt="Web Application Advanced - Frontend">
-</picture>
+| Route | Description |
+|-------|-------------|
+| `/` | Homepage |
+| `/site/login` | Login |
+| `/site/signup` | Signup |
+| `/page/page/index` | Pages |
+| `/face/face/index` | Face collections |
+| `/rag/rag/index` | Knowledge bases |
+| `/rag/search/index` | Search |
+| `/rag/rag/chat` | RAG chat |
+| `/ai-chat/chat/index` | AI chat |
 
 ### Backend
+| Route | Description |
+|-------|-------------|
+| `/tenant/tenant/index` | Manage tenants |
+| `/upload/media/index` | Media library |
+| `/page/page/index` | Manage pages |
+| `/crm/contact/index` | Contacts |
+| `/crm/company/index` | Companies |
+| `/crm/deal/index` | Deals |
+| `/crm/dashboard/index` | CRM dashboard |
+| `/ai/agent/index` | AI agents |
+| `/face/face/index` | Face collections |
+| `/rag/rag/index` | Knowledge bases |
+| `/rag/search/index` | Search |
 
-<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/backend/home-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/backend/home-light.png">
-    <img src="docs/images/backend/home-light.png" alt="Web Application Advanced - Backend">
-</picture>
-
-DIRECTORY STRUCTURE
--------------------
-
-```
-common
-    config/              contains shared configurations
-    mail/                contains view files for e-mails
-    models/              contains model classes used in both backend and frontend
-    tests/               contains tests for common classes
-console
-    config/              contains console configurations
-    controllers/         contains console controllers (commands)
-    migrations/          contains database migrations
-    models/              contains console-specific model classes
-    runtime/             contains files generated during runtime
-backend
-    assets/              contains application assets such as JavaScript and CSS
-    config/              contains backend configurations
-    controllers/         contains Web controller classes
-    models/              contains backend-specific model classes
-    runtime/             contains files generated during runtime
-    tests/               contains tests for backend application
-    views/               contains view files for the Web application
-    web/                 contains the entry script and Web resources
-frontend
-    assets/              contains application assets such as JavaScript and CSS
-    config/              contains frontend configurations
-    controllers/         contains Web controller classes
-    models/              contains frontend-specific model classes
-    runtime/             contains files generated during runtime
-    tests/               contains tests for frontend application
-    views/               contains view files for the Web application
-    web/                 contains the entry script and Web resources
-    widgets/             contains frontend widgets
-vendor/                  contains dependent 3rd-party packages
-environments/            contains environment-based overrides
-```
-
-Initialize the application for the `Development` environment:
-
-```bash
-php init --env=Development --overwrite=All
-```
-
-Now you should be able to access the application through the following URLs, assuming `advanced` is the directory
-directly under the Web root.
-
-```
-http://localhost/advanced/frontend/web/
-http://localhost/advanced/backend/web/
-```
-
-## Install with Docker
-
-Build and start the containers:
-
-```bash
-docker compose up -d --build
-```
-
-Install dependencies inside the container:
-
-```bash
-docker compose exec frontend composer update --prefer-dist --no-interaction
-```
-
-Initialize the application for the `Development` environment:
-
-```bash
-docker compose exec frontend php /app/init --env=Development --overwrite=All
-```
-
-After running `init`, update the database connection in `common/config/main-local.php` to use the `mysql`
-service hostname:
-
-```php
-'db' => [
-    'class' => \yii\db\Connection::class,
-    'dsn' => 'mysql:host=mysql;dbname=yii2advanced',
-    'username' => 'yii2advanced',
-    'password' => 'secret',
-    'charset' => 'utf8',
-],
-```
-
-You can then access the application through the following URLs:
-
-```
-http://127.0.0.1:20080  (frontend)
-http://127.0.0.1:21080  (backend)
-```
-
-To run the test suite, also update `common/config/test-local.php` to use the `mysql` hostname and create the
-test database:
-
-```php
-'db' => [
-    'dsn' => 'mysql:host=mysql;dbname=yii2advanced_test',
-],
-```
-
-```bash
-docker compose exec -T mysql mysql -uroot -pverysecret -e "CREATE DATABASE IF NOT EXISTS yii2advanced_test; GRANT ALL PRIVILEGES ON yii2advanced_test.* TO 'yii2advanced'@'%'; FLUSH PRIVILEGES;"
-docker compose exec -T frontend php /app/yii_test migrate --interactive=0
-docker compose exec -T frontend vendor/bin/codecept build
-docker compose exec -T frontend vendor/bin/codecept run
-```
-
-**NOTES:**
-- Minimum required Docker engine version `17.04` for development (see [Performance tuning for volume mounts](https://docs.docker.com/docker-for-mac/osxfs-caching/))
-- The default configuration uses a host-volume in your home directory `~/.composer-docker/cache` for Composer caches
-
-CONFIGURATION
--------------
-
-## Database
-
-Edit the file `common/config/main-local.php` with real data, for example:
-
-```php
-return [
-    'components' => [
-        'db' => [
-            'class' => \yii\db\Connection::class,
-            'dsn' => 'mysql:host=localhost;dbname=yii2advanced',
-            'username' => 'root',
-            'password' => '1234',
-            'charset' => 'utf8',
-        ],
-    ],
-];
-```
-
-When using Docker, the MySQL service is pre-configured. Update `common/config/main-local.php` to use:
-
-```php
-'db' => [
-    'class' => \yii\db\Connection::class,
-    'dsn' => 'mysql:host=mysql;dbname=yii2advanced',
-    'username' => 'yii2advanced',
-    'password' => 'secret',
-    'charset' => 'utf8',
-],
-```
-
-Apply migrations:
-
-```bash
-php yii migrate
-```
-
-Or with Docker:
-
-```bash
-docker compose exec frontend php /app/yii migrate
-```
-
-**NOTES:**
-- Yii won't create the database for you, this has to be done manually before you can access it.
-  When using Docker, the MySQL service creates the database automatically.
-- Check and edit the other files in the `config/` directories to customize your application as required.
-- Refer to the README in the `tests` directory for information specific to application tests.
-
-TESTING
--------
-
-Tests are located in `frontend/tests`, `backend/tests`, and `common/tests` directories.
-They are developed with [Codeception PHP Testing Framework](https://codeception.com/).
-
-Tests can be executed by running:
-
-```bash
-vendor/bin/codecept run --env php-builtin
-```
-
-Or using the Composer script:
-
-```bash
-composer tests
-```
-
-## Support the project
-
-[![Open Collective](https://img.shields.io/badge/Open%20Collective-sponsor-7eadf1?style=for-the-badge&logo=open%20collective&logoColor=7eadf1&labelColor=555555)](https://opencollective.com/yiisoft)
-
-## Follow updates
-
-[![Official website](https://img.shields.io/badge/Powered_by-Yii_Framework-green.svg?style=for-the-badge&logo=yii)](https://www.yiiframework.com/)
-[![Follow on X](https://img.shields.io/badge/-Follow%20on%20X-1DA1F2.svg?style=for-the-badge&logo=x&logoColor=white&labelColor=000000)](https://x.com/yiiframework)
-[![Telegram](https://img.shields.io/badge/telegram-join-1DA1F2?style=for-the-badge&logo=telegram)](https://t.me/yii_framework_in_english)
-[![Slack](https://img.shields.io/badge/slack-join-1DA1F2?style=for-the-badge&logo=slack)](https://yiiframework.com/go/slack)
+---
 
 ## License
 
