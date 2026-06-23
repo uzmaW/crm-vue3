@@ -43,7 +43,9 @@
             "packages\\crm\\src\\": "packages/crm/src/",
             "packages\\realtime\\src\\": "packages/realtime/src/",
             "packages\\ai\\src\\": "packages/ai-agents/src/",
-            "packages\\face\\src\\": "packages/face-detection/src/"
+            "packages\\face\\src\\": "packages/face-detection/src/",
+            "packages\\rag\\src\\": "packages/rag-chatbot/src/",
+            "packages\\aichat\\src\\": "packages/ai-chat/src/"
         }
     },
     "autoload-dev": {

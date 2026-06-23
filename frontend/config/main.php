@@ -21,6 +21,12 @@ return [
         'face' => [
             'class' => \packages\face\src\FaceModule::class,
         ],
+        'rag' => [
+            'class' => \packages\rag\src\RagModule::class,
+        ],
+        'ai-chat' => [
+            'class' => \packages\aichat\src\AiChatModule::class,
+        ],
     ],
     'components' => [
         'request' => [
