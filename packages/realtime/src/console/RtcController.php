@@ -17,7 +17,7 @@ class RtcController extends Controller
 
     public int $port = 20081;
 
-    public function options(): array
+    public function options($actionID): array
     {
         return ['host', 'port'];
     }

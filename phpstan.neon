@@ -99,4 +99,5 @@ parameters:
 
     reportUnmatchedIgnoredErrors: false
 
-    baselineFile: %currentWorkingDirectory%/phpstan-baseline.neon
+includes:
+    - phpstan-baseline.neon
