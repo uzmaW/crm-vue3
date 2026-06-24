@@ -5,6 +5,8 @@ declare(strict_types=1);
 use packages\page\src\models\Page;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+
+use yii\bootstrap5\ActiveForm;
 use yii\widgets\ActiveForm;
 
 /* @var Page $model */

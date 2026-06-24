@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use yii\helpers\Html;
+
 /** @var array $stats */
 
 $this->title = 'CRM Dashboard';

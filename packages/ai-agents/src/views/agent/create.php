@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use packages\ai\src\models\Agent;
 use yii\helpers\Html;
+
+use yii\bootstrap5\ActiveForm;
 use yii\widgets\ActiveForm;
 
 /* @var Agent $model */

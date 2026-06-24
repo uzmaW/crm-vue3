@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use packages\face\src\models\FaceCollection;
 use yii\helpers\Html;
+
+use yii\bootstrap5\ActiveForm;
 use yii\widgets\ActiveForm;
 
 /* @var FaceCollection $model */
