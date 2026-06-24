@@ -10,29 +10,34 @@ use yii\base\InvalidArgumentException;
 use yii\base\Model;
 
 /**
- * Password reset form
+ * Password reset form.
  */
 class ResetPasswordForm extends Model
 {
     public string $password = '';
+
     private User|null $_user = null;
+
     /**
      * Creates a form model given a token.
      *
      * @param string $token
      * @param array $config name-value pairs that will be used to initialize the object properties
+     *
      * @throws InvalidArgumentException if token is empty or not valid
      */
-    public function __construct(string $token, array $config = [])
+    public function __construct( string $token, array $config = [] )
     {
-        if ($token === '') {
-            throw new InvalidArgumentException('Password reset token cannot be blank.');
+        if ( $token === '' )
+        {
+            throw new InvalidArgumentException( 'Password reset token cannot be blank.' );
         }
-        $this->_user = User::findByPasswordResetToken($token);
-        if (!$this->_user) {
-            throw new InvalidArgumentException('Wrong password reset token.');
+        $this->_user = User::findByPasswordResetToken( $token );
+        if ( !$this->_user )
+        {
+            throw new InvalidArgumentException( 'Wrong password reset token.' );
         }
-        parent::__construct($config);
+        parent::__construct( $config );
     }
 
     /**
@@ -49,15 +54,15 @@ class ResetPasswordForm extends Model
     /**
      * Resets password.
      *
-     * @return bool if password was reset.
+     * @return bool if password was reset
      */
     public function resetPassword(): bool
     {
         $user = $this->_user;
-        $user->setPassword($this->password);
+        $user->setPassword( $this->password );
         $user->removePasswordResetToken();
         $user->generateAuthKey();
 
-        return $user->save(false);
+        return $user->save( false );
     }
 }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace packages\aichat\src\services;
 
-use packages\aichat\src\models\AiChatSession;
-use packages\aichat\src\models\AiChatMessage;
 use packages\ai\src\interfaces\AiProviderInterface;
+use packages\aichat\src\models\AiChatMessage;
+use packages\aichat\src\models\AiChatSession;
 
 class AiChatService
 {
@@ -15,7 +15,7 @@ class AiChatService
     ) {}
 
     /**
-     * Create a new chat session
+     * Create a new chat session.
      */
     public function createSession(
         int $tenantId,
@@ -30,16 +30,16 @@ class AiChatService
         $session->provider = $provider;
         $session->model = $model;
         $session->system_prompt = $systemPrompt;
-        $session->title = 'Chat ' . date('Y-m-d H:i');
+        $session->title = 'Chat ' . date( 'Y-m-d H:i' );
         $session->save();
 
         return $session;
     }
 
     /**
-     * Send message and get AI response
+     * Send message and get AI response.
      */
-    public function sendMessage(AiChatSession $session, string $userMessage): AiChatMessage
+    public function sendMessage( AiChatSession $session, string $userMessage ): AiChatMessage
     {
         // Save user message
         $userMsg = new AiChatMessage();
@@ -49,10 +49,10 @@ class AiChatService
         $userMsg->save();
 
         // Build messages array
-        $messages = $this->buildMessages($session);
+        $messages = $this->buildMessages( $session );
 
         // Get AI response
-        $response = $this->provider->chat($messages);
+        $response = $this->provider->chat( $messages );
 
         // Save assistant message
         $assistantMsg = new AiChatMessage();
@@ -66,42 +66,44 @@ class AiChatService
     }
 
     /**
-     * Get session messages
+     * Get session messages.
      */
-    public function getMessages(int $sessionId): array
+    public function getMessages( int $sessionId ): array
     {
         return AiChatMessage::find()
-            ->where(['session_id' => $sessionId])
-            ->orderBy('created_at ASC')
+            ->where( ['session_id' => $sessionId] )
+            ->orderBy( 'created_at ASC' )
             ->all();
     }
 
     /**
-     * Get user sessions
+     * Get user sessions.
      */
-    public function getSessions(int $tenantId, int $userId): array
+    public function getSessions( int $tenantId, int $userId ): array
     {
         return AiChatSession::find()
-            ->where(['tenant_id' => $tenantId, 'user_id' => $userId])
-            ->orderBy('updated_at DESC')
+            ->where( ['tenant_id' => $tenantId, 'user_id' => $userId] )
+            ->orderBy( 'updated_at DESC' )
             ->all();
     }
 
-    private function buildMessages(AiChatSession $session): array
+    private function buildMessages( AiChatSession $session ): array
     {
         $messages = [];
 
-        if ($session->system_prompt) {
+        if ( $session->system_prompt )
+        {
             $messages[] = ['role' => 'system', 'content' => $session->system_prompt];
         }
 
         $history = AiChatMessage::find()
-            ->where(['session_id' => $session->id])
-            ->orderBy('created_at ASC')
-            ->limit(20)
+            ->where( ['session_id' => $session->id] )
+            ->orderBy( 'created_at ASC' )
+            ->limit( 20 )
             ->all();
 
-        foreach ($history as $msg) {
+        foreach ( $history as $msg )
+        {
             $messages[] = ['role' => $msg->role, 'content' => $msg->content];
         }
 

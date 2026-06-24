@@ -13,6 +13,7 @@ use Yii;
 final class LoginFormTest extends Unit
 {
     protected UnitTester $tester;
+
     public function _fixtures(): array
     {
         return [
@@ -32,9 +33,9 @@ final class LoginFormTest extends Unit
             ],
         );
 
-        verify($model->login())
+        verify( $model->login() )
             ->false();
-        verify(Yii::$app->user->isGuest)
+        verify( Yii::$app->user->isGuest )
             ->true();
     }
 
@@ -47,11 +48,11 @@ final class LoginFormTest extends Unit
             ],
         );
 
-        verify($model->login())
+        verify( $model->login() )
             ->false();
-        verify($model->errors)
-            ->arrayHasKey('password');
-        verify(Yii::$app->user->isGuest)
+        verify( $model->errors )
+            ->arrayHasKey( 'password' );
+        verify( Yii::$app->user->isGuest )
             ->true();
     }
 
@@ -64,11 +65,11 @@ final class LoginFormTest extends Unit
             ],
         );
 
-        verify($model->login())
+        verify( $model->login() )
             ->true();
-        verify($model->errors)
-            ->arrayHasNotKey('password');
-        verify(Yii::$app->user->isGuest)
+        verify( $model->errors )
+            ->arrayHasNotKey( 'password' );
+        verify( Yii::$app->user->isGuest )
             ->false();
     }
 }

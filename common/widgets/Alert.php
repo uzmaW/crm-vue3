@@ -30,22 +30,24 @@ class Alert extends \yii\bootstrap5\Widget
 {
     /**
      * @var array the alert types configuration for the flash messages.
-     * This array is setup as $key => $value, where:
-     * - key: the name of the session flash variable
-     * - value: the bootstrap alert type (i.e. danger, success, info, warning)
+     *            This array is setup as $key => $value, where:
+     *            - key: the name of the session flash variable
+     *            - value: the bootstrap alert type (i.e. danger, success, info, warning)
      */
     public array $alertTypes = [
-        'error'   => 'alert-danger',
-        'danger'  => 'alert-danger',
+        'error' => 'alert-danger',
+        'danger' => 'alert-danger',
         'success' => 'alert-success',
-        'info'    => 'alert-info',
-        'warning' => 'alert-warning'
+        'info' => 'alert-info',
+        'warning' => 'alert-warning',
     ];
+
     /**
      * @var array the options for rendering the close button tag.
-     * Array will be passed to [[\yii\bootstrap5\Alert::closeButton]].
+     *            Array will be passed to [[\yii\bootstrap5\Alert::closeButton]].
      */
     public array $closeButton = [];
+
     /**
      * {@inheritdoc}
      */
@@ -53,20 +55,24 @@ class Alert extends \yii\bootstrap5\Widget
     {
         $session = Yii::$app->session;
 
-        if (!$session->getIsActive() && !$session->getHasSessionId()) {
+        if ( !$session->getIsActive() && !$session->getHasSessionId() )
+        {
             return;
         }
 
-        $appendClass = isset($this->options['class']) ? ' ' . $this->options['class'] : '';
+        $appendClass = isset( $this->options['class'] ) ? ' ' . $this->options['class'] : '';
 
-        $flashes = $session->getAllFlashes(true);
+        $flashes = $session->getAllFlashes( true );
 
-        foreach ($flashes as $type => $flash) {
-            if (!isset($this->alertTypes[$type])) {
+        foreach ( $flashes as $type => $flash )
+        {
+            if ( !isset( $this->alertTypes[$type] ) )
+            {
                 continue;
             }
 
-            foreach ((array) $flash as $i => $message) {
+            foreach ( (array) $flash as $i => $message )
+            {
                 echo BootstrapAlert::widget(
                     [
                         'body' => $message,

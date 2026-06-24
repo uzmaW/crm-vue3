@@ -15,7 +15,7 @@ return [
             'cookieValidationKey' => 'test',
         ],
         'mailer' => [
-            'messageClass' => \yii\symfonymailer\Message::class,
+            'messageClass' => yii\symfonymailer\Message::class,
             'viewPath' => '@common/mail',
         ],
     ],

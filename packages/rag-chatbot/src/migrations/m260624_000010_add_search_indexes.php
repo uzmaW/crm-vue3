@@ -7,7 +7,7 @@ namespace packages\rag\src\migrations;
 use yii\db\Migration;
 
 /**
- * Adds FULLTEXT indexes for hybrid search
+ * Adds FULLTEXT indexes for hybrid search.
  */
 class m260624_000010_add_search_indexes extends Migration
 {
@@ -42,9 +42,9 @@ class m260624_000010_add_search_indexes extends Migration
 
     public function safeDown(): void
     {
-        $this->dropIndex('idx-chunk-tenant-doc', '{{%rag_chunk}}');
-        $this->dropIndex('idx-chunk-embedding', '{{%rag_chunk}}');
-        $this->execute('ALTER TABLE {{%rag_document}} DROP INDEX idx_document_search_ft');
-        $this->execute('ALTER TABLE {{%rag_chunk}} DROP INDEX idx_chunk_content_ft');
+        $this->dropIndex( 'idx-chunk-tenant-doc', '{{%rag_chunk}}' );
+        $this->dropIndex( 'idx-chunk-embedding', '{{%rag_chunk}}' );
+        $this->execute( 'ALTER TABLE {{%rag_document}} DROP INDEX idx_document_search_ft' );
+        $this->execute( 'ALTER TABLE {{%rag_chunk}} DROP INDEX idx_chunk_content_ft' );
     }
 }

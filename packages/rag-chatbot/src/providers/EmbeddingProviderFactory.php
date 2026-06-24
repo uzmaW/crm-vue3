@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace packages\rag\src\providers;
 
+use Exception;
+use InvalidArgumentException;
 use packages\rag\src\interfaces\EmbeddingProviderInterface;
 
 /**
  * Factory for creating embedding providers
- * Supports local and remote providers
+ * Supports local and remote providers.
  */
 class EmbeddingProviderFactory
 {
@@ -16,11 +18,12 @@ class EmbeddingProviderFactory
     private static array $instances = [];
 
     /**
-     * Create an embedding provider
+     * Create an embedding provider.
      */
-    public static function create(string $driver, array $config = []): EmbeddingProviderInterface
+    public static function create( string $driver, array $config = [] ): EmbeddingProviderInterface
     {
-        return self::$instances[$driver] ??= match ($driver) {
+        return self::$instances[$driver] ??= match ( $driver )
+        {
             // Local providers (no API required)
             'local-tfidf' => new LocalTfidfProvider(
                 $config['dimension'] ?? 256
@@ -45,7 +48,7 @@ class EmbeddingProviderFactory
                 $config['model'] ?? 'text-embedding-3-small'
             ),
 
-            default => throw new \InvalidArgumentException(
+            default => throw new InvalidArgumentException(
                 "Unknown embedding provider: {$driver}. " .
                 "Available: local-tfidf, local-random-projection, local-server, local-onnx, openai"
             ),
@@ -53,7 +56,7 @@ class EmbeddingProviderFactory
     }
 
     /**
-     * Get available providers
+     * Get available providers.
      */
     public static function getAvailable(): array
     {
@@ -82,9 +85,11 @@ class EmbeddingProviderFactory
         ];
 
         // Check if local server is available
-        try {
+        try
+        {
             $server = new LocalServerProvider();
-            if ($server->isAvailable()) {
+            if ( $server->isAvailable() )
+            {
                 $available['local-server'] = [
                     'name' => 'Sentence-Transformers (Local Server)',
                     'description' => 'Best quality local embeddings. Requires Python server.',
@@ -93,12 +98,14 @@ class EmbeddingProviderFactory
                     'requires_server' => true,
                 ];
             }
-        } catch (\Exception) {
+        } catch ( Exception )
+        {
             // Server not available
         }
 
         // Check for OpenAI
-        if (!empty($_ENV['OPENAI_API_KEY'])) {
+        if ( !empty( $_ENV['OPENAI_API_KEY'] ) )
+        {
             $available['openai'] = [
                 'name' => 'OpenAI',
                 'description' => 'OpenAI embeddings API. Requires API key.',
@@ -111,24 +118,28 @@ class EmbeddingProviderFactory
     }
 
     /**
-     * Get recommended provider for RAG
+     * Get recommended provider for RAG.
      */
     public static function getRecommended(): string
     {
         // Try local server first (best quality)
-        try {
+        try
+        {
             $server = new LocalServerProvider();
-            if ($server->isAvailable()) {
+            if ( $server->isAvailable() )
+            {
                 return 'local-server';
             }
-        } catch (\Exception) {}
+        } catch ( Exception )
+        {
+        }
 
         // Fall back to local random projection
         return 'local-random-projection';
     }
 
     /**
-     * Clear instance cache
+     * Clear instance cache.
      */
     public static function clearCache(): void
     {

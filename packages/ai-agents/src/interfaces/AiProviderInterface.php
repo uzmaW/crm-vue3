@@ -7,22 +7,22 @@ namespace packages\ai\src\interfaces;
 interface AiProviderInterface
 {
     /**
-     * Send a chat completion request
+     * Send a chat completion request.
      */
-    public function chat(array $messages, array $options = []): array;
+    public function chat( array $messages, array $options = [] ): array;
 
     /**
-     * Generate a text completion
+     * Generate a text completion.
      */
-    public function complete(string $prompt, array $options = []): string;
+    public function complete( string $prompt, array $options = [] ): string;
 
     /**
-     * Get provider name
+     * Get provider name.
      */
     public function getName(): string;
 
     /**
-     * Check if provider is available
+     * Check if provider is available.
      */
     public function isAvailable(): bool;
 }

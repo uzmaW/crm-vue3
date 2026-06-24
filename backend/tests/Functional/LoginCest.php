@@ -19,15 +19,15 @@ final class LoginCest
         ];
     }
 
-    public function loginUser(FunctionalTester $I): void
+    public function loginUser( FunctionalTester $I ): void
     {
-        $I->amOnRoute('/site/login');
-        $I->fillField('Your Username', 'erau');
-        $I->fillField('Your Password', 'password_0');
-        $I->click('login-button');
+        $I->amOnRoute( '/site/login' );
+        $I->fillField( 'Your Username', 'erau' );
+        $I->fillField( 'Your Password', 'password_0' );
+        $I->click( 'login-button' );
 
-        $I->seeLink('Logout (erau)');
-        $I->dontSeeLink('Login');
-        $I->dontSeeLink('Signup');
+        $I->seeLink( 'Logout (erau)' );
+        $I->dontSeeLink( 'Login' );
+        $I->dontSeeLink( 'Signup' );
     }
 }

@@ -9,11 +9,12 @@ use yii\base\Model;
 use yii\mail\MailerInterface;
 
 /**
- * Password reset request form
+ * Password reset request form.
  */
 class PasswordResetRequestForm extends Model
 {
     public string $email = '';
+
     /**
      * {@inheritdoc}
      */
@@ -34,26 +35,29 @@ class PasswordResetRequestForm extends Model
     /**
      * Sends an email with a link, for resetting the password.
      *
-     * @param MailerInterface $mailer the mailer component.
-     * @param string $supportEmail the support email address.
-     * @param string $appName the application name.
+     * @param MailerInterface $mailer the mailer component
+     * @param string $supportEmail the support email address
+     * @param string $appName the application name
      *
-     * @return bool whether the email was sent.
+     * @return bool whether the email was sent
      */
-    public function sendEmail(MailerInterface $mailer, string $supportEmail, string $appName): bool
+    public function sendEmail( MailerInterface $mailer, string $supportEmail, string $appName ): bool
     {
-        $user = User::findOne([
+        $user = User::findOne( [
             'status' => User::STATUS_ACTIVE,
             'email' => $this->email,
-        ]);
+        ] );
 
-        if (!$user) {
+        if ( !$user )
+        {
             return false;
         }
 
-        if (!User::isPasswordResetTokenValid($user->password_reset_token)) {
+        if ( !User::isPasswordResetTokenValid( $user->password_reset_token ) )
+        {
             $user->generatePasswordResetToken();
-            if (!$user->save()) {
+            if ( !$user->save() )
+            {
                 return false;
             }
         }
@@ -63,9 +67,9 @@ class PasswordResetRequestForm extends Model
                 ['html' => 'passwordResetToken-html', 'text' => 'passwordResetToken-text'],
                 ['user' => $user],
             )
-            ->setFrom([$supportEmail => $appName . ' robot'])
-            ->setTo($this->email)
-            ->setSubject('Password reset for ' . $appName)
+            ->setFrom( [$supportEmail => $appName . ' robot'] )
+            ->setTo( $this->email )
+            ->setSubject( 'Password reset for ' . $appName )
             ->send();
     }
 }

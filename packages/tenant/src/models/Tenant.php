@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace packages\tenant\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * Tenant model
+ * Tenant model.
  *
  * @property int $id
  * @property string $name
@@ -23,6 +22,7 @@ use yii\db\ActiveRecord;
 class Tenant extends ActiveRecord
 {
     public const STATUS_INACTIVE = 0;
+
     public const STATUS_ACTIVE = 10;
 
     public static function tableName(): string
@@ -65,14 +65,14 @@ class Tenant extends ActiveRecord
         ];
     }
 
-    public static function findByDomain(string $domain): ?static
+    public static function findByDomain( string $domain ): ?static
     {
-        return static::find()->where(['domain' => $domain])->one();
+        return static::find()->where( ['domain' => $domain] )->one();
     }
 
-    public static function findBySlug(string $slug): ?static
+    public static function findBySlug( string $slug ): ?static
     {
-        return static::find()->where(['slug' => $slug])->one();
+        return static::find()->where( ['slug' => $slug] )->one();
     }
 
     public function isActive(): bool
@@ -80,12 +80,12 @@ class Tenant extends ActiveRecord
         return $this->status === self::STATUS_ACTIVE;
     }
 
-    public function getSetting(string $key, mixed $default = null): mixed
+    public function getSetting( string $key, mixed $default = null ): mixed
     {
         return $this->settings[$key] ?? $default;
     }
 
-    public function setSetting(string $key, mixed $value): void
+    public function setSetting( string $key, mixed $value ): void
     {
         $settings = $this->settings ?? [];
         $settings[$key] = $value;

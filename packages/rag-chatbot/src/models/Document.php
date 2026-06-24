@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace packages\rag\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * Document - individual documents in knowledge base
+ * Document - individual documents in knowledge base.
  */
 class Document extends ActiveRecord
 {
     public const TYPE_TEXT = 'text';
+
     public const TYPE_FILE = 'file';
+
     public const TYPE_URL = 'url';
 
     public static function tableName(): string
@@ -62,11 +63,11 @@ class Document extends ActiveRecord
 
     public function getKnowledgeBase(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(KnowledgeBase::class, ['id' => 'knowledge_base_id']);
+        return $this->hasOne( KnowledgeBase::class, ['id' => 'knowledge_base_id'] );
     }
 
     public function getChunks(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Chunk::class, ['document_id' => 'id']);
+        return $this->hasMany( Chunk::class, ['document_id' => 'id'] );
     }
 }

@@ -15,6 +15,7 @@ use yii\mail\MessageInterface;
 final class SignupFormTest extends Unit
 {
     protected UnitTester $tester;
+
     public function _before(): void
     {
         $this->tester->haveFixtures(
@@ -37,13 +38,13 @@ final class SignupFormTest extends Unit
             ],
         );
 
-        $user = $model->signup(Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name);
+        $user = $model->signup( Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name );
 
-        verify($user)->notEmpty();
+        verify( $user )->notEmpty();
 
         /** @var User $user */
         $user = $this->tester->grabRecord(
-            User::class, 
+            User::class,
             [
                 'username' => 'some_username',
                 'email' => 'some_email@example.com',
@@ -54,16 +55,16 @@ final class SignupFormTest extends Unit
         $this->tester->seeEmailIsSent();
         $mail = $this->tester->grabLastSentEmail();
 
-        verify($mail)
-            ->instanceOf(MessageInterface::class);
-        verify($mail->getTo())
-            ->arrayHasKey('some_email@example.com');
-        verify($mail->getFrom())
-            ->arrayHasKey(Yii::$app->params['supportEmail']);
-        verify($mail->getSubject())
-            ->equals('Account registration at ' . Yii::$app->name);
-        verify($mail->toString())
-            ->stringContainsString($user->verification_token);
+        verify( $mail )
+            ->instanceOf( MessageInterface::class );
+        verify( $mail->getTo() )
+            ->arrayHasKey( 'some_email@example.com' );
+        verify( $mail->getFrom() )
+            ->arrayHasKey( Yii::$app->params['supportEmail'] );
+        verify( $mail->getSubject() )
+            ->equals( 'Account registration at ' . Yii::$app->name );
+        verify( $mail->toString() )
+            ->stringContainsString( $user->verification_token );
     }
 
     public function testNotCorrectSignup(): void
@@ -76,15 +77,15 @@ final class SignupFormTest extends Unit
             ],
         );
 
-        verify($model->signup(Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name))
+        verify( $model->signup( Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name ) )
             ->empty();
-        verify($model->getErrors('username'))
+        verify( $model->getErrors( 'username' ) )
             ->notEmpty();
-        verify($model->getErrors('email'))
+        verify( $model->getErrors( 'email' ) )
             ->notEmpty();
-        verify($model->getFirstError('username'))
-            ->equals('This username has already been taken.');
-        verify($model->getFirstError('email'))
-            ->equals('This email address has already been taken.');
+        verify( $model->getFirstError( 'username' ) )
+            ->equals( 'This username has already been taken.' );
+        verify( $model->getFirstError( 'email' ) )
+            ->equals( 'This email address has already been taken.' );
     }
 }

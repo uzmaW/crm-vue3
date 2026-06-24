@@ -23,7 +23,7 @@ use yii\web\ErrorAction;
 use yii\web\Response;
 
 /**
- * Site controller
+ * Site controller.
  */
 class SiteController extends Controller
 {
@@ -33,7 +33,7 @@ class SiteController extends Controller
         private readonly MailerInterface $mailer,
         $config = [],
     ) {
-        parent::__construct($id, $module, $config);
+        parent::__construct( $id, $module, $config );
     }
 
     /**
@@ -90,7 +90,7 @@ class SiteController extends Controller
      */
     public function actionIndex(): string
     {
-        return $this->render('index');
+        return $this->render( 'index' );
     }
 
     /**
@@ -100,21 +100,23 @@ class SiteController extends Controller
      */
     public function actionLogin(): string|Response
     {
-        if (!Yii::$app->user->isGuest) {
+        if ( !Yii::$app->user->isGuest )
+        {
             return $this->goHome();
         }
 
         $model = new LoginForm();
 
-        if ($model->load(Yii::$app->request->post()) && $model->login()) {
+        if ( $model->load( Yii::$app->request->post() ) && $model->login() )
+        {
             return $this->goBack();
         }
 
         $model->password = '';
 
-        return $this->render('login', [
+        return $this->render( 'login', [
             'model' => $model,
-        ]);
+        ] );
     }
 
     /**
@@ -138,7 +140,8 @@ class SiteController extends Controller
     {
         $model = new ContactForm();
 
-        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+        if ( $model->load( Yii::$app->request->post() ) && $model->validate() )
+        {
             $sent = $model->sendEmail(
                 $this->mailer,
                 Yii::$app->params['adminEmail'],
@@ -146,18 +149,20 @@ class SiteController extends Controller
                 Yii::$app->params['senderName'],
             );
 
-            if ($sent) {
-                Yii::$app->session->setFlash('success', 'Thank you for contacting us. We will respond to you as soon as possible.');
-            } else {
-                Yii::$app->session->setFlash('error', 'There was an error sending your message.');
+            if ( $sent )
+            {
+                Yii::$app->session->setFlash( 'success', 'Thank you for contacting us. We will respond to you as soon as possible.' );
+            } else
+            {
+                Yii::$app->session->setFlash( 'error', 'There was an error sending your message.' );
             }
 
             return $this->refresh();
         }
 
-        return $this->render('contact', [
+        return $this->render( 'contact', [
             'model' => $model,
-        ]);
+        ] );
     }
 
     /**
@@ -167,7 +172,7 @@ class SiteController extends Controller
      */
     public function actionAbout(): string
     {
-        return $this->render('about');
+        return $this->render( 'about' );
     }
 
     /**
@@ -179,20 +184,21 @@ class SiteController extends Controller
     {
         $model = new SignupForm();
 
-        $signed = $model->load(Yii::$app->request->post()) && $model->signup(
+        $signed = $model->load( Yii::$app->request->post() ) && $model->signup(
             $this->mailer,
             Yii::$app->params['supportEmail'],
             Yii::$app->name,
         );
 
-        if ($signed) {
-            Yii::$app->session->setFlash('success', 'Thank you for registration. Please check your inbox for verification email.');
+        if ( $signed )
+        {
+            Yii::$app->session->setFlash( 'success', 'Thank you for registration. Please check your inbox for verification email.' );
             return $this->goHome();
         }
 
-        return $this->render('signup', [
+        return $this->render( 'signup', [
             'model' => $model,
-        ]);
+        ] );
     }
 
     /**
@@ -204,79 +210,91 @@ class SiteController extends Controller
     {
         $model = new PasswordResetRequestForm();
 
-        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+        if ( $model->load( Yii::$app->request->post() ) && $model->validate() )
+        {
             $sent = $model->sendEmail(
                 $this->mailer,
                 Yii::$app->params['supportEmail'],
                 Yii::$app->name,
             );
 
-            if ($sent) {
-                Yii::$app->session->setFlash('success', 'Check your email for further instructions.');
+            if ( $sent )
+            {
+                Yii::$app->session->setFlash( 'success', 'Check your email for further instructions.' );
 
                 return $this->goHome();
             }
 
-            Yii::$app->session->setFlash('error', 'Sorry, we are unable to reset password for the provided email address.');
+            Yii::$app->session->setFlash( 'error', 'Sorry, we are unable to reset password for the provided email address.' );
         }
 
-        return $this->render('requestPasswordResetToken', [
+        return $this->render( 'requestPasswordResetToken', [
             'model' => $model,
-        ]);
+        ] );
     }
 
     /**
      * Resets password.
      *
      * @param string $token
-     * @return string|Response
+     *
      * @throws BadRequestHttpException
+     *
+     * @return string|Response
      */
-    public function actionResetPassword(string $token): string|Response
+    public function actionResetPassword( string $token ): string|Response
     {
-        try {
-            $model = new ResetPasswordForm($token);
-        } catch (InvalidArgumentException $e) {
-            throw new BadRequestHttpException($e->getMessage());
+        try
+        {
+            $model = new ResetPasswordForm( $token );
+        } catch ( InvalidArgumentException $e )
+        {
+            throw new BadRequestHttpException( $e->getMessage() );
         }
 
-        if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->resetPassword()) {
-            Yii::$app->session->setFlash('success', 'New password saved.');
+        if ( $model->load( Yii::$app->request->post() ) && $model->validate() && $model->resetPassword() )
+        {
+            Yii::$app->session->setFlash( 'success', 'New password saved.' );
 
             return $this->goHome();
         }
 
-        return $this->render('resetPassword', [
+        return $this->render( 'resetPassword', [
             'model' => $model,
-        ]);
+        ] );
     }
 
     /**
-     * Verify email address
+     * Verify email address.
      *
      * @param string $token
-     * @return Response
+     *
      * @throws BadRequestHttpException
+     *
+     * @return Response
      */
-    public function actionVerifyEmail(string $token): Response
+    public function actionVerifyEmail( string $token ): Response
     {
-        try {
-            $model = new VerifyEmailForm($token);
-        } catch (InvalidArgumentException $e) {
-            throw new BadRequestHttpException($e->getMessage());
+        try
+        {
+            $model = new VerifyEmailForm( $token );
+        } catch ( InvalidArgumentException $e )
+        {
+            throw new BadRequestHttpException( $e->getMessage() );
         }
 
-        if ($model->verifyEmail()) {
-            Yii::$app->session->setFlash('success', 'Your email has been confirmed!');
+        if ( $model->verifyEmail() )
+        {
+            Yii::$app->session->setFlash( 'success', 'Your email has been confirmed!' );
             return $this->goHome();
         }
 
-        Yii::$app->session->setFlash('error', 'Sorry, we are unable to verify your account with provided token.');
+        Yii::$app->session->setFlash( 'error', 'Sorry, we are unable to verify your account with provided token.' );
         return $this->goHome();
     }
 
     /**
-     * Resend verification email
+     * Resend verification email.
      *
      * @return string|Response
      */
@@ -284,23 +302,25 @@ class SiteController extends Controller
     {
         $model = new ResendVerificationEmailForm();
 
-        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+        if ( $model->load( Yii::$app->request->post() ) && $model->validate() )
+        {
             $sent = $model->sendEmail(
                 $this->mailer,
                 Yii::$app->params['supportEmail'],
                 Yii::$app->name,
             );
 
-            if ($sent) {
-                Yii::$app->session->setFlash('success', 'Check your email for further instructions.');
+            if ( $sent )
+            {
+                Yii::$app->session->setFlash( 'success', 'Check your email for further instructions.' );
                 return $this->goHome();
             }
 
-            Yii::$app->session->setFlash('error', 'Sorry, we are unable to resend verification email for the provided email address.');
+            Yii::$app->session->setFlash( 'error', 'Sorry, we are unable to resend verification email for the provided email address.' );
         }
 
-        return $this->render('resendVerificationEmail', [
+        return $this->render( 'resendVerificationEmail', [
             'model' => $model,
-        ]);
+        ] );
     }
 }

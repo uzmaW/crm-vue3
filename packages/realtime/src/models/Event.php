@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace packages\realtime\src\models;
 
-use Yii;
 use yii\db\ActiveRecord;
 
 /**
- * Event model
+ * Event model.
  */
 class Event extends ActiveRecord
 {
@@ -41,6 +40,6 @@ class Event extends ActiveRecord
 
     public function getChannel(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Channel::class, ['id' => 'channel_id']);
+        return $this->hasOne( Channel::class, ['id' => 'channel_id'] );
     }
 }

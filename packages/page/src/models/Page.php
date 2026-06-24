@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace packages\page\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * Page model
+ * Page model.
  *
  * @property int $id
  * @property int $tenant_id
@@ -21,13 +20,14 @@ use yii\db\ActiveRecord;
  * @property array|null $meta (title, description, keywords)
  * @property string $created_at
  * @property string $updated_at
- *
  * @property PageTemplate $template
  */
 class Page extends ActiveRecord
 {
     public const STATUS_DRAFT = 'draft';
+
     public const STATUS_PUBLISHED = 'published';
+
     public const STATUS_ARCHIVED = 'archived';
 
     public static function tableName(): string
@@ -74,7 +74,7 @@ class Page extends ActiveRecord
 
     public function getTemplate(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(PageTemplate::class, ['id' => 'template_id']);
+        return $this->hasOne( PageTemplate::class, ['id' => 'template_id'] );
     }
 
     public function isPublished(): bool
@@ -82,10 +82,10 @@ class Page extends ActiveRecord
         return $this->status === self::STATUS_PUBLISHED;
     }
 
-    public static function findBySlug(string $slug, int $tenantId): ?static
+    public static function findBySlug( string $slug, int $tenantId ): ?static
     {
         return static::find()
-            ->where(['slug' => $slug, 'tenant_id' => $tenantId, 'status' => self::STATUS_PUBLISHED])
+            ->where( ['slug' => $slug, 'tenant_id' => $tenantId, 'status' => self::STATUS_PUBLISHED] )
             ->one();
     }
 }

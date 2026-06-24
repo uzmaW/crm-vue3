@@ -1,7 +1,7 @@
 {
     "name": "yiisoft/yii2-app-advanced",
-    "description": "Yii 2 Advanced Project Template",
-    "keywords": ["yii2", "framework", "advanced", "project template"],
+    "description": "Yii 2 Advanced Project Template with Multi-Package Architecture",
+    "keywords": ["yii2", "framework", "advanced", "crm", "rag", "ai", "search"],
     "homepage": "https://www.yiiframework.com/",
     "type": "project",
     "license": "BSD-3-Clause",
@@ -17,7 +17,14 @@
         "php": ">=8.2",
         "yiisoft/yii2": "~2.0.54",
         "yiisoft/yii2-bootstrap5": "~2.0.2",
-        "yiisoft/yii2-symfonymailer": "~2.0.3"
+        "yiisoft/yii2-symfonymailer": "~2.0.3",
+        "league/flysystem": "^3.0",
+        "league/flysystem-local": "^3.0",
+        "league/flysystem-aws-s3-v3": "^3.0",
+        "aws/aws-sdk-php": "^3.0",
+        "cboden/ratchet": "^0.4",
+        "openai-php/client": "^0.8",
+        "guzzlehttp/guzzle": "^7.0"
     },
     "require-dev": {
         "codeception/c3": "^2.8",
@@ -28,8 +35,11 @@
         "codeception/module-phpbrowser": "^3.0",
         "codeception/module-yii2": "^1.1",
         "codeception/verify": "^3.0",
+        "friendsofphp/php-cs-fixer": "^3.0",
         "phpstan/phpstan": "^2.1",
+        "squizlabs/php_codesniffer": "^3.0",
         "symfony/process": "^6.3",
+        "vimeo/psalm": "^6.0",
         "yiisoft/yii2-coding-standards": "^3.0",
         "yiisoft/yii2-debug": "~2.1.0",
         "yiisoft/yii2-faker": "~2.0.0",
@@ -63,7 +73,8 @@
         "process-timeout": 1800,
         "fxp-asset": {
             "enabled": false
-        }
+        },
+        "sort-packages": true
     },
     "repositories": [
         {
@@ -72,9 +83,64 @@
         }
     ],
     "scripts": {
-        "cs": "./vendor/bin/phpcs",
-        "cs-fix": "./vendor/bin/phpcbf",
-        "static": "./vendor/bin/phpstan --memory-limit=-1",
-        "tests": "./vendor/bin/codecept run --env php-builtin"
+        "php-cs-fixer": "php-cs-fixer fix --config=.php-cs-fixer.dist.php --dry-run --diff",
+        "php-cs-fixer:fix": "php-cs-fixer fix --config=.php-cs-fixer.dist.php",
+        "php-cs-fixer:update": "php-cs-fixer self-update",
+        "phpcs": "phpcs",
+        "phpcs:fix": "phpcbf",
+        "phpstan": "phpstan analyse --memory-limit=-1",
+        "psalm": "psalm --no-cache",
+        "lint": [
+            "@php-cs-fixer",
+            "@phpcs",
+            "@phpstan"
+        ],
+        "lint:fix": [
+            "@php-cs-fixer:fix",
+            "@phpcs:fix"
+        ],
+        "cs": "@php-cs-fixer:fix",
+        "cs:check": "@php-cs-fixer",
+        "static": "@phpstan",
+        "static:full": [
+            "@phpstan",
+            "@psalm"
+        ],
+        "tests": "codecept run --env php-builtin",
+        "tests:unit": "codecept run common tests/unit",
+        "tests:functional": "codecept run frontend tests/functional",
+        "tests:all": [
+            "@tests:unit",
+            "@tests:functional"
+        ],
+        "quality": [
+            "@lint",
+            "@tests"
+        ],
+        "pre-commit": [
+            "@php-cs-fixer:fix",
+            "@phpcs:fix",
+            "@phpstan",
+            "@tests:unit"
+        ]
+    },
+    "scripts-descriptions": {
+        "php-cs-fixer": "Check code style with PHP CS Fixer (dry-run)",
+        "php-cs-fixer:fix": "Fix code style with PHP CS Fixer",
+        "phpcs": "Check code style with PHP_CodeSniffer",
+        "phpcs:fix": "Fix code style with PHP_CodeSniffer",
+        "phpstan": "Run PHPStan static analysis",
+        "psalm": "Run Psalm static analysis",
+        "lint": "Run all linting checks",
+        "lint:fix": "Fix all linting issues",
+        "cs": "Alias for php-cs-fixer:fix",
+        "cs:check": "Check code style without fixing",
+        "static": "Alias for phpstan",
+        "static:full": "Run all static analysis tools",
+        "tests": "Run all tests",
+        "tests:unit": "Run unit tests only",
+        "tests:functional": "Run functional tests only",
+        "quality": "Run all quality checks",
+        "pre-commit": "Run pre-commit hooks"
     }
 }

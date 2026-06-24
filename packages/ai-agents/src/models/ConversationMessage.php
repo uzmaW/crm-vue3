@@ -4,16 +4,17 @@ declare(strict_types=1);
 
 namespace packages\ai\src\models;
 
-use Yii;
 use yii\db\ActiveRecord;
 
 /**
- * ConversationMessage model
+ * ConversationMessage model.
  */
 class ConversationMessage extends ActiveRecord
 {
     public const ROLE_USER = 'user';
+
     public const ROLE_ASSISTANT = 'assistant';
+
     public const ROLE_SYSTEM = 'system';
 
     public static function tableName(): string
@@ -46,6 +47,6 @@ class ConversationMessage extends ActiveRecord
 
     public function getConversation(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Conversation::class, ['id' => 'conversation_id']);
+        return $this->hasOne( Conversation::class, ['id' => 'conversation_id'] );
     }
 }

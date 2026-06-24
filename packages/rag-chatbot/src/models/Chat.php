@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace packages\rag\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * Chat - chat session with RAG chatbot
+ * Chat - chat session with RAG chatbot.
  */
 class Chat extends ActiveRecord
 {
@@ -51,12 +50,12 @@ class Chat extends ActiveRecord
 
     public function getKnowledgeBase(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(KnowledgeBase::class, ['id' => 'knowledge_base_id']);
+        return $this->hasOne( KnowledgeBase::class, ['id' => 'knowledge_base_id'] );
     }
 
     public function getMessages(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(ChatMessage::class, ['chat_id' => 'id'])
-            ->orderBy('created_at ASC');
+        return $this->hasMany( ChatMessage::class, ['chat_id' => 'id'] )
+            ->orderBy( 'created_at ASC' );
     }
 }

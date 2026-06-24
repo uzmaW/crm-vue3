@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 use backend\assets\AppAsset;
 
-AppAsset::register($this);
+AppAsset::register( $this );
 
 $this->registerCsrfMetaTags();
 $this->registerMetaTag(
@@ -19,7 +19,8 @@ $this->registerMetaTag(
         'content' => 'width=device-width, initial-scale=1',
     ],
 );
-if (!empty($this->params['meta_description'])) {
+if ( !empty( $this->params['meta_description'] ) )
+{
     $this->registerMetaTag(
         [
             'name' => 'description',
@@ -27,7 +28,8 @@ if (!empty($this->params['meta_description'])) {
         ],
     );
 }
-if (!empty($this->params['meta_keywords'])) {
+if ( !empty( $this->params['meta_keywords'] ) )
+{
     $this->registerMetaTag(
         [
             'name' => 'keywords',
@@ -39,6 +41,6 @@ $this->registerLinkTag(
     [
         'rel' => 'icon',
         'type' => 'image/x-icon',
-        'href' => Yii::getAlias('@web/favicon.ico'),
+        'href' => Yii::getAlias( '@web/favicon.ico' ),
     ],
 );

@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace packages\crm\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * Contact model
+ * Contact model.
  *
  * @property int $id
  * @property int $tenant_id
@@ -68,21 +67,21 @@ class Contact extends ActiveRecord
 
     public function getFullName(): string
     {
-        return trim($this->first_name . ' ' . $this->last_name);
+        return trim( $this->first_name . ' ' . $this->last_name );
     }
 
     public function getCompany(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Company::class, ['id' => 'company_id']);
+        return $this->hasOne( Company::class, ['id' => 'company_id'] );
     }
 
     public function getDeals(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Deal::class, ['contact_id' => 'id']);
+        return $this->hasMany( Deal::class, ['contact_id' => 'id'] );
     }
 
     public function getActivities(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Activity::class, ['contact_id' => 'id']);
+        return $this->hasMany( Activity::class, ['contact_id' => 'id'] );
     }
 }

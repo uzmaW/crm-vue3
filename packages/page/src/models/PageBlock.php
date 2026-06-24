@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace packages\page\src\models;
 
-use Yii;
 use yii\db\ActiveRecord;
 
 /**
- * PageBlock model - reusable content blocks for page building
+ * PageBlock model - reusable content blocks for page building.
  *
  * @property int $id
  * @property int $tenant_id

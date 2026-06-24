@@ -14,6 +14,7 @@ use yii\mail\MessageInterface;
 final class ResendVerificationEmailFormTest extends Unit
 {
     protected UnitTester $tester;
+
     public function _before(): void
     {
         $this->tester->haveFixtures(
@@ -32,12 +33,12 @@ final class ResendVerificationEmailFormTest extends Unit
 
         $model->attributes = ['email' => 'aaa@bbb.cc'];
 
-        verify($model->validate())
+        verify( $model->validate() )
             ->false();
-        verify($model->hasErrors())
+        verify( $model->hasErrors() )
             ->true();
-        verify($model->getFirstError('email'))
-            ->equals('There is no user with this email address.');
+        verify( $model->getFirstError( 'email' ) )
+            ->equals( 'There is no user with this email address.' );
     }
 
     public function testEmptyEmailAddress(): void
@@ -46,12 +47,12 @@ final class ResendVerificationEmailFormTest extends Unit
 
         $model->attributes = ['email' => ''];
 
-        verify($model->validate())
+        verify( $model->validate() )
             ->false();
-        verify($model->hasErrors())
+        verify( $model->hasErrors() )
             ->true();
-        verify($model->getFirstError('email'))
-            ->equals('Email cannot be blank.');
+        verify( $model->getFirstError( 'email' ) )
+            ->equals( 'Email cannot be blank.' );
     }
 
     public function testResendToActiveUser(): void
@@ -60,12 +61,12 @@ final class ResendVerificationEmailFormTest extends Unit
 
         $model->attributes = ['email' => 'test2@mail.com'];
 
-        verify($model->validate())
+        verify( $model->validate() )
             ->false();
-        verify($model->hasErrors())
+        verify( $model->hasErrors() )
             ->true();
-        verify($model->getFirstError('email'))
-            ->equals('There is no user with this email address.');
+        verify( $model->getFirstError( 'email' ) )
+            ->equals( 'There is no user with this email address.' );
     }
 
     public function testSuccessfullyResend(): void
@@ -74,24 +75,24 @@ final class ResendVerificationEmailFormTest extends Unit
 
         $model->attributes = ['email' => 'test@mail.com'];
 
-        verify($model->validate())
+        verify( $model->validate() )
             ->true();
-        verify($model->hasErrors())
+        verify( $model->hasErrors() )
             ->false();
-        verify($model->sendEmail(Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name))
+        verify( $model->sendEmail( Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name ) )
             ->true();
 
         $this->tester->seeEmailIsSent();
         $mail = $this->tester->grabLastSentEmail();
 
-        verify($mail)->instanceOf(MessageInterface::class);
-        verify($mail->getTo())
-            ->arrayHasKey('test@mail.com');
-        verify($mail->getFrom())
-            ->arrayHasKey(Yii::$app->params['supportEmail']);
-        verify($mail->getSubject())
-            ->equals('Account registration at ' . Yii::$app->name);
-        verify($mail->toString())
-            ->stringContainsString('4ch0qbfhvWwkcuWqjN8SWRq72SOw1KYT_1548675330');
+        verify( $mail )->instanceOf( MessageInterface::class );
+        verify( $mail->getTo() )
+            ->arrayHasKey( 'test@mail.com' );
+        verify( $mail->getFrom() )
+            ->arrayHasKey( Yii::$app->params['supportEmail'] );
+        verify( $mail->getSubject() )
+            ->equals( 'Account registration at ' . Yii::$app->name );
+        verify( $mail->toString() )
+            ->stringContainsString( '4ch0qbfhvWwkcuWqjN8SWRq72SOw1KYT_1548675330' );
     }
 }

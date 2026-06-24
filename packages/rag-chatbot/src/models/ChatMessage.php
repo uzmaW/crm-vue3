@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace packages\rag\src\models;
 
-use Yii;
 use yii\db\ActiveRecord;
 
 /**
- * ChatMessage - messages in RAG chat
+ * ChatMessage - messages in RAG chat.
  */
 class ChatMessage extends ActiveRecord
 {
     public const ROLE_USER = 'user';
+
     public const ROLE_ASSISTANT = 'assistant';
 
     public static function tableName(): string
@@ -47,6 +47,6 @@ class ChatMessage extends ActiveRecord
 
     public function getChat(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Chat::class, ['id' => 'chat_id']);
+        return $this->hasOne( Chat::class, ['id' => 'chat_id'] );
     }
 }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace packages\ai\src\services;
 
-use packages\ai\src\models\Agent;
+use Exception;
 use packages\ai\src\models\Task;
 
 class TaskExecutor
@@ -14,37 +14,40 @@ class TaskExecutor
     ) {}
 
     /**
-     * Execute an AI task
+     * Execute an AI task.
      */
-    public function execute(Task $Task): Task
+    public function execute( Task $Task ): Task
     {
         $Task->status = Task::STATUS_RUNNING;
         $Task->save();
 
-        try {
+        try
+        {
             $agent = $Task->agent;
-            $provider = $this->providerFactory->create($agent->provider, [
+            $provider = $this->providerFactory->create( $agent->provider, [
                 'model' => $agent->model,
-            ]);
+            ] );
 
             $input = $Task->input;
-            $prompt = $input['prompt'] ?? $input['message'] ?? json_encode($input);
+            $prompt = $input['prompt'] ?? $input['message'] ?? json_encode( $input );
 
             // Add system prompt if available
             $messages = [];
-            if ($agent->system_prompt) {
+            if ( $agent->system_prompt )
+            {
                 $messages[] = ['role' => 'system', 'content' => $agent->system_prompt];
             }
             $messages[] = ['role' => 'user', 'content' => $prompt];
 
-            $response = $provider->chat($messages);
+            $response = $provider->chat( $messages );
 
             $Task->output = [
                 'content' => $response['content'],
                 'usage' => $response['usage'] ?? [],
             ];
             $Task->status = Task::STATUS_COMPLETED;
-        } catch (\Exception $e) {
+        } catch ( Exception $e )
+        {
             $Task->output = ['error' => $e->getMessage()];
             $Task->status = Task::STATUS_FAILED;
         }
@@ -54,9 +57,9 @@ class TaskExecutor
     }
 
     /**
-     * Execute a task from scratch
+     * Execute a task from scratch.
      */
-    public function run(int $tenantId, int $agentId, string $type, array $input): Task
+    public function run( int $tenantId, int $agentId, string $type, array $input ): Task
     {
         $task = new Task();
         $task->tenant_id = $tenantId;
@@ -65,6 +68,6 @@ class TaskExecutor
         $task->input = $input;
         $task->save();
 
-        return $this->execute($task);
+        return $this->execute( $task );
     }
 }

@@ -4,33 +4,36 @@ declare(strict_types=1);
 
 namespace packages\ai\src\providers;
 
-use packages\ai\src\interfaces\AiProviderInterface;
+use Exception;
 use GuzzleHttp\Client;
+use packages\ai\src\interfaces\AiProviderInterface;
 
 class OllamaProvider implements AiProviderInterface
 {
     private Client $client;
+
     private string $model;
+
     private string $baseUrl;
 
-    public function __construct(string $baseUrl = 'http://localhost:11434', string $model = 'llama3')
+    public function __construct( string $baseUrl = 'http://localhost:11434', string $model = 'llama3' )
     {
-        $this->client = new Client(['base_uri' => $baseUrl]);
+        $this->client = new Client( ['base_uri' => $baseUrl] );
         $this->model = $model;
         $this->baseUrl = $baseUrl;
     }
 
-    public function chat(array $messages, array $options = []): array
+    public function chat( array $messages, array $options = [] ): array
     {
-        $response = $this->client->post('/api/chat', [
+        $response = $this->client->post( '/api/chat', [
             'json' => [
                 'model' => $options['model'] ?? $this->model,
                 'messages' => $messages,
                 'stream' => false,
             ],
-        ]);
+        ] );
 
-        $data = json_decode($response->getBody()->getContents(), true);
+        $data = json_decode( $response->getBody()->getContents(), true );
 
         return [
             'content' => $data['message']['content'] ?? '',
@@ -38,22 +41,22 @@ class OllamaProvider implements AiProviderInterface
             'usage' => [
                 'prompt_tokens' => $data['prompt_eval_count'] ?? 0,
                 'completion_tokens' => $data['eval_count'] ?? 0,
-                'total_tokens' => ($data['prompt_eval_count'] ?? 0) + ($data['eval_count'] ?? 0),
+                'total_tokens' => ( $data['prompt_eval_count'] ?? 0 ) + ( $data['eval_count'] ?? 0 ),
             ],
         ];
     }
 
-    public function complete(string $prompt, array $options = []): string
+    public function complete( string $prompt, array $options = [] ): string
     {
-        $response = $this->client->post('/api/generate', [
+        $response = $this->client->post( '/api/generate', [
             'json' => [
                 'model' => $options['model'] ?? $this->model,
                 'prompt' => $prompt,
                 'stream' => false,
             ],
-        ]);
+        ] );
 
-        $data = json_decode($response->getBody()->getContents(), true);
+        $data = json_decode( $response->getBody()->getContents(), true );
         return $data['response'] ?? '';
     }
 
@@ -64,10 +67,12 @@ class OllamaProvider implements AiProviderInterface
 
     public function isAvailable(): bool
     {
-        try {
-            $response = $this->client->get('/api/tags');
+        try
+        {
+            $response = $this->client->get( '/api/tags' );
             return $response->getStatusCode() === 200;
-        } catch (\Exception) {
+        } catch ( Exception )
+        {
             return false;
         }
     }

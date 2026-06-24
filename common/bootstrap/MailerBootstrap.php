@@ -20,10 +20,10 @@ use yii\mail\MailerInterface;
 final class MailerBootstrap implements BootstrapInterface
 {
     /**
-     * @param Application $app Application instance.
+     * @param Application $app application instance
      */
-    public function bootstrap($app): void
+    public function bootstrap( $app ): void
     {
-        Yii::$container->setSingleton(MailerInterface::class, $app->mailer);
+        Yii::$container->setSingleton( MailerInterface::class, $app->mailer );
     }
 }

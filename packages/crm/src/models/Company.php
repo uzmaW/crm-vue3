@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace packages\crm\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * Company model
+ * Company model.
  */
 class Company extends ActiveRecord
 {
@@ -50,11 +49,11 @@ class Company extends ActiveRecord
 
     public function getContacts(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Contact::class, ['company_id' => 'id']);
+        return $this->hasMany( Contact::class, ['company_id' => 'id'] );
     }
 
     public function getDeals(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Deal::class, ['company_id' => 'id']);
+        return $this->hasMany( Deal::class, ['company_id' => 'id'] );
     }
 }

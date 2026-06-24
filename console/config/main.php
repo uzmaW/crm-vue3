@@ -11,39 +11,39 @@ $params = array_merge(
 
 return [
     'id' => 'app-console',
-    'basePath' => dirname(__DIR__),
+    'basePath' => dirname( __DIR__ ),
     'bootstrap' => ['log'],
     'controllerNamespace' => 'console\controllers',
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
-        '@npm'   => '@vendor/npm-asset',
+        '@npm' => '@vendor/npm-asset',
     ],
     'controllerMap' => [
         'fixture' => [
-            'class' => \yii\console\controllers\FixtureController::class,
+            'class' => yii\console\controllers\FixtureController::class,
             'namespace' => 'common\fixtures',
         ],
         'tenant' => [
-            'class' => \packages\tenant\src\console\TenantController::class,
+            'class' => packages\tenant\src\console\TenantController::class,
         ],
         'rt' => [
-            'class' => \packages\realtime\src\console\RtcController::class,
+            'class' => packages\realtime\src\console\RtcController::class,
         ],
     ],
     'components' => [
         'log' => [
             'targets' => [
                 [
-                    'class' => \yii\log\FileTarget::class,
+                    'class' => yii\log\FileTarget::class,
                     'levels' => ['error', 'warning'],
                 ],
             ],
         ],
         'tenantContext' => [
-            'class' => \packages\tenant\src\TenantContext::class,
+            'class' => packages\tenant\src\TenantContext::class,
         ],
         'tenantService' => [
-            'class' => \packages\tenant\src\services\TenantService::class,
+            'class' => packages\tenant\src\services\TenantService::class,
         ],
     ],
     'params' => $params,

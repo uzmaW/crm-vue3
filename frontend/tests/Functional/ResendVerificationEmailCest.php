@@ -11,6 +11,7 @@ use frontend\tests\Support\FunctionalTester;
 final class ResendVerificationEmailCest
 {
     protected string $formId = '#resend-verification-email-form';
+
     public function _fixtures(): array
     {
         return [
@@ -21,60 +22,60 @@ final class ResendVerificationEmailCest
         ];
     }
 
-    public function _before(FunctionalTester $I): void
+    public function _before( FunctionalTester $I ): void
     {
-        $I->amOnRoute('/site/resend-verification-email');
+        $I->amOnRoute( '/site/resend-verification-email' );
     }
 
-    protected function formParams(string $email): array
+    protected function formParams( string $email ): array
     {
         return [
             'ResendVerificationEmailForm[email]' => $email,
         ];
     }
 
-    public function checkPage(FunctionalTester $I): void
+    public function checkPage( FunctionalTester $I ): void
     {
-        $I->see('Resend verification email', 'h1');
-        $I->see('Enter your email to receive a new verification link');
+        $I->see( 'Resend verification email', 'h1' );
+        $I->see( 'Enter your email to receive a new verification link' );
     }
 
-    public function checkEmptyField(FunctionalTester $I): void
+    public function checkEmptyField( FunctionalTester $I ): void
     {
-        $I->submitForm($this->formId, $this->formParams(''));
-        $I->seeValidationError('Email cannot be blank.');
+        $I->submitForm( $this->formId, $this->formParams( '' ) );
+        $I->seeValidationError( 'Email cannot be blank.' );
     }
 
-    public function checkWrongEmailFormat(FunctionalTester $I): void
+    public function checkWrongEmailFormat( FunctionalTester $I ): void
     {
-        $I->submitForm($this->formId, $this->formParams('abcd.com'));
-        $I->seeValidationError('Email is not a valid email address.');
+        $I->submitForm( $this->formId, $this->formParams( 'abcd.com' ) );
+        $I->seeValidationError( 'Email is not a valid email address.' );
     }
 
-    public function checkWrongEmail(FunctionalTester $I): void
+    public function checkWrongEmail( FunctionalTester $I ): void
     {
-        $I->submitForm($this->formId, $this->formParams('wrong@email.com'));
-        $I->seeValidationError('There is no user with this email address.');
+        $I->submitForm( $this->formId, $this->formParams( 'wrong@email.com' ) );
+        $I->seeValidationError( 'There is no user with this email address.' );
     }
 
-    public function checkAlreadyVerifiedEmail(FunctionalTester $I): void
+    public function checkAlreadyVerifiedEmail( FunctionalTester $I ): void
     {
-        $I->submitForm($this->formId, $this->formParams('test2@mail.com'));
-        $I->seeValidationError('There is no user with this email address.');
+        $I->submitForm( $this->formId, $this->formParams( 'test2@mail.com' ) );
+        $I->seeValidationError( 'There is no user with this email address.' );
     }
 
-    public function checkSendSuccessfully(FunctionalTester $I): void
+    public function checkSendSuccessfully( FunctionalTester $I ): void
     {
-        $I->submitForm($this->formId, $this->formParams('test@mail.com'));
+        $I->submitForm( $this->formId, $this->formParams( 'test@mail.com' ) );
         $I->canSeeEmailIsSent();
         $I->seeRecord(
-            User::class, 
+            User::class,
             [
                 'email' => 'test@mail.com',
                 'username' => 'test.test',
                 'status' => User::STATUS_INACTIVE,
             ],
         );
-        $I->see('Check your email for further instructions.');
+        $I->see( 'Check your email for further instructions.' );
     }
 }

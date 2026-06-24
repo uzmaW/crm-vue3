@@ -11,6 +11,7 @@ use yii\mail\MailerInterface;
 class ResendVerificationEmailForm extends Model
 {
     public string $email = '';
+
     /**
      * {@inheritdoc}
      */
@@ -31,20 +32,21 @@ class ResendVerificationEmailForm extends Model
     /**
      * Sends confirmation email to user.
      *
-     * @param MailerInterface $mailer the mailer component.
-     * @param string $supportEmail the support email address.
-     * @param string $appName the application name.
+     * @param MailerInterface $mailer the mailer component
+     * @param string $supportEmail the support email address
+     * @param string $appName the application name
      *
-     * @return bool whether the email was sent.
+     * @return bool whether the email was sent
      */
-    public function sendEmail(MailerInterface $mailer, string $supportEmail, string $appName): bool
+    public function sendEmail( MailerInterface $mailer, string $supportEmail, string $appName ): bool
     {
-        $user = User::findOne([
+        $user = User::findOne( [
             'email' => $this->email,
             'status' => User::STATUS_INACTIVE,
-        ]);
+        ] );
 
-        if ($user === null) {
+        if ( $user === null )
+        {
             return false;
         }
 
@@ -53,9 +55,9 @@ class ResendVerificationEmailForm extends Model
                 ['html' => 'emailVerify-html', 'text' => 'emailVerify-text'],
                 ['user' => $user],
             )
-            ->setFrom([$supportEmail => $appName . ' robot'])
-            ->setTo($this->email)
-            ->setSubject('Account registration at ' . $appName)
+            ->setFrom( [$supportEmail => $appName . ' robot'] )
+            ->setTo( $this->email )
+            ->setSubject( 'Account registration at ' . $appName )
             ->send();
     }
 }

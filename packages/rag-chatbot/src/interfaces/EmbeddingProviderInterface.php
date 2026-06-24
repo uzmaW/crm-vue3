@@ -7,22 +7,22 @@ namespace packages\rag\src\interfaces;
 interface EmbeddingProviderInterface
 {
     /**
-     * Generate embedding vector for text
+     * Generate embedding vector for text.
      */
-    public function embed(string $text): array;
+    public function embed( string $text ): array;
 
     /**
-     * Generate embeddings for multiple texts
+     * Generate embeddings for multiple texts.
      */
-    public function embedBatch(array $texts): array;
+    public function embedBatch( array $texts ): array;
 
     /**
-     * Get embedding dimension
+     * Get embedding dimension.
      */
     public function getDimension(): int;
 
     /**
-     * Get provider name
+     * Get provider name.
      */
     public function getName(): string;
 }

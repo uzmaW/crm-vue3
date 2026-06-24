@@ -1,21 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ruleset name="Yii2">
-    <rule ref="vendor/yiisoft/yii2-coding-standards/Yii2"></rule>
+<ruleset name="Yii2 Advanced Application">
+    <description>PHP coding standards for Yii2 Advanced Application</description>
 
-    <!-- generate relative paths -->
+    <!-- Show progress and use colors -->
+    <arg value="sp" name="extensions"/>
+    <arg name="colors"/>
     <arg name="basepath" value="."/>
+
+    <!-- Use PSR-12 as base -->
+    <rule ref="PSR12"/>
+
+    <!-- Include custom rules -->
+    <rule ref="Generic.Strings.UnnecessaryStringConcat">
+        <exclude-pattern>*/views/*</exclude-pattern>
+    </rule>
 
     <!-- directories to check -->
     <file>backend/assets</file>
     <file>backend/controllers</file>
     <file>backend/models</file>
     <file>backend/views</file>
+    <file>common/assets</file>
+    <file>common/bootstrap</file>
     <file>common/fixtures</file>
     <file>common/mail</file>
     <file>common/models</file>
     <file>common/widgets</file>
+    <file>common/tests/unit</file>
+    <file>console/controllers</file>
+    <file>console/models</file>
     <file>frontend/assets</file>
     <file>frontend/controllers</file>
-    <file>frontend/models</file>    
+    <file>frontend/models</file>
     <file>frontend/views</file>
+    <file>frontend/tests</file>
+
+    <!-- Package directories -->
+    <file>packages/tenant/src</file>
+    <file>packages/upload/src</file>
+    <file>packages/page/src</file>
+    <file>packages/crm/src</file>
+    <file>packages/realtime/src</file>
+    <file>packages/ai-agents/src</file>
+    <file>packages/face-detection/src</file>
+    <file>packages/rag-chatbot/src</file>
+    <file>packages/ai-chat/src</file>
+
+    <!-- Exclude vendor and runtime -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/runtime/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/assets/*</exclude-pattern>
+    <exclude-pattern>*/.git/*</exclude-pattern>
 </ruleset>

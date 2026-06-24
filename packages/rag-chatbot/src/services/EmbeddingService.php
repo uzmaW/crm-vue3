@@ -14,27 +14,29 @@ class EmbeddingService
     ) {}
 
     /**
-     * Generate and store embedding for a chunk
+     * Generate and store embedding for a chunk.
      */
-    public function embedChunk(Chunk $chunk): bool
+    public function embedChunk( Chunk $chunk ): bool
     {
-        $embedding = $this->provider->embed($chunk->content);
-        $chunk->embedding = json_encode($embedding);
+        $embedding = $this->provider->embed( $chunk->content );
+        $chunk->embedding = json_encode( $embedding );
         return $chunk->save();
     }
 
     /**
-     * Generate embeddings for multiple chunks
+     * Generate embeddings for multiple chunks.
      */
-    public function embedChunks(array $chunks): int
+    public function embedChunks( array $chunks ): int
     {
-        $texts = array_map(fn(Chunk $c) => $c->content, $chunks);
-        $embeddings = $this->provider->embedBatch($texts);
+        $texts = array_map( fn ( Chunk $c ) => $c->content, $chunks );
+        $embeddings = $this->provider->embedBatch( $texts );
 
         $embedded = 0;
-        foreach ($chunks as $index => $chunk) {
-            if (isset($embeddings[$index])) {
-                $chunk->embedding = json_encode($embeddings[$index]);
+        foreach ( $chunks as $index => $chunk )
+        {
+            if ( isset( $embeddings[$index] ) )
+            {
+                $chunk->embedding = json_encode( $embeddings[$index] );
                 $chunk->save();
                 $embedded++;
             }
@@ -44,11 +46,11 @@ class EmbeddingService
     }
 
     /**
-     * Generate embedding for query text
+     * Generate embedding for query text.
      */
-    public function embedQuery(string $query): array
+    public function embedQuery( string $query ): array
     {
-        return $this->provider->embed($query);
+        return $this->provider->embed( $query );
     }
 
     public function getProviderName(): string

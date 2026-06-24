@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace packages\page\src\models;
 
-use Yii;
 use yii\db\ActiveRecord;
 
 /**
- * PageTemplate model
+ * PageTemplate model.
  *
  * @property int $id
  * @property int $tenant_id
@@ -46,6 +45,6 @@ class PageTemplate extends ActiveRecord
 
     public function getPages(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Page::class, ['template_id' => 'id']);
+        return $this->hasMany( Page::class, ['template_id' => 'id'] );
     }
 }

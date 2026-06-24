@@ -13,10 +13,15 @@ use yii\mail\MailerInterface;
 class ContactForm extends Model
 {
     public string $name = '';
+
     public string $email = '';
+
     public string $subject = '';
+
     public string $body = '';
+
     public string $verifyCode = '';
+
     /**
      * {@inheritdoc}
      */
@@ -45,21 +50,21 @@ class ContactForm extends Model
     /**
      * Sends an email to the specified email address using the information collected by this model.
      *
-     * @param MailerInterface $mailer the mailer component.
-     * @param string $email the target email address.
-     * @param string $senderEmail the sender email address.
-     * @param string $senderName the sender name.
+     * @param MailerInterface $mailer the mailer component
+     * @param string $email the target email address
+     * @param string $senderEmail the sender email address
+     * @param string $senderName the sender name
      *
-     * @return bool whether the email was sent.
+     * @return bool whether the email was sent
      */
-    public function sendEmail(MailerInterface $mailer, string $email, string $senderEmail, string $senderName): bool
+    public function sendEmail( MailerInterface $mailer, string $email, string $senderEmail, string $senderName ): bool
     {
         return $mailer->compose()
-            ->setTo($email)
-            ->setFrom([$senderEmail => $senderName])
-            ->setReplyTo([$this->email => $this->name])
-            ->setSubject($this->subject)
-            ->setTextBody($this->body)
+            ->setTo( $email )
+            ->setFrom( [$senderEmail => $senderName] )
+            ->setReplyTo( [$this->email => $this->name] )
+            ->setSubject( $this->subject )
+            ->setTextBody( $this->body )
             ->send();
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace packages\crm\src\controllers;
 
 use packages\crm\src\services\CrmService;
+use Yii;
 use yii\web\Controller;
 
 class DashboardController extends Controller
@@ -15,7 +16,7 @@ class DashboardController extends Controller
         private readonly CrmService $crmService,
         $config = []
     ) {
-        parent::__construct($id, $module, $config);
+        parent::__construct( $id, $module, $config );
     }
 
     public function behaviors(): array
@@ -30,9 +31,9 @@ class DashboardController extends Controller
 
     public function actionIndex(): string
     {
-        $tenantId = \Yii::$app->get('tenantContext')?->getTenantId() ?? 0;
-        $stats = $this->crmService->getDashboardStats($tenantId);
+        $tenantId = Yii::$app->get( 'tenantContext' )?->getTenantId() ?? 0;
+        $stats = $this->crmService->getDashboardStats( $tenantId );
 
-        return $this->render('index', ['stats' => $stats]);
+        return $this->render( 'index', ['stats' => $stats] );
     }
 }

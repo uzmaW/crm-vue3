@@ -13,7 +13,7 @@ use yii\web\ErrorAction;
 use yii\web\Response;
 
 /**
- * Site controller
+ * Site controller.
  */
 class SiteController extends Controller
 {
@@ -65,7 +65,7 @@ class SiteController extends Controller
      */
     public function actionIndex(): string
     {
-        return $this->render('index');
+        return $this->render( 'index' );
     }
 
     /**
@@ -75,22 +75,24 @@ class SiteController extends Controller
      */
     public function actionLogin(): string|Response
     {
-        if (!Yii::$app->user->isGuest) {
+        if ( !Yii::$app->user->isGuest )
+        {
             return $this->goHome();
         }
 
         $this->layout = 'blank';
 
         $model = new LoginForm();
-        if ($model->load(Yii::$app->request->post()) && $model->login()) {
+        if ( $model->load( Yii::$app->request->post() ) && $model->login() )
+        {
             return $this->goBack();
         }
 
         $model->password = '';
 
-        return $this->render('login', [
+        return $this->render( 'login', [
             'model' => $model,
-        ]);
+        ] );
     }
 
     /**

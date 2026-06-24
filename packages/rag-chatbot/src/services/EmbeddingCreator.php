@@ -4,20 +4,24 @@ declare(strict_types=1);
 
 namespace packages\rag\src\services;
 
-use packages\rag\src\models\Document;
+use Exception;
+use packages\rag\src\interfaces\EmbeddingProviderInterface;
 use packages\rag\src\models\Chunk;
+use packages\rag\src\models\Document;
 use packages\rag\src\models\KnowledgeBase;
 use packages\rag\src\providers\EmbeddingProviderFactory;
-use packages\rag\src\interfaces\EmbeddingProviderInterface;
+use Yii;
 
 /**
  * EmbeddingCreator - Processes documents and creates embeddings
- * for semantic search and RAG
+ * for semantic search and RAG.
  */
 class EmbeddingCreator
 {
     private EmbeddingProviderInterface $provider;
+
     private DocumentProcessor $documentProcessor;
+
     private int $batchSize;
 
     public function __construct(
@@ -33,19 +37,20 @@ class EmbeddingCreator
     }
 
     /**
-     * Process a document: chunk it and create embeddings
+     * Process a document: chunk it and create embeddings.
      */
-    public function processDocument(Document $document): array
+    public function processDocument( Document $document ): array
     {
         // Step 1: Chunk the document
-        $chunks = $this->documentProcessor->process($document);
-        
-        if (empty($chunks)) {
+        $chunks = $this->documentProcessor->process( $document );
+
+        if ( empty( $chunks ) )
+        {
             return [];
         }
 
         // Step 2: Create embeddings for all chunks
-        $embedded = $this->embedChunks($chunks);
+        $embedded = $this->embedChunks( $chunks );
 
         // Step 3: Update document status
         $document->status = 'indexed';
@@ -55,13 +60,13 @@ class EmbeddingCreator
     }
 
     /**
-     * Process entire knowledge base
+     * Process entire knowledge base.
      */
-    public function processKnowledgeBase(KnowledgeBase $kb): array
+    public function processKnowledgeBase( KnowledgeBase $kb ): array
     {
         $documents = Document::find()
-            ->where(['knowledge_base_id' => $kb->id])
-            ->andWhere(['status' => ['pending', 'processing']])
+            ->where( ['knowledge_base_id' => $kb->id] )
+            ->andWhere( ['status' => ['pending', 'processing']] )
             ->all();
 
         $results = [
@@ -71,13 +76,16 @@ class EmbeddingCreator
             'errors' => [],
         ];
 
-        foreach ($documents as $document) {
-            try {
-                $chunks = $this->processDocument($document);
+        foreach ( $documents as $document )
+        {
+            try
+            {
+                $chunks = $this->processDocument( $document );
                 $results['documents_processed']++;
-                $results['chunks_created'] += count($chunks);
-                $results['embeddings_created'] += count($chunks);
-            } catch (\Exception $e) {
+                $results['chunks_created'] += count( $chunks );
+                $results['embeddings_created'] += count( $chunks );
+            } catch ( Exception $e )
+            {
                 $results['errors'][] = [
                     'document_id' => $document->id,
                     'error' => $e->getMessage(),
@@ -87,7 +95,7 @@ class EmbeddingCreator
 
         // Update KB status
         $kb->document_count = Document::find()
-            ->where(['knowledge_base_id' => $kb->id])
+            ->where( ['knowledge_base_id' => $kb->id] )
             ->count();
         $kb->status = KnowledgeBase::STATUS_READY;
         $kb->save();
@@ -96,29 +104,34 @@ class EmbeddingCreator
     }
 
     /**
-     * Embed chunks in batches
+     * Embed chunks in batches.
      */
-    public function embedChunks(array $chunks): array
+    public function embedChunks( array $chunks ): array
     {
         $embedded = [];
-        $batches = array_chunk($chunks, $this->batchSize);
+        $batches = array_chunk( $chunks, $this->batchSize );
 
-        foreach ($batches as $batch) {
-            $texts = array_map(fn(Chunk $c) => $c->content, $batch);
-            
-            try {
-                $embeddings = $this->provider->embedBatch($texts);
-                
-                foreach ($batch as $index => $chunk) {
-                    if (isset($embeddings[$index])) {
-                        $chunk->embedding = json_encode($embeddings[$index]);
+        foreach ( $batches as $batch )
+        {
+            $texts = array_map( fn ( Chunk $c ) => $c->content, $batch );
+
+            try
+            {
+                $embeddings = $this->provider->embedBatch( $texts );
+
+                foreach ( $batch as $index => $chunk )
+                {
+                    if ( isset( $embeddings[$index] ) )
+                    {
+                        $chunk->embedding = json_encode( $embeddings[$index] );
                         $chunk->save();
                         $embedded[] = $chunk;
                     }
                 }
-            } catch (\Exception $e) {
+            } catch ( Exception $e )
+            {
                 // Log error and continue
-                \Yii::error("Embedding error: " . $e->getMessage(), 'embedding');
+                Yii::error( "Embedding error: " . $e->getMessage(), 'embedding' );
             }
         }
 
@@ -126,22 +139,22 @@ class EmbeddingCreator
     }
 
     /**
-     * Create embedding for a single text (for queries)
+     * Create embedding for a single text (for queries).
      */
-    public function embedQuery(string $query): array
+    public function embedQuery( string $query ): array
     {
-        return $this->provider->embed($query);
+        return $this->provider->embed( $query );
     }
 
     /**
-     * Re-embed all chunks in knowledge base
+     * Re-embed all chunks in knowledge base.
      */
-    public function reindexKnowledgeBase(KnowledgeBase $kb): array
+    public function reindexKnowledgeBase( KnowledgeBase $kb ): array
     {
         // Clear existing embeddings
-        Chunk::updateAll(['embedding' => null], [
+        Chunk::updateAll( ['embedding' => null], [
             'tenant_id' => $kb->tenant_id,
-        ]);
+        ] );
 
         // Re-process all documents
         Document::updateAll(
@@ -149,11 +162,11 @@ class EmbeddingCreator
             ['knowledge_base_id' => $kb->id]
         );
 
-        return $this->processKnowledgeBase($kb);
+        return $this->processKnowledgeBase( $kb );
     }
 
     /**
-     * Get embedding provider info
+     * Get embedding provider info.
      */
     public function getProviderInfo(): array
     {

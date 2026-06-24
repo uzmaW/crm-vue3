@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace packages\crm\src\models;
 
-use Yii;
 use yii\db\ActiveRecord;
 
 /**
- * PipelineStage model
+ * PipelineStage model.
  */
 class PipelineStage extends ActiveRecord
 {
@@ -41,11 +40,11 @@ class PipelineStage extends ActiveRecord
 
     public function getPipeline(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Pipeline::class, ['id' => 'pipeline_id']);
+        return $this->hasOne( Pipeline::class, ['id' => 'pipeline_id'] );
     }
 
     public function getDeals(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Deal::class, ['stage_id' => 'id']);
+        return $this->hasMany( Deal::class, ['stage_id' => 'id'] );
     }
 }

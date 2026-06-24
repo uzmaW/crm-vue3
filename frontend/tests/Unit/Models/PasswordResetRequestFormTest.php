@@ -15,6 +15,7 @@ use yii\mail\MessageInterface;
 final class PasswordResetRequestFormTest extends Unit
 {
     protected UnitTester $tester;
+
     public function _before(): void
     {
         $this->tester->haveFixtures(
@@ -33,44 +34,44 @@ final class PasswordResetRequestFormTest extends Unit
 
         $model->email = 'not-existing-email@example.com';
 
-        verify($model->sendEmail(Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name))
+        verify( $model->sendEmail( Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name ) )
             ->false();
     }
 
     public function testNotSendEmailsToInactiveUser(): void
     {
-        $user = $this->tester->grabFixture('user', 1);
+        $user = $this->tester->grabFixture( 'user', 1 );
 
         $model = new PasswordResetRequestForm();
 
         $model->email = $user['email'];
 
-        verify($model->sendEmail(Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name))
+        verify( $model->sendEmail( Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name ) )
             ->false();
     }
 
     public function testSendEmailSuccessfully(): void
     {
-        $userFixture = $this->tester->grabFixture('user', 0);
+        $userFixture = $this->tester->grabFixture( 'user', 0 );
 
         $model = new PasswordResetRequestForm();
 
         $model->email = $userFixture['email'];
 
-        $user = User::findOne(['password_reset_token' => $userFixture['password_reset_token']]);
+        $user = User::findOne( ['password_reset_token' => $userFixture['password_reset_token']] );
 
-        verify($model->sendEmail(Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name))
+        verify( $model->sendEmail( Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name ) )
             ->notEmpty();
-        verify($user->password_reset_token)
+        verify( $user->password_reset_token )
             ->notEmpty();
 
         $emailMessage = $this->tester->grabLastSentEmail();
 
-        verify($emailMessage)
-            ->instanceOf(MessageInterface::class);
-        verify($emailMessage->getTo())
-            ->arrayHasKey($model->email);
-        verify($emailMessage->getFrom())
-            ->arrayHasKey(Yii::$app->params['supportEmail']);
+        verify( $emailMessage )
+            ->instanceOf( MessageInterface::class );
+        verify( $emailMessage->getTo() )
+            ->arrayHasKey( $model->email );
+        verify( $emailMessage->getFrom() )
+            ->arrayHasKey( Yii::$app->params['supportEmail'] );
     }
 }

@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace packages\ai\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * Conversation model
+ * Conversation model.
  */
 class Conversation extends ActiveRecord
 {
@@ -49,12 +48,12 @@ class Conversation extends ActiveRecord
 
     public function getAgent(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Agent::class, ['id' => 'agent_id']);
+        return $this->hasOne( Agent::class, ['id' => 'agent_id'] );
     }
 
     public function getMessages(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(ConversationMessage::class, ['conversation_id' => 'id'])
-            ->orderBy('created_at ASC');
+        return $this->hasMany( ConversationMessage::class, ['conversation_id' => 'id'] )
+            ->orderBy( 'created_at ASC' );
     }
 }

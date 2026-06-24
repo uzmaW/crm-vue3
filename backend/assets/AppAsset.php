@@ -2,6 +2,7 @@
 
 /**
  * @link https://www.yiiframework.com/
+ *
  * @copyright Copyright (c) 2008 Yii Software LLC
  * @license https://www.yiiframework.com/license/
  */
@@ -21,10 +22,13 @@ use yii\web\YiiAsset;
 class AppAsset extends AssetBundle
 {
     public $basePath = '@webroot';
+
     public $baseUrl = '@web';
+
     public $css = [
         'css/site.css',
     ];
+
     public $depends = [
         YiiAsset::class,
         BootstrapAsset::class,

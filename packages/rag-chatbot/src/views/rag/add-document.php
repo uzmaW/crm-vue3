@@ -6,7 +6,7 @@ use packages\rag\src\models\KnowledgeBase;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 
-/** @var KnowledgeBase $kb */
+/* @var KnowledgeBase $kb */
 
 $this->title = 'Add Document to ' . $kb->name;
 $this->params['breadcrumbs'][] = ['label' => 'RAG Knowledge Bases', 'url' => ['index']];
@@ -14,7 +14,7 @@ $this->params['breadcrumbs'][] = ['label' => $kb->name, 'url' => ['knowledge-bas
 $this->params['breadcrumbs'][] = 'Add Document';
 ?>
 <div class="rag-add-doc">
-    <h1><?= Html::encode($this->title) ?></h1>
+    <h1><?= Html::encode( $this->title ) ?></h1>
 
     <?php $form = ActiveForm::begin(); ?>
 
@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = 'Add Document';
     </div>
 
     <div class="form-group">
-        <?= Html::submitButton('Add Document', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton( 'Add Document', ['class' => 'btn btn-success'] ) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

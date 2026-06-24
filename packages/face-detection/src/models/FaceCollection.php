@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace packages\face\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * FaceCollection model - groups of faces
+ * FaceCollection model - groups of faces.
  */
 class FaceCollection extends ActiveRecord
 {
@@ -49,6 +48,6 @@ class FaceCollection extends ActiveRecord
 
     public function getFaces(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Face::class, ['collection_id' => 'id']);
+        return $this->hasMany( Face::class, ['collection_id' => 'id'] );
     }
 }

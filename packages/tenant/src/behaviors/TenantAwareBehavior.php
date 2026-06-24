@@ -27,7 +27,8 @@ class TenantAwareBehavior extends Behavior
 
     public function beforeInsert(): void
     {
-        if ($this->setTenantOnInsert) {
+        if ( $this->setTenantOnInsert )
+        {
             $this->owner->tenant_id = $this->getTenantId();
         }
     }
@@ -35,11 +36,12 @@ class TenantAwareBehavior extends Behavior
     /**
      * Scopes a query to the current tenant.
      */
-    public function tenantScope(ActiveQuery $query): ActiveQuery
+    public function tenantScope( ActiveQuery $query ): ActiveQuery
     {
         $tenantId = $this->getTenantId();
-        if ($tenantId !== null) {
-            $query->andWhere(['tenant_id' => $tenantId]);
+        if ( $tenantId !== null )
+        {
+            $query->andWhere( ['tenant_id' => $tenantId] );
         }
         return $query;
     }
@@ -47,7 +49,7 @@ class TenantAwareBehavior extends Behavior
     private function getTenantId(): ?int
     {
         /** @var TenantContext $context */
-        $context = Yii::$app->get('tenantContext');
+        $context = Yii::$app->get( 'tenantContext' );
         return $context->getTenantId();
     }
 }

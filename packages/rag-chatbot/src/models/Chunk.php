@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace packages\rag\src\models;
 
-use Yii;
 use yii\db\ActiveRecord;
 
 /**
- * Chunk - text chunks with embeddings for semantic search
+ * Chunk - text chunks with embeddings for semantic search.
  */
 class Chunk extends ActiveRecord
 {
@@ -42,6 +41,6 @@ class Chunk extends ActiveRecord
 
     public function getDocument(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Document::class, ['id' => 'document_id']);
+        return $this->hasOne( Document::class, ['id' => 'document_id'] );
     }
 }

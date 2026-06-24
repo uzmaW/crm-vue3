@@ -4,16 +4,17 @@ declare(strict_types=1);
 
 namespace packages\aichat\src\models;
 
-use Yii;
 use yii\db\ActiveRecord;
 
 /**
- * AiChatMessage - messages in AI chat
+ * AiChatMessage - messages in AI chat.
  */
 class AiChatMessage extends ActiveRecord
 {
     public const ROLE_USER = 'user';
+
     public const ROLE_ASSISTANT = 'assistant';
+
     public const ROLE_SYSTEM = 'system';
 
     public static function tableName(): string
@@ -46,6 +47,6 @@ class AiChatMessage extends ActiveRecord
 
     public function getSession(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(AiChatSession::class, ['id' => 'session_id']);
+        return $this->hasOne( AiChatSession::class, ['id' => 'session_id'] );
     }
 }

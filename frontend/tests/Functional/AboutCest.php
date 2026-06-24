@@ -8,9 +8,9 @@ use frontend\tests\Support\FunctionalTester;
 
 final class AboutCest
 {
-    public function checkAbout(FunctionalTester $I): void
+    public function checkAbout( FunctionalTester $I ): void
     {
-        $I->amOnRoute('site/about');
-        $I->see('About', 'h1');
+        $I->amOnRoute( 'site/about' );
+        $I->see( 'About', 'h1' );
     }
 }

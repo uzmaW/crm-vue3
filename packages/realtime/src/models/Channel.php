@@ -4,16 +4,17 @@ declare(strict_types=1);
 
 namespace packages\realtime\src\models;
 
-use Yii;
 use yii\db\ActiveRecord;
 
 /**
- * Channel model
+ * Channel model.
  */
 class Channel extends ActiveRecord
 {
     public const TYPE_PUBLIC = 'public';
+
     public const TYPE_PRIVATE = 'private';
+
     public const TYPE_PRESENCE = 'presence';
 
     public static function tableName(): string
@@ -47,6 +48,6 @@ class Channel extends ActiveRecord
 
     public function getEvents(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Event::class, ['channel_id' => 'id']);
+        return $this->hasMany( Event::class, ['channel_id' => 'id'] );
     }
 }

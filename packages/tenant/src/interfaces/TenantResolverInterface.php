@@ -9,7 +9,7 @@ use packages\tenant\src\models\Tenant;
 interface TenantResolverInterface
 {
     /**
-     * Resolve tenant from request context (domain, header, session, etc.)
+     * Resolve tenant from request context (domain, header, session, etc.).
      */
     public function resolve(): ?Tenant;
 }

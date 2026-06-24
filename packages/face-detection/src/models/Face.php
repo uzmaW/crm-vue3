@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace packages\face\src\models;
 
-use Yii;
 use yii\db\ActiveRecord;
 
 /**
- * Face model - stores face data and encoding
+ * Face model - stores face data and encoding.
  */
 class Face extends ActiveRecord
 {
@@ -43,7 +42,7 @@ class Face extends ActiveRecord
 
     public function getCollection(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(FaceCollection::class, ['id' => 'collection_id']);
+        return $this->hasOne( FaceCollection::class, ['id' => 'collection_id'] );
     }
 
     public function getImageUrl(): string

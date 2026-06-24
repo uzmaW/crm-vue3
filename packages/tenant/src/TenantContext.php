@@ -20,7 +20,7 @@ class TenantContext extends Component
         return $this->_tenant;
     }
 
-    public function setTenant(Tenant $tenant): void
+    public function setTenant( Tenant $tenant ): void
     {
         $this->_tenant = $tenant;
     }
@@ -32,8 +32,9 @@ class TenantContext extends Component
 
     public function getTenantOrFail(): Tenant
     {
-        if ($this->_tenant === null) {
-            throw new InvalidConfigException('No tenant has been set in TenantContext.');
+        if ( $this->_tenant === null )
+        {
+            throw new InvalidConfigException( 'No tenant has been set in TenantContext.' );
         }
         return $this->_tenant;
     }

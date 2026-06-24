@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace packages\rag\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * KnowledgeBase - contains documents for RAG
+ * KnowledgeBase - contains documents for RAG.
  */
 class KnowledgeBase extends ActiveRecord
 {
     public const STATUS_PROCESSING = 'processing';
+
     public const STATUS_READY = 'ready';
+
     public const STATUS_ERROR = 'error';
 
     public static function tableName(): string
@@ -59,11 +60,11 @@ class KnowledgeBase extends ActiveRecord
 
     public function getDocuments(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Document::class, ['knowledge_base_id' => 'id']);
+        return $this->hasMany( Document::class, ['knowledge_base_id' => 'id'] );
     }
 
     public function getChats(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Chat::class, ['knowledge_base_id' => 'id']);
+        return $this->hasMany( Chat::class, ['knowledge_base_id' => 'id'] );
     }
 }

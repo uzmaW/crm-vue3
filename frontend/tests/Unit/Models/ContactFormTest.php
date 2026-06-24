@@ -13,6 +13,7 @@ use yii\mail\MessageInterface;
 final class ContactFormTest extends Unit
 {
     protected UnitTester $tester;
+
     public function testSendEmail(): void
     {
         $model = new ContactForm();
@@ -24,24 +25,24 @@ final class ContactFormTest extends Unit
             'body' => 'body of current message',
         ];
 
-        verify($model->sendEmail(Yii::$app->mailer, 'admin@example.com', 'noreply@example.com', 'Test Sender'))
+        verify( $model->sendEmail( Yii::$app->mailer, 'admin@example.com', 'noreply@example.com', 'Test Sender' ) )
             ->notEmpty();
 
         $this->tester->seeEmailIsSent();
 
         $emailMessage = $this->tester->grabLastSentEmail();
 
-        verify($emailMessage)
-            ->instanceOf(MessageInterface::class);
-        verify($emailMessage->getTo())
-            ->arrayHasKey('admin@example.com');
-        verify($emailMessage->getFrom())
-            ->arrayHasKey('noreply@example.com');
-        verify($emailMessage->getReplyTo())
-            ->arrayHasKey('tester@example.com');
-        verify($emailMessage->getSubject())
-            ->equals('very important letter subject');
-        verify($emailMessage->toString())
-            ->stringContainsString('body of current message');
+        verify( $emailMessage )
+            ->instanceOf( MessageInterface::class );
+        verify( $emailMessage->getTo() )
+            ->arrayHasKey( 'admin@example.com' );
+        verify( $emailMessage->getFrom() )
+            ->arrayHasKey( 'noreply@example.com' );
+        verify( $emailMessage->getReplyTo() )
+            ->arrayHasKey( 'tester@example.com' );
+        verify( $emailMessage->getSubject() )
+            ->equals( 'very important letter subject' );
+        verify( $emailMessage->toString() )
+            ->stringContainsString( 'body of current message' );
     }
 }

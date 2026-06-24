@@ -9,50 +9,50 @@ use packages\tenant\src\models\Tenant;
 
 class TenantService implements TenantServiceInterface
 {
-    public function findById(int $id): ?Tenant
+    public function findById( int $id ): ?Tenant
     {
-        return Tenant::findOne($id);
+        return Tenant::findOne( $id );
     }
 
-    public function findByDomain(string $domain): ?Tenant
+    public function findByDomain( string $domain ): ?Tenant
     {
-        return Tenant::findByDomain($domain);
+        return Tenant::findByDomain( $domain );
     }
 
-    public function findBySlug(string $slug): ?Tenant
+    public function findBySlug( string $slug ): ?Tenant
     {
-        return Tenant::findBySlug($slug);
+        return Tenant::findBySlug( $slug );
     }
 
-    public function create(array $data): Tenant
+    public function create( array $data ): Tenant
     {
         $tenant = new Tenant();
-        $tenant->load($data, '');
+        $tenant->load( $data, '' );
         $tenant->save();
         return $tenant;
     }
 
-    public function update(Tenant $tenant, array $data): bool
+    public function update( Tenant $tenant, array $data ): bool
     {
-        $tenant->load($data, '');
+        $tenant->load( $data, '' );
         return $tenant->save();
     }
 
-    public function delete(Tenant $tenant): bool
+    public function delete( Tenant $tenant ): bool
     {
         return $tenant->delete() !== false;
     }
 
     public function getAll(): array
     {
-        return Tenant::find()->orderBy('name')->all();
+        return Tenant::find()->orderBy( 'name' )->all();
     }
 
     public function getActive(): array
     {
         return Tenant::find()
-            ->where(['status' => Tenant::STATUS_ACTIVE])
-            ->orderBy('name')
+            ->where( ['status' => Tenant::STATUS_ACTIVE] )
+            ->orderBy( 'name' )
             ->all();
     }
 }

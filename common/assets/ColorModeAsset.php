@@ -15,9 +15,11 @@ use yii\web\View;
 class ColorModeAsset extends AssetBundle
 {
     public $sourcePath = '@common/assets/colormode';
+
     public $js = [
         'js/color-mode.js',
     ];
+
     public $jsOptions = [
         'position' => View::POS_HEAD,
     ];

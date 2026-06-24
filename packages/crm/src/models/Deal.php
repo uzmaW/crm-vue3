@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace packages\crm\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * Deal model
+ * Deal model.
  */
 class Deal extends ActiveRecord
 {
     public const STATUS_OPEN = 'open';
+
     public const STATUS_WON = 'won';
+
     public const STATUS_LOST = 'lost';
 
     public static function tableName(): string
@@ -61,30 +62,30 @@ class Deal extends ActiveRecord
 
     public function getPipeline(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Pipeline::class, ['id' => 'pipeline_id']);
+        return $this->hasOne( Pipeline::class, ['id' => 'pipeline_id'] );
     }
 
     public function getStage(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(PipelineStage::class, ['id' => 'stage_id']);
+        return $this->hasOne( PipelineStage::class, ['id' => 'stage_id'] );
     }
 
     public function getContact(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Contact::class, ['id' => 'contact_id']);
+        return $this->hasOne( Contact::class, ['id' => 'contact_id'] );
     }
 
     public function getCompany(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Company::class, ['id' => 'company_id']);
+        return $this->hasOne( Company::class, ['id' => 'company_id'] );
     }
 
     public function getActivities(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(Activity::class, ['deal_id' => 'id']);
+        return $this->hasMany( Activity::class, ['deal_id' => 'id'] );
     }
 
-    public function moveToStage(int $stageId): bool
+    public function moveToStage( int $stageId ): bool
     {
         $this->stage_id = $stageId;
         return $this->save();

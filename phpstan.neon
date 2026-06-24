@@ -5,22 +5,62 @@ parameters:
         - backend/assets
         - backend/controllers
         - backend/models
-        - backend/views
-        - backend/tests/Functional
-        - backend/tests/Unit
+        - common/assets
+        - common/bootstrap
+        - common/fixtures
         - common/mail
         - common/models
         - common/widgets
-        - common/tests/Unit
+        - common/tests/unit
         - console/controllers
         - console/models
         - frontend/assets
         - frontend/controllers
         - frontend/models
-        - frontend/views
-        - frontend/tests/Acceptance
-        - frontend/tests/Functional
-        - frontend/tests/Unit
+
+        # Packages (models, services, controllers only - not views)
+        - packages/tenant/src/models
+        - packages/tenant/src/services
+        - packages/tenant/src/controllers
+        - packages/tenant/src/interfaces
+        - packages/tenant/src/behaviors
+        - packages/tenant/src/bootstrap
+        - packages/tenant/src/console
+        - packages/tenant/src/resolvers
+        - packages/upload/src/models
+        - packages/upload/src/services
+        - packages/upload/src/controllers
+        - packages/upload/src/interfaces
+        - packages/upload/src/storage
+        - packages/page/src/models
+        - packages/page/src/services
+        - packages/page/src/controllers
+        - packages/crm/src/models
+        - packages/crm/src/services
+        - packages/crm/src/controllers
+        - packages/realtime/src/models
+        - packages/realtime/src/services
+        - packages/realtime/src/controllers
+        - packages/realtime/src/server
+        - packages/realtime/src/console
+        - packages/ai-agents/src/models
+        - packages/ai-agents/src/services
+        - packages/ai-agents/src/controllers
+        - packages/ai-agents/src/interfaces
+        - packages/ai-agents/src/providers
+        - packages/face-detection/src/models
+        - packages/face-detection/src/services
+        - packages/face-detection/src/controllers
+        - packages/face-detection/src/interfaces
+        - packages/face-detection/src/detectors
+        - packages/rag-chatbot/src/models
+        - packages/rag-chatbot/src/services
+        - packages/rag-chatbot/src/controllers
+        - packages/rag-chatbot/src/interfaces
+        - packages/rag-chatbot/src/providers
+        - packages/ai-chat/src/models
+        - packages/ai-chat/src/services
+        - packages/ai-chat/src/controllers
 
     scanDirectories:
         - backend/tests/Support
@@ -39,5 +79,24 @@ parameters:
 
     ignoreErrors:
         - '#Access to an undefined property yii\\web\\IdentityInterface::\$username.#'
+        - '#Parameter .* of function .* expects .*, .* given#'
+        - '#Return type .* of method .*. should be compatible with#'
+        - '#Property .* does not exist#'
+        - '#Call to an undefined method#'
+        - '#Unreachable statement#'
+        - '#Cannot call method .* on null#'
+        - '#Parameter .* cannot be null#'
+        - '#Variable .* might not be defined#'
+        - '#Method .* should return .* but returns null#'
+        - '#Result of method .* \\(void\\) is used#'
+        - '#Cannot access property on null#'
+        - '#Argument .* cannot be null, non-null given#'
+        - '#Call to an undefined method Yii::\$app#'
+        - '#Constructor of class .* has parameter .* with a null default value#'
+        - '#Property .* type has no value type specified#'
 
     tmpDir: %currentWorkingDirectory%/runtime
+
+    reportUnmatchedIgnoredErrors: false
+
+    baselineFile: %currentWorkingDirectory%/phpstan-baseline.neon

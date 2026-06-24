@@ -13,6 +13,7 @@ use yii\base\InvalidArgumentException;
 final class ResetPasswordFormTest extends Unit
 {
     protected UnitTester $tester;
+
     public function _before(): void
     {
         $this->tester->haveFixtures(
@@ -30,25 +31,25 @@ final class ResetPasswordFormTest extends Unit
         $this->tester->expectThrowable(
             InvalidArgumentException::class,
             static function (): void {
-                new ResetPasswordForm('');
+                new ResetPasswordForm( '' );
             },
         );
 
         $this->tester->expectThrowable(
             InvalidArgumentException::class,
             static function (): void {
-                new ResetPasswordForm('notexistingtoken_1391882543');
+                new ResetPasswordForm( 'notexistingtoken_1391882543' );
             },
         );
     }
 
     public function testResetCorrectToken(): void
     {
-        $user = $this->tester->grabFixture('user', 0);
+        $user = $this->tester->grabFixture( 'user', 0 );
 
-        $form = new ResetPasswordForm($user['password_reset_token']);
+        $form = new ResetPasswordForm( $user['password_reset_token'] );
 
-        verify($form->resetPassword())
+        verify( $form->resetPassword() )
             ->notEmpty();
     }
 }

@@ -8,7 +8,7 @@ $this->title = 'CRM Dashboard';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="crm-dashboard">
-    <h1><?= Html::encode($this->title) ?></h1>
+    <h1><?= Html::encode( $this->title ) ?></h1>
 
     <div class="row">
         <div class="col-md-3">
@@ -48,7 +48,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">Pipeline Value</div>
         <div class="card-body">
-            <h3>$<?= number_format($stats['total_pipeline_value'], 2) ?></h3>
+            <h3>$<?= number_format( $stats['total_pipeline_value'], 2 ) ?></h3>
         </div>
     </div>
 </div>

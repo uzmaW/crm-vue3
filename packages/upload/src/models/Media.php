@@ -9,7 +9,7 @@ use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * Media model
+ * Media model.
  *
  * @property int $id
  * @property int $tenant_id
@@ -26,6 +26,7 @@ use yii\db\ActiveRecord;
 class Media extends ActiveRecord
 {
     public const DISK_LOCAL = 'local';
+
     public const DISK_S3 = 's3';
 
     public static function tableName(): string
@@ -73,7 +74,7 @@ class Media extends ActiveRecord
 
     public function getUrl(): string
     {
-        return \Yii::$app->getModule('upload')->getMediaUrl($this);
+        return Yii::$app->getModule( 'upload' )->getMediaUrl( $this );
     }
 
     public function getFormattedSize(): string
@@ -81,15 +82,16 @@ class Media extends ActiveRecord
         $bytes = $this->size;
         $units = ['B', 'KB', 'MB', 'GB', 'TB'];
         $i = 0;
-        while ($bytes >= 1024 && $i < count($units) - 1) {
+        while ( $bytes >= 1024 && $i < count( $units ) - 1 )
+        {
             $bytes /= 1024;
             $i++;
         }
-        return round($bytes, 2) . ' ' . $units[$i];
+        return round( $bytes, 2 ) . ' ' . $units[$i];
     }
 
     public function isImage(): bool
     {
-        return str_starts_with($this->mime_type, 'image/');
+        return str_starts_with( $this->mime_type, 'image/' );
     }
 }

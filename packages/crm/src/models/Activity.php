@@ -4,18 +4,20 @@ declare(strict_types=1);
 
 namespace packages\crm\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * Activity model - tracks interactions (calls, emails, meetings, notes)
+ * Activity model - tracks interactions (calls, emails, meetings, notes).
  */
 class Activity extends ActiveRecord
 {
     public const TYPE_CALL = 'call';
+
     public const TYPE_EMAIL = 'email';
+
     public const TYPE_MEETING = 'meeting';
+
     public const TYPE_NOTE = 'note';
 
     public static function tableName(): string
@@ -61,16 +63,16 @@ class Activity extends ActiveRecord
 
     public function getContact(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Contact::class, ['id' => 'contact_id']);
+        return $this->hasOne( Contact::class, ['id' => 'contact_id'] );
     }
 
     public function getDeal(): \yii\db\ActiveQuery
     {
-        return $this->hasOne(Deal::class, ['id' => 'deal_id']);
+        return $this->hasOne( Deal::class, ['id' => 'deal_id'] );
     }
 
     public function isOverdue(): bool
     {
-        return $this->due_date !== null && strtotime($this->due_date) < time();
+        return $this->due_date !== null && strtotime( $this->due_date ) < time();
     }
 }

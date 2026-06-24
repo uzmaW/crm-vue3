@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace packages\aichat\src\models;
 
-use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 /**
- * AiChatSession - chat sessions with AI
+ * AiChatSession - chat sessions with AI.
  */
 class AiChatSession extends ActiveRecord
 {
@@ -55,7 +54,7 @@ class AiChatSession extends ActiveRecord
 
     public function getMessages(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(AiChatMessage::class, ['session_id' => 'id'])
-            ->orderBy('created_at ASC');
+        return $this->hasMany( AiChatMessage::class, ['session_id' => 'id'] )
+            ->orderBy( 'created_at ASC' );
     }
 }

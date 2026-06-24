@@ -7,22 +7,22 @@ namespace packages\face\src\interfaces;
 interface FaceDetectorInterface
 {
     /**
-     * Detect faces in an image
+     * Detect faces in an image.
      */
-    public function detectFaces(string $imagePath): array;
+    public function detectFaces( string $imagePath ): array;
 
     /**
-     * Get face encoding for comparison
+     * Get face encoding for comparison.
      */
-    public function getEncoding(string $imagePath): ?array;
+    public function getEncoding( string $imagePath ): ?array;
 
     /**
-     * Compare two face encodings
+     * Compare two face encodings.
      */
-    public function compare(array $encoding1, array $encoding2): float;
+    public function compare( array $encoding1, array $encoding2 ): float;
 
     /**
-     * Get provider name
+     * Get provider name.
      */
     public function getName(): string;
 }
