@@ -16,10 +16,10 @@ class m260624_000003_create_page_tables extends Migration
             'tenant_id' => $this->integer()->notNull(),
             'name' => $this->string( 100 )->notNull(),
             'content' => $this->text(),
-            'settings' => $this->json(),
+            'settings' => 'jsonb',
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
 
         $this->createIndex( 'idx-page-template-tenant', '{{%page_template}}', 'tenant_id' );
         $this->addForeignKey( 'fk-page-template-tenant', '{{%page_template}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );
@@ -33,10 +33,10 @@ class m260624_000003_create_page_tables extends Migration
             'content' => $this->text(),
             'template_id' => $this->integer(),
             'status' => $this->string( 20 )->defaultValue( 'draft' ),
-            'meta' => $this->json(),
+            'meta' => 'jsonb',
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
 
         $this->createIndex( 'idx-page-tenant', '{{%page}}', 'tenant_id' );
         $this->createIndex( 'idx-page-slug', '{{%page}}', ['tenant_id', 'slug'], true );
@@ -50,10 +50,10 @@ class m260624_000003_create_page_tables extends Migration
             'name' => $this->string( 100 )->notNull(),
             'type' => $this->string( 50 )->notNull(),
             'content' => $this->text(),
-            'settings' => $this->json(),
+            'settings' => 'jsonb',
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
 
         $this->createIndex( 'idx-page-block-tenant', '{{%page_block}}', 'tenant_id' );
         $this->addForeignKey( 'fk-page-block-tenant', '{{%page_block}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );

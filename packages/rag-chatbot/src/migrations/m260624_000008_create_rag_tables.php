@@ -18,10 +18,10 @@ class m260624_000008_create_rag_tables extends Migration
             'description' => $this->text(),
             'document_count' => $this->integer()->defaultValue( 0 ),
             'status' => $this->string( 20 )->defaultValue( 'processing' ),
-            'settings' => $this->json(),
+            'settings' => 'jsonb',
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-rag-kb-tenant', '{{%rag_knowledge_base}}', 'tenant_id' );
         $this->addForeignKey( 'fk-rag-kb-tenant', '{{%rag_knowledge_base}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );
 
@@ -34,12 +34,12 @@ class m260624_000008_create_rag_tables extends Migration
             'content' => $this->text(),
             'type' => $this->string( 20 )->defaultValue( 'text' ),
             'source_path' => $this->string( 500 ),
-            'metadata' => $this->json(),
+            'metadata' => 'jsonb',
             'chunk_count' => $this->integer()->defaultValue( 0 ),
             'status' => $this->string( 20 )->defaultValue( 'pending' ),
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-rag-doc-kb', '{{%rag_document}}', 'knowledge_base_id' );
         $this->createIndex( 'idx-rag-doc-tenant', '{{%rag_document}}', 'tenant_id' );
         $this->addForeignKey( 'fk-rag-doc-kb', '{{%rag_document}}', 'knowledge_base_id', '{{%rag_knowledge_base}}', 'id', 'CASCADE' );
@@ -55,7 +55,7 @@ class m260624_000008_create_rag_tables extends Migration
             'token_count' => $this->integer()->defaultValue( 0 ),
             'embedding' => $this->text(),
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+        ] );
         $this->createIndex( 'idx-rag-chunk-doc', '{{%rag_chunk}}', 'document_id' );
         $this->createIndex( 'idx-rag-chunk-tenant', '{{%rag_chunk}}', 'tenant_id' );
         $this->addForeignKey( 'fk-rag-chunk-doc', '{{%rag_chunk}}', 'document_id', '{{%rag_document}}', 'id', 'CASCADE' );
@@ -68,10 +68,10 @@ class m260624_000008_create_rag_tables extends Migration
             'knowledge_base_id' => $this->integer()->notNull(),
             'user_id' => $this->integer(),
             'title' => $this->string( 255 ),
-            'settings' => $this->json(),
+            'settings' => 'jsonb',
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-rag-chat-tenant', '{{%rag_chat}}', 'tenant_id' );
         $this->addForeignKey( 'fk-rag-chat-tenant', '{{%rag_chat}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );
         $this->addForeignKey( 'fk-rag-chat-kb', '{{%rag_chat}}', 'knowledge_base_id', '{{%rag_knowledge_base}}', 'id', 'CASCADE' );
@@ -84,9 +84,9 @@ class m260624_000008_create_rag_tables extends Migration
             'content' => $this->text()->notNull(),
             'tokens' => $this->integer(),
             'chunks_used' => $this->integer(),
-            'sources' => $this->json(),
+            'sources' => 'jsonb',
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+        ] );
         $this->createIndex( 'idx-rag-msg-chat', '{{%rag_chat_message}}', 'chat_id' );
         $this->addForeignKey( 'fk-rag-msg-chat', '{{%rag_chat_message}}', 'chat_id', '{{%rag_chat}}', 'id', 'CASCADE' );
     }

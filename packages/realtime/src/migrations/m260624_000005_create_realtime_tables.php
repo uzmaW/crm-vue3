@@ -15,10 +15,10 @@ class m260624_000005_create_realtime_tables extends Migration
             'tenant_id' => $this->integer()->notNull(),
             'name' => $this->string( 100 )->notNull(),
             'type' => $this->string( 20 )->defaultValue( 'public' ),
-            'settings' => $this->json(),
+            'settings' => 'jsonb',
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-rt-channel-tenant', '{{%rt_channel}}', 'tenant_id' );
         $this->createIndex( 'idx-rt-channel-name', '{{%rt_channel}}', ['tenant_id', 'name'], true );
         $this->addForeignKey( 'fk-rt-channel-tenant', '{{%rt_channel}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );
@@ -30,7 +30,7 @@ class m260624_000005_create_realtime_tables extends Migration
             'event_name' => $this->string( 100 )->notNull(),
             'payload' => $this->text(),
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+        ] );
         $this->createIndex( 'idx-rt-event-tenant', '{{%rt_event}}', 'tenant_id' );
         $this->createIndex( 'idx-rt-event-channel', '{{%rt_event}}', 'channel_id' );
         $this->addForeignKey( 'fk-rt-event-tenant', '{{%rt_event}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );

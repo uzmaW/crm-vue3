@@ -18,8 +18,8 @@ class m260624_000004_create_crm_tables extends Migration
             'industry' => $this->string( 255 ),
             'website' => $this->string( 255 ),
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-crm-company-tenant', '{{%crm_company}}', 'tenant_id' );
         $this->addForeignKey( 'fk-crm-company-tenant', '{{%crm_company}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );
 
@@ -35,8 +35,8 @@ class m260624_000004_create_crm_tables extends Migration
             'company_id' => $this->integer(),
             'created_by' => $this->integer(),
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-crm-contact-tenant', '{{%crm_contact}}', 'tenant_id' );
         $this->createIndex( 'idx-crm-contact-email', '{{%crm_contact}}', ['tenant_id', 'email'], true );
         $this->addForeignKey( 'fk-crm-contact-tenant', '{{%crm_contact}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );
@@ -48,7 +48,7 @@ class m260624_000004_create_crm_tables extends Migration
             'tenant_id' => $this->integer()->notNull(),
             'name' => $this->string( 100 )->notNull(),
             'is_default' => $this->boolean()->defaultValue( false ),
-        ], 'ENGINE=InnoDB' );
+        ] );
         $this->createIndex( 'idx-crm-pipeline-tenant', '{{%crm_pipeline}}', 'tenant_id' );
         $this->addForeignKey( 'fk-crm-pipeline-tenant', '{{%crm_pipeline}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );
 
@@ -59,7 +59,7 @@ class m260624_000004_create_crm_tables extends Migration
             'name' => $this->string( 100 )->notNull(),
             'position' => $this->integer()->defaultValue( 0 ),
             'probability' => $this->integer()->defaultValue( 0 ),
-        ], 'ENGINE=InnoDB' );
+        ] );
         $this->createIndex( 'idx-crm-stage-pipeline', '{{%crm_pipeline_stage}}', 'pipeline_id' );
         $this->addForeignKey( 'fk-crm-stage-pipeline', '{{%crm_pipeline_stage}}', 'pipeline_id', '{{%crm_pipeline}}', 'id', 'CASCADE' );
 
@@ -75,8 +75,8 @@ class m260624_000004_create_crm_tables extends Migration
             'company_id' => $this->integer(),
             'status' => $this->string( 20 )->defaultValue( 'open' ),
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-crm-deal-tenant', '{{%crm_deal}}', 'tenant_id' );
         $this->createIndex( 'idx-crm-deal-status', '{{%crm_deal}}', ['tenant_id', 'status'] );
         $this->addForeignKey( 'fk-crm-deal-tenant', '{{%crm_deal}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );
@@ -97,8 +97,8 @@ class m260624_000004_create_crm_tables extends Migration
             'due_date' => $this->timestamp()->null(),
             'created_by' => $this->integer(),
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-crm-activity-tenant', '{{%crm_activity}}', 'tenant_id' );
         $this->createIndex( 'idx-crm-activity-contact', '{{%crm_activity}}', 'contact_id' );
         $this->createIndex( 'idx-crm-activity-deal', '{{%crm_activity}}', 'deal_id' );

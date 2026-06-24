@@ -16,10 +16,10 @@ class m260624_000001_create_tenant_table extends Migration
             'domain' => $this->string( 255 )->notNull()->unique(),
             'slug' => $this->string( 100 )->notNull()->unique(),
             'status' => $this->smallInteger()->defaultValue( 10 ),
-            'settings' => $this->json(),
+            'settings' => 'jsonb',
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
 
         $this->createIndex( 'idx-tenant-slug', '{{%tenant}}', 'slug' );
         $this->createIndex( 'idx-tenant-status', '{{%tenant}}', 'status' );

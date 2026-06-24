@@ -18,10 +18,10 @@ class m260624_000009_create_aichat_tables extends Migration
             'provider' => $this->string( 100 ),
             'model' => $this->string( 100 ),
             'system_prompt' => $this->text(),
-            'settings' => $this->json(),
+            'settings' => 'jsonb',
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-aichat-session-tenant', '{{%aichat_session}}', 'tenant_id' );
         $this->createIndex( 'idx-aichat-session-user', '{{%aichat_session}}', 'user_id' );
         $this->addForeignKey( 'fk-aichat-session-tenant', '{{%aichat_session}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );
@@ -33,7 +33,7 @@ class m260624_000009_create_aichat_tables extends Migration
             'content' => $this->text()->notNull(),
             'tokens' => $this->integer(),
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+        ] );
         $this->createIndex( 'idx-aichat-msg-session', '{{%aichat_message}}', 'session_id' );
         $this->addForeignKey( 'fk-aichat-msg-session', '{{%aichat_message}}', 'session_id', '{{%aichat_session}}', 'id', 'CASCADE' );
     }

@@ -16,8 +16,8 @@ class m260624_000007_create_face_tables extends Migration
             'name' => $this->string( 100 )->notNull(),
             'description' => $this->text(),
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-face-collection-tenant', '{{%face_collection}}', 'tenant_id' );
         $this->addForeignKey( 'fk-face-collection-tenant', '{{%face_collection}}', 'tenant_id', '{{%tenant}}', 'id', 'CASCADE' );
 
@@ -29,8 +29,8 @@ class m260624_000007_create_face_tables extends Migration
             'image_path' => $this->string( 500 )->notNull(),
             'encoding' => $this->text(),
             'created_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
-            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP' ),
-        ], 'ENGINE=InnoDB' );
+            'updated_at' => $this->timestamp()->defaultExpression( 'CURRENT_TIMESTAMP' ),
+        ] );
         $this->createIndex( 'idx-face-collection', '{{%face}}', 'collection_id' );
         $this->createIndex( 'idx-face-tenant', '{{%face}}', 'tenant_id' );
         $this->addForeignKey( 'fk-face-collection', '{{%face}}', 'collection_id', '{{%face_collection}}', 'id', 'CASCADE' );

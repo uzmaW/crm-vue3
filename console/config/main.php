@@ -17,6 +17,15 @@ return [
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
         '@npm' => '@vendor/npm-asset',
+        '@packages/tenant/src' => dirname(__DIR__, 2) . '/packages/tenant/src',
+        '@packages/upload/src' => dirname(__DIR__, 2) . '/packages/upload/src',
+        '@packages/page/src' => dirname(__DIR__, 2) . '/packages/page/src',
+        '@packages/crm/src' => dirname(__DIR__, 2) . '/packages/crm/src',
+        '@packages/realtime/src' => dirname(__DIR__, 2) . '/packages/realtime/src',
+        '@packages/ai/src' => dirname(__DIR__, 2) . '/packages/ai-agents/src',
+        '@packages/face/src' => dirname(__DIR__, 2) . '/packages/face-detection/src',
+        '@packages/rag/src' => dirname(__DIR__, 2) . '/packages/rag-chatbot/src',
+        '@packages/aichat/src' => dirname(__DIR__, 2) . '/packages/ai-chat/src',
     ],
     'controllerMap' => [
         'fixture' => [
@@ -28,6 +37,23 @@ return [
         ],
         'rt' => [
             'class' => packages\realtime\src\console\RtcController::class,
+        ],
+        'migrate' => [
+            'class' => yii\console\controllers\MigrateController::class,
+            'migrationPath' => [
+                '@console/migrations',
+            ],
+            'migrationNamespaces' => [
+                'packages\\tenant\\src\\migrations',
+                'packages\\upload\\src\\migrations',
+                'packages\\page\\src\\migrations',
+                'packages\\crm\\src\\migrations',
+                'packages\\realtime\\src\\migrations',
+                'packages\\ai\\src\\migrations',
+                'packages\\face\\src\\migrations',
+                'packages\\rag\\src\\migrations',
+                'packages\\aichat\\src\\migrations',
+            ],
         ],
     ],
     'components' => [

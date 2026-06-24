@@ -13,7 +13,7 @@ return [
     'id' => 'app-backend',
     'basePath' => dirname( __DIR__ ),
     'controllerNamespace' => 'backend\controllers',
-    'bootstrap' => ['log', 'tenant'],
+    'bootstrap' => ['log'],
     'modules' => [
         'tenant' => [
             'class' => packages\tenant\src\TenantModule::class,
