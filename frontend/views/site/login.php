@@ -11,8 +11,8 @@ use yii\bootstrap5\Html;
 
 $this->title = 'Login to your account';
 $this->params['breadcrumbs'][] = $this->title;
-$this->params['meta_description'] = 'Log in to access your Yii2 application account.';
-$this->params['meta_keywords'] = 'yii, yii2, login, sign in, authentication';
+$this->params['meta_description'] = 'Log in to access your Piaic application account.';
+$this->params['meta_keywords'] = 'crm, login, sign in, authentication';
 $htmlIcon = <<<HTML
     {label}<div class="input-group"><span class="input-group-text" aria-hidden="true">%s</span>{input}</div>{error}{hint}
     HTML;
@@ -25,13 +25,12 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
             <!-- Brand panel -->
             <div class="col-md-5 d-none d-md-flex login-brand-panel text-white">
                 <div class="d-flex flex-column justify-content-between p-4 p-lg-5 w-100">
-                    <div>
+                    <div class="login-brand-logo">
                         <?= Html::img(
-                            Yii::getAlias( '@web/images/yii3_full_white_for_dark.svg' ),
+                            Yii::getAlias( '@web/images/logo/logo-icon.svg' ),
                             [
-                                'alt' => 'Yii Framework',
-                                'class' => 'mb-4',
-                                'height' => 40,
+                                'alt' => 'Piaic',
+                                'height' => 48,
                             ],
                         ) ?>
                     </div>
@@ -39,8 +38,8 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                         <h2 class="fw-bold mb-3 login-brand-title">
                             Welcome<br>Back
                         </h2>
-                        <p class="opacity-75 mb-0 login-brand-text">
-                            Log in to access your Yii2 application and manage your account.
+                        <p class="mb-0 login-brand-text">
+                            Log in to access your Piaic application and manage your account.
                         </p>
                     </div>
                 </div>
@@ -48,15 +47,23 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
 
             <!-- Form panel -->
             <div class="col-md-7">
-                <div class="p-4 p-lg-5">
+                <div class="login-form">
                     <div class="text-center mb-4">
                         <!-- Mobile-only logo -->
                         <div class="d-md-none mb-3">
                             <?= Html::img(
-                                Yii::getAlias( '@web/images/yii3_full_black_for_light.svg' ),
+                                Yii::getAlias( '@web/images/logo/logo-light.svg' ),
                                 [
-                                    'alt' => 'Yii Framework',
-                                    'class' => 'login-mobile-logo',
+                                    'alt' => 'Piaic',
+                                    'class' => 'd-dark-none',
+                                    'height' => 36,
+                                ],
+                            ) ?>
+                            <?= Html::img(
+                                Yii::getAlias( '@web/images/logo/logo-dark.svg' ),
+                                [
+                                    'alt' => 'Piaic',
+                                    'class' => 'd-dark-inline',
                                     'height' => 36,
                                 ],
                             ) ?>
@@ -70,7 +77,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     <div class="mb-3">
                         <?= $form->field( $model, 'username', [
                             'options' => ['class' => 'mb-0'],
-                            'template' => sprintf( $htmlIcon, '&#128100;' ),
+                            'template' => sprintf( $htmlIcon, '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>' ),
                             'inputOptions' => [
                                 'class' => 'form-control',
                                 'placeholder' => 'username',
@@ -82,7 +89,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     <div class="mb-3">
                         <?= $form->field( $model, 'password', [
                             'options' => ['class' => 'mb-0'],
-                            'template' => sprintf( $htmlIcon, '&#128274;' ),
+                            'template' => sprintf( $htmlIcon, '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>' ),
                             'inputOptions' => [
                                 'class' => 'form-control',
                                 'placeholder' => 'Password',
@@ -98,7 +105,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                         <?= Html::submitButton(
                             'Login',
                             [
-                                'class' => 'btn login-btn btn-lg rounded-3 text-white',
+                                'class' => 'btn btn-primary btn-lg text-white',
                                 'name' => 'login-button',
                             ],
                         ) ?>

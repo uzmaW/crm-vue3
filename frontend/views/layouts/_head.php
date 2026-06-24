@@ -41,6 +41,27 @@ $this->registerLinkTag(
     [
         'rel' => 'icon',
         'type' => 'image/x-icon',
-        'href' => Yii::getAlias( '@web/favicon.ico' ),
+        'href' => Yii::getAlias( '@web/images/logo/logo-icon.svg' ),
     ],
+);
+$this->registerLinkTag(
+    [
+        'rel' => 'preconnect',
+        'href' => 'https://fonts.googleapis.com',
+    ],
+);
+$this->registerLinkTag(
+    [
+        'rel' => 'preconnect',
+        'href' => 'https://fonts.gstatic.com',
+        'crossorigin' => '',
+    ],
+);
+$this->registerCssFile(
+    'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+    ['position' => \yii\web\View::POS_HEAD],
+);
+$this->registerCssFile(
+    '@web/css/design-system.css',
+    ['position' => \yii\web\View::POS_HEAD],
 );
