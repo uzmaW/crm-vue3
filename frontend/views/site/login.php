@@ -11,7 +11,7 @@ use yii\bootstrap5\Html;
 
 $this->title = 'Login to your account';
 $this->params['breadcrumbs'][] = $this->title;
-$this->params['meta_description'] = 'Log in to access your Piaic application account.';
+$this->params['meta_description'] = 'Log in to access your Nexus application account.';
 $this->params['meta_keywords'] = 'crm, login, sign in, authentication';
 $htmlIcon = <<<HTML
     {label}<div class="input-group"><span class="input-group-text" aria-hidden="true">%s</span>{input}</div>{error}{hint}
@@ -29,7 +29,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                         <?= Html::img(
                             Yii::getAlias( '@web/images/logo/logo-icon.svg' ),
                             [
-                                'alt' => 'Piaic',
+                                'alt' => 'Nexus',
                                 'height' => 48,
                             ],
                         ) ?>
@@ -39,7 +39,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                             Welcome<br>Back
                         </h2>
                         <p class="mb-0 login-brand-text">
-                            Log in to access your Piaic application and manage your account.
+                            Log in to access your Nexus application and manage your account.
                         </p>
                     </div>
                 </div>
@@ -54,7 +54,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                             <?= Html::img(
                                 Yii::getAlias( '@web/images/logo/logo-light.svg' ),
                                 [
-                                    'alt' => 'Piaic',
+                                    'alt' => 'Nexus',
                                     'class' => 'd-dark-none',
                                     'height' => 36,
                                 ],
@@ -62,7 +62,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                             <?= Html::img(
                                 Yii::getAlias( '@web/images/logo/logo-dark.svg' ),
                                 [
-                                    'alt' => 'Piaic',
+                                    'alt' => 'Nexus',
                                     'class' => 'd-dark-inline',
                                     'height' => 36,
                                 ],

@@ -31,6 +31,9 @@ return [
     'components' => [
         'request' => [
             'csrfParam' => '_csrf-frontend',
+            'parsers' => [
+                'application/json' => yii\web\JsonParser::class,
+            ],
         ],
         'user' => [
             'identityClass' => common\models\User::class,
@@ -68,14 +71,43 @@ return [
         'uploadHandler' => [
             'class' => packages\upload\src\services\UploadHandler::class,
         ],
-        /*
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                // Vue SPA routes
+                'vue' => 'vue/index',
+                'vue/<action:catch-all>' => 'vue/catch-all',
+                // Dashboard API
+                'api/dashboard/stats' => 'api/dashboard/stats',
+                'api/dashboard/modules' => 'api/dashboard/modules',
+                // CRM API
+                'api/crm/contacts' => 'api/crm/contacts',
+                'api/crm/companies' => 'api/crm/companies',
+                'api/crm/deals' => 'api/crm/deals',
+                'api/crm/stats' => 'api/crm/stats',
+                // AI Agents API
+                'api/ai/stats' => 'api/ai/stats',
+                'api/ai/agents' => 'api/ai/agents',
+                'api/ai/agents/<id>' => 'api/ai/view',
+                'api/ai/agents/<id>/conversations' => 'api/ai/conversations',
+                'api/ai/conversations/<conversationId>/messages' => 'api/ai/messages',
+                'api/ai/conversations/<conversationId>/send' => 'api/ai/send',
+                'api/ai/agents/<agentId>/tasks' => 'api/ai/tasks',
+                // AI Chat API
+                'api/ai-chat/sessions' => 'api/ai-chat/sessions',
+                'api/ai-chat/sessions/<sessionId>/messages' => 'api/ai-chat/messages',
+                'api/ai-chat/sessions/<sessionId>/send' => 'api/ai-chat/send',
+                // RAG API
+                'api/rag/stats' => 'api/rag/stats',
+                'api/rag/knowledge-bases' => 'api/rag/knowledge-bases',
+                'api/rag/knowledge-bases/<kbId>/documents' => 'api/rag/documents',
+                'api/rag/knowledge-bases/<kbId>/chats' => 'api/rag/chats',
+                'api/rag/chats/<chatId>/messages' => 'api/rag/messages',
+                'api/rag/chats/<chatId>/send' => 'api/rag/send',
+                'api/rag/search' => 'api/rag/search',
             ],
         ],
-        */
     ],
     'params' => $params,
 ];

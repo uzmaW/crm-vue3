@@ -12,7 +12,7 @@ use yii\bootstrap5\Html;
 $this->title = 'Reset your password';
 $this->params['breadcrumbs'][] = $this->title;
 $this->params['meta_description'] = 'Request a password reset link to recover access to your account.';
-$this->params['meta_keywords'] = 'yii, yii2, password reset, forgot password, recovery';
+$this->params['meta_keywords'] = 'nexus, platform, password reset, forgot password, recovery';
 $htmlIcon = <<<HTML
     {label}<div class="input-group"><span class="input-group-text" aria-hidden="true">%s</span>{input}</div>{error}{hint}
     HTML;
@@ -27,9 +27,9 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                 <div class="d-flex flex-column justify-content-between p-4 p-lg-5 w-100">
                     <div>
                         <?= Html::img(
-                            Yii::getAlias( '@web/images/yii3_full_white_for_dark.svg' ),
+                            Yii::getAlias( '@web/images/logo/logo-light.svg' ),
                             [
-                                'alt' => 'Yii Framework',
+                                'alt' => 'Nexus Platform',
                                 'class' => 'mb-4',
                                 'height' => 40,
                             ],
@@ -40,7 +40,8 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                             Forgot Your<br>Password?
                         </h2>
                         <p class="opacity-75 mb-0 login-brand-text">
-                            No worries. Enter your email and we will send you a reset link.
+                            No worries. Enter your Nexus Platform email and we will send
+                            you a reset link.
                         </p>
                     </div>
                 </div>
@@ -52,9 +53,9 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     <div class="text-center mb-4">
                         <div class="d-md-none mb-3">
                             <?= Html::img(
-                                Yii::getAlias( '@web/images/yii3_full_black_for_light.svg' ),
+                                Yii::getAlias( '@web/images/logo/logo-dark.svg' ),
                                 [
-                                    'alt' => 'Yii Framework',
+                                    'alt' => 'Nexus Platform',
                                     'class' => 'login-mobile-logo',
                                     'height' => 36,
                                 ],

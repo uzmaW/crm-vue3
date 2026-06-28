@@ -114,7 +114,7 @@ $username = Yii::$app->user->identity?->username;
                             <strong><?= PHP_VERSION ?></strong>
                         </li>
                         <li class="d-flex justify-content-between py-2 border-bottom">
-                            <span class="text-body-secondary">Yii Version</span>
+                            <span class="text-body-secondary">Platform Version</span>
                             <strong><?= Yii::getVersion() ?></strong>
                         </li>
                         <li class="d-flex justify-content-between py-2">

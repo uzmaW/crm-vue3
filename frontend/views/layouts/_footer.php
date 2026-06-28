@@ -15,10 +15,8 @@ use yii\helpers\Html;
             </div>
             <div class="col-md-6 text-center text-md-end">
                 <small class="text-body-secondary">
-                    Built with
-                    <a href="https://www.yiiframework.com/" rel="external" class="text-decoration-none">
-                        Yii2 Framework
-                    </a>
+                    Nexus Platform &middot; Frontend built with Vue 3
+                    &middot; <?= Html::a( 'Vue Dashboard', '/vue/dist/' ) ?>
                 </small>
             </div>
         </div>

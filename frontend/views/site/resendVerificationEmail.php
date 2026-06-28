@@ -12,7 +12,7 @@ use yii\bootstrap5\Html;
 $this->title = 'Resend verification email';
 $this->params['breadcrumbs'][] = $this->title;
 $this->params['meta_description'] = 'Resend the verification email to confirm your account.';
-$this->params['meta_keywords'] = 'yii, yii2, verification, email, resend, confirm account';
+$this->params['meta_keywords'] = 'nexus, platform, verification, email, resend, confirm account';
 $htmlIcon = <<<HTML
     {label}<div class="input-group"><span class="input-group-text" aria-hidden="true">%s</span>{input}</div>{error}{hint}
     HTML;
@@ -27,9 +27,9 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                 <div class="d-flex flex-column justify-content-between p-4 p-lg-5 w-100">
                     <div>
                         <?= Html::img(
-                            Yii::getAlias( '@web/images/yii3_full_white_for_dark.svg' ),
+                            Yii::getAlias( '@web/images/logo/logo-light.svg' ),
                             [
-                                'alt' => 'Yii Framework',
+                                'alt' => 'Nexus Platform',
                                 'height' => 40,
                                 'class' => 'mb-4',
                             ],
@@ -40,7 +40,8 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                             Verify Your<br>Email
                         </h2>
                         <p class="opacity-75 mb-0 login-brand-text">
-                            We will send a new verification email to confirm your account.
+                            We will send a new verification email to confirm your
+                            Nexus Platform account.
                         </p>
                     </div>
                 </div>
@@ -52,9 +53,9 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     <div class="text-center mb-4">
                         <div class="d-md-none mb-3">
                             <?= Html::img(
-                                Yii::getAlias( '@web/images/yii3_full_black_for_light.svg' ),
+                                Yii::getAlias( '@web/images/logo/logo-dark.svg' ),
                                 [
-                                    'alt' => 'Yii Framework',
+                                    'alt' => 'Nexus Platform',
                                     'class' => 'login-mobile-logo',
                                     'height' => 36,
                                 ],
