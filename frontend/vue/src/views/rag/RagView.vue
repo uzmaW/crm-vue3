@@ -4,7 +4,7 @@
       <h1>RAG Chatbot</h1>
       <div class="flex gap-3">
         <router-link to="/rag/search" class="btn btn-secondary btn-sm">🔍 Search</router-link>
-        <button class="btn btn-primary" @click="showCreateKB = true">+ New Knowledge Base</button>
+        <button type="button" class="btn btn-primary" @click="showCreateKB = true">+ New Knowledge Base</button>
       </div>
     </div>
 
@@ -55,7 +55,7 @@
         <div class="modal">
           <div class="modal-header">
             <h2>New Knowledge Base</h2>
-            <button class="btn btn-ghost btn-sm" @click="showCreateKB = false">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showCreateKB = false">✕</button>
           </div>
           <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -70,8 +70,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showCreateKB = false">Cancel</button>
-            <button class="btn btn-primary" @click="createKB">Create Knowledge Base</button>
+            <button type="button" class="btn btn-secondary" @click="showCreateKB = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="createKB">Create Knowledge Base</button>
           </div>
         </div>
       </div>

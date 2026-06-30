@@ -7,7 +7,7 @@ export const useThemeStore = defineStore('theme', () => {
   const themes = {
     cyberpunk: {
       name: 'Neon Cyberpunk',
-      icon: '⚡',
+      icon: 'icon',
       dark: true,
       colors: {
         bg: '#0a0a0f',
@@ -33,7 +33,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     aurora: {
       name: 'Midnight Aurora',
-      icon: '🌌',
+      icon: 'icon',
       dark: true,
       colors: {
         bg: '#0b0e1a',
@@ -59,7 +59,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     ocean: {
       name: 'Ocean Breeze',
-      icon: '🌊',
+      icon: 'icon',
       dark: false,
       colors: {
         bg: '#f0f7ff',
@@ -85,7 +85,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     forest: {
       name: 'Forest Zen',
-      icon: '🍃',
+      icon: 'icon',
       dark: false,
       colors: {
         bg: '#f5f3ef',
@@ -111,7 +111,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     sunset: {
       name: 'Sunset Warmth',
-      icon: '🌅',
+      icon: 'icon',
       dark: false,
       colors: {
         bg: '#fef7f0',
@@ -137,7 +137,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     mono: {
       name: 'Minimal Mono',
-      icon: '◻️',
+      icon: 'icon',
       dark: false,
       colors: {
         bg: '#fafafa',
@@ -163,7 +163,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     base24: {
       name: 'Base24 App',
-      icon: '🎨',
+      icon: 'icon',
       dark: true,
       colors: {
         bg: '#1a1b26',
@@ -189,7 +189,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     enterprise: {
       name: 'Enterprise ERP',
-      icon: '🏢',
+      icon: 'icon',
       dark: true,
       colors: {
         bg: '#0f172a',
@@ -215,7 +215,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     sapphire: {
       name: 'Sapphire Corporate',
-      icon: '💎',
+      icon: 'icon',
       dark: false,
       colors: {
         bg: '#eff6ff',
@@ -241,7 +241,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     ruby: {
       name: 'Ruby Luxury',
-      icon: '🔴',
+      icon: 'icon',
       dark: true,
       colors: {
         bg: '#0f0417',
@@ -267,7 +267,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     emerald: {
       name: 'Emerald Finance',
-      icon: '💰',
+      icon: 'icon',
       dark: false,
       colors: {
         bg: '#ecfdf5',
@@ -293,7 +293,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     amethyst: {
       name: 'Amethyst Executive',
-      icon: '💜',
+      icon: 'icon',
       dark: true,
       colors: {
         bg: '#0f0a1e',
@@ -319,7 +319,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     obsidian: {
       name: 'Obsidian Pro',
-      icon: '⬛',
+      icon: 'icon',
       dark: true,
       colors: {
         bg: '#000000',
@@ -345,7 +345,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     gold: {
       name: 'Gold Standard',
-      icon: '🏆',
+      icon: 'icon',
       dark: false,
       colors: {
         bg: '#fefbea',
@@ -371,7 +371,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     matrix: {
       name: 'Matrix Digital',
-      icon: '🟢',
+      icon: 'icon',
       dark: true,
       colors: {
         bg: '#010101',
@@ -397,7 +397,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     rose: {
       name: 'Rose Quartz',
-      icon: '🌹',
+      icon: 'icon',
       dark: false,
       colors: {
         bg: '#fff0f5',
@@ -423,7 +423,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     cobalt: {
       name: 'Cobalt Blue',
-      icon: '🔵',
+      icon: 'icon',
       dark: true,
       colors: {
         bg: '#020617',
@@ -449,7 +449,7 @@ export const useThemeStore = defineStore('theme', () => {
     },
     jade: {
       name: 'Jade Harmony',
-      icon: '🟢',
+      icon: 'icon',
       dark: false,
       colors: {
         bg: '#f0fdf4',
@@ -473,6 +473,8 @@ export const useThemeStore = defineStore('theme', () => {
         shadow: '0 2px 15px rgba(0,0,0,0.06)',
       }
     }
+
+  }
 
   const theme = computed(() => themes[currentTheme.value])
   const isDark = computed(() => themes[currentTheme.value].dark)

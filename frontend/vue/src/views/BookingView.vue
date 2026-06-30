@@ -18,7 +18,7 @@
             ⏰ Schedule
           </router-link>
         </div>
-        <button @click="openCreateModal" class="btn btn-primary">
+        <button type="button" @click="openCreateModal" class="btn btn-primary">
           <span>+ New Booking</span>
         </button>
       </div>
@@ -89,7 +89,7 @@
             placeholder="Search bookings..." 
             @input="debounceSearch"
           />
-          <button v-if="searchQuery" @click="clearSearch" class="btn btn-sm">✕</button>
+          <button type="button" v-if="searchQuery" @click="clearSearch" class="btn btn-sm">✕</button>
         </div>
         <div class="filter-select">
           <select v-model="selectedStatus" @change="filterByStatus">
@@ -135,16 +135,16 @@
                 <span class="status-badge" :class="booking.status">{{ booking.status }}</span>
               </td>
               <td>
-                <button @click="viewBooking(booking)" class="btn btn-sm" title="View">
+                <button type="button" @click="viewBooking(booking)" class="btn btn-sm" title="View">
                   👁️
                 </button>
-                <button @click="editBooking(booking)" class="btn btn-sm btn-secondary" title="Edit">
+                <button type="button" @click="editBooking(booking)" class="btn btn-sm btn-secondary" title="Edit">
                   ✏️
                 </button>
-                <button @click="rescheduleBooking(booking)" class="btn btn-sm btn-secondary" title="Reschedule">
+                <button type="button" @click="rescheduleBooking(booking)" class="btn btn-sm btn-secondary" title="Reschedule">
                   📅
                 </button>
-                <button @click="confirmCancel(booking)" class="btn btn-sm btn-danger" title="Cancel">
+                <button type="button" @click="confirmCancel(booking)" class="btn btn-sm btn-danger" title="Cancel">
                   ✕
                 </button>
               </td>
@@ -154,9 +154,9 @@
       </div>
 
       <div class="pagination" v-if="totalPages > 1">
-        <button @click="prevPage" :disabled="currentPage === 1" class="btn btn-sm">← Previous</button>
+        <button type="button" @click="prevPage" :disabled="currentPage === 1" class="btn btn-sm">← Previous</button>
         <span>Page {{ currentPage }} of {{ totalPages }} ({{ totalItems }} items)</span>
-        <button @click="nextPage" :disabled="currentPage >= totalPages" class="btn btn-sm">Next →</button>
+        <button type="button" @click="nextPage" :disabled="currentPage >= totalPages" class="btn btn-sm">Next →</button>
       </div>
     </div>
 
@@ -165,7 +165,7 @@
       <div class="booking-modal" @click.stop>
         <div class="modal-header">
           <h2>{{ isEditing ? 'Edit Booking' : 'Create New Booking' }}</h2>
-          <button @click="closeModal" class="close-btn">✕</button>
+          <button type="button" @click="closeModal" class="close-btn">✕</button>
         </div>
         <form @submit.prevent="submitBooking">
           <div class="modal-body">
@@ -258,7 +258,7 @@
       <div class="details-modal" @click.stop>
         <div class="modal-header">
           <h2>{{ selectedBooking?.title }}</h2>
-          <button @click="closeDetailsModal" class="close-btn">✕</button>
+          <button type="button" @click="closeDetailsModal" class="close-btn">✕</button>
         </div>
         <div class="modal-body">
           <div class="details-grid">
@@ -295,8 +295,8 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button @click="closeDetailsModal" class="btn btn-secondary">Close</button>
-          <button @click="editBooking(selectedBooking)" class="btn btn-primary">Edit</button>
+          <button type="button" @click="closeDetailsModal" class="btn btn-secondary">Close</button>
+          <button type="button" @click="editBooking(selectedBooking)" class="btn btn-primary">Edit</button>
         </div>
       </div>
     </div>
@@ -306,7 +306,7 @@
       <div class="reschedule-modal" @click.stop>
         <div class="modal-header">
           <h2>Reschedule Booking: {{ reschedulingBooking?.title }}</h2>
-          <button @click="closeRescheduleModal" class="close-btn">✕</button>
+          <button type="button" @click="closeRescheduleModal" class="close-btn">✕</button>
         </div>
         <form @submit.prevent="submitReschedule">
           <div class="modal-body">
@@ -347,14 +347,14 @@
       <div class="confirm-modal" @click.stop>
         <div class="modal-header">
           <h2>Confirm Action</h2>
-          <button @click="cancelConfirm" class="close-btn">✕</button>
+          <button type="button" @click="cancelConfirm" class="close-btn">✕</button>
         </div>
         <div class="modal-body">
           <p>{{ confirmMessage }}</p>
         </div>
         <div class="modal-footer">
-          <button @click="cancelConfirm" class="btn btn-secondary">Cancel</button>
-          <button @click="confirmAction" class="btn btn-danger" :disabled="submitting">
+          <button type="button" @click="cancelConfirm" class="btn btn-secondary">Cancel</button>
+          <button type="button" @click="confirmAction" class="btn btn-danger" :disabled="submitting">
             <span v-if="submitting">Processing...</span>
             <span v-else>Confirm</span>
           </button>
@@ -365,7 +365,7 @@
     <!-- Toast Messages -->
     <div class="toast" v-if="showToast" :class="toastType">
       <span>{{ toastMessage }}</span>
-      <button @click="hideToast" class="toast-close">✕</button>
+      <button type="button" @click="hideToast" class="toast-close">✕</button>
     </div>
 
     <!-- Loading Overlay -->

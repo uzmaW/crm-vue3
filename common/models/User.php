@@ -24,6 +24,8 @@ use yii\web\IdentityInterface;
  * @property int $created_at
  * @property int $updated_at
  * @property string $password write-only password
+ * @property Role[] $roles
+ * @property Permission[] $permissions
  */
 class User extends ActiveRecord implements IdentityInterface
 {
@@ -224,5 +226,48 @@ class User extends ActiveRecord implements IdentityInterface
     public function removePasswordResetToken(): void
     {
         $this->password_reset_token = null;
+    }
+
+    /**
+     * Get roles assigned to this user.
+     */
+    public function getRoles(): \yii\db\ActiveQuery
+    {
+        return $this->hasMany(Role::class, ['id' => 'role_id'])
+            ->viaTable('{{%user_role}}', ['user_id' => 'id']);
+    }
+
+    /**
+     * Get all permissions for this user (inherited from roles).
+     */
+    public function getPermissions(): \yii\db\ActiveQuery
+    {
+        return $this->hasMany(Permission::class, ['id' => 'permission_id'])
+            ->viaTable('{{%role_permission}}', ['role_id' => 'role_id'])
+            ->via('roles');
+    }
+
+    /**
+     * Check if user has a specific permission.
+     */
+    public function hasPermission(string $permissionName): bool
+    {
+        return $this->getPermissions()->where(['name' => $permissionName])->exists();
+    }
+
+    /**
+     * Check if user has a specific role.
+     */
+    public function hasRole(string $roleName): bool
+    {
+        return $this->getRoles()->where(['name' => $roleName])->exists();
+    }
+
+    /**
+     * Get role names as array.
+     */
+    public function getRoleNames(): array
+    {
+        return $this->getRoles()->select('name')->column();
     }
 }

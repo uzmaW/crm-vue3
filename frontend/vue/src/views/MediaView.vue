@@ -7,7 +7,7 @@
           <span class="search-icon">🔍</span>
           <input v-model="search" class="input" placeholder="Search files..." />
         </div>
-        <button class="btn btn-primary" @click="showUpload = true">📤 Upload Files</button>
+        <button type="button" class="btn btn-primary" @click="showUpload = true">📤 Upload Files</button>
       </div>
     </div>
 
@@ -23,17 +23,17 @@
     <!-- View Toggle -->
     <div class="flex justify-between items-center" style="margin-bottom: 16px;">
       <div class="flex gap-2">
-        <button :class="['btn', viewMode === 'grid' ? 'btn-primary' : 'btn-ghost', 'btn-sm']" @click="viewMode = 'grid'">▦ Grid</button>
-        <button :class="['btn', viewMode === 'list' ? 'btn-primary' : 'btn-ghost', 'btn-sm']" @click="viewMode = 'list'">☰ List</button>
+        <button type="button" :class="['btn', viewMode === 'grid' ? 'btn-primary' : 'btn-ghost', 'btn-sm']" @click="viewMode = 'grid'">▦ Grid</button>
+        <button type="button" :class="['btn', viewMode === 'list' ? 'btn-primary' : 'btn-ghost', 'btn-sm']" @click="viewMode = 'list'">☰ List</button>
       </div>
       <div class="flex gap-2">
-        <button v-for="filter in filters" :key="filter" :class="['btn', activeFilter === filter ? 'btn-primary' : 'btn-ghost', 'btn-sm']" @click="activeFilter = filter">{{ filter }}</button>
+        <button type="button" v-for="filter in filters" :key="filter" :class="['btn', activeFilter === filter ? 'btn-primary' : 'btn-ghost', 'btn-sm']" @click="activeFilter = filter">{{ filter }}</button>
       </div>
     </div>
 
     <!-- Grid View -->
     <div v-if="viewMode === 'grid'" class="media-grid">
-      <div v-for="file in filteredFiles" :key="file.id" class="media-item" @click="selectedFile = file">
+      <div v-for="file in filteredFiles" :key="file.id" class="media-item" @click="selectFile(file)">
         <div class="media-preview" :style="{ background: file.preview }">
           <span class="media-type-icon">{{ file.icon }}</span>
         </div>
@@ -70,8 +70,8 @@
               <td>{{ file.modified }}</td>
               <td>
                 <div class="flex gap-2">
-                  <button class="btn btn-ghost btn-sm">📥</button>
-                  <button class="btn btn-ghost btn-sm" style="color: var(--theme-danger);">🗑️</button>
+                  <button type="button" class="btn btn-ghost btn-sm" @click.stop="downloadFile(file)">📥</button>
+                  <button type="button" class="btn btn-ghost btn-sm" style="color: var(--theme-danger);" @click.stop="deleteFile(file.id)">🗑️</button>
                 </div>
               </td>
             </tr>
@@ -86,7 +86,7 @@
         <div class="modal">
           <div class="modal-header">
             <h2>Upload Files</h2>
-            <button class="btn btn-ghost btn-sm" @click="showUpload = false">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showUpload = false">✕</button>
           </div>
           <div class="modal-body">
             <div class="upload-zone">
@@ -96,8 +96,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showUpload = false">Cancel</button>
-            <button class="btn btn-primary">Upload</button>
+            <button type="button" class="btn btn-secondary" @click="showUpload = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="uploadFiles">Upload</button>
           </div>
         </div>
       </div>
@@ -150,6 +150,32 @@ const filteredFiles = computed(() => {
   }
   return result
 })
+
+function selectFile(file) {
+  selectedFile.value = file
+}
+
+function downloadFile(file) {
+  const content = `File: ${file.name}\nType: ${file.type}\nSize: ${file.size}\nModified: ${file.modified}`
+  const blob = new Blob([content], { type: 'text/plain' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = file.name
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+function deleteFile(id) {
+  if (confirm('Delete this file?')) {
+    files.value = files.value.filter(f => f.id !== id)
+    if (selectedFile.value?.id === id) selectedFile.value = null
+  }
+}
+
+function uploadFiles() {
+  showUpload.value = false
+}
 </script>
 
 <style scoped>

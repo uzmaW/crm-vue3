@@ -5,7 +5,7 @@
       <div class="chat-sidebar">
         <div class="chat-sidebar-header">
           <h3>{{ agent.name }}</h3>
-          <button class="btn btn-primary btn-sm" @click="newConversation">+ New Chat</button>
+          <button type="button" class="btn btn-primary btn-sm" @click="newConversation">+ New Chat</button>
         </div>
         <div class="conversation-list">
           <div
@@ -64,7 +64,7 @@
               rows="1"
               ref="inputEl"
             ></textarea>
-            <button class="btn btn-primary send-btn" @click="sendMessage" :disabled="!inputText.trim() || sending">
+            <button type="button" class="btn btn-primary send-btn" @click="sendMessage" :disabled="!inputText.trim() || sending">
               {{ sending ? '⏳' : '➤' }}
             </button>
           </div>

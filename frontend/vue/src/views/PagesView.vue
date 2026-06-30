@@ -2,7 +2,7 @@
   <div class="pages-view animate-fadeIn">
     <div class="page-header">
       <h1>Page CMS</h1>
-      <button class="btn btn-primary" @click="showModal = true">+ Create Page</button>
+        <button type="button" class="btn btn-primary" @click="editingPage = null; newPage = { title: '', slug: '', template: 'Default' }; showModal = true">+ Create Page</button>
     </div>
 
     <!-- Stats -->
@@ -44,9 +44,9 @@
               <td>{{ page.updated }}</td>
               <td>
                 <div class="flex gap-2">
-                  <button class="btn btn-ghost btn-sm">👁️</button>
-                  <button class="btn btn-ghost btn-sm">✏️</button>
-                  <button class="btn btn-ghost btn-sm" style="color: var(--theme-danger);">🗑️</button>
+                  <button type="button" class="btn btn-ghost btn-sm" @click="viewPage(page)">👁️</button>
+                  <button type="button" class="btn btn-ghost btn-sm" @click="editPage(page)">✏️</button>
+                  <button type="button" class="btn btn-ghost btn-sm" style="color: var(--theme-danger);" @click="deletePage(page.id)">🗑️</button>
                 </div>
               </td>
             </tr>
@@ -62,7 +62,7 @@
       </div>
       <div class="card-body">
         <div class="grid grid-3">
-          <div v-for="tpl in templates" :key="tpl.name" class="template-card">
+          <div v-for="tpl in templates" :key="tpl.name" class="template-card" @click="router.push(`/pages/templates/${tpl.name.toLowerCase()}`)" style="cursor: pointer;">
             <div class="template-preview" :style="{ background: tpl.gradient }">
               <span style="font-size: 32px;">{{ tpl.icon }}</span>
             </div>
@@ -77,11 +77,11 @@
     </div>
 
     <Teleport to="body">
-      <div v-if="showModal" class="modal-overlay" @click.self="showModal = false">
+      <div v-if="showModal" class="modal-overlay" @click.self="closeModal">
         <div class="modal">
           <div class="modal-header">
-            <h2>Create Page</h2>
-            <button class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
+            <h2>{{ editingPage ? 'Edit Page' : 'Create Page' }}</h2>
+            <button type="button" class="btn btn-ghost btn-sm" @click="closeModal">✕</button>
           </div>
           <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -105,8 +105,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showModal = false">Cancel</button>
-            <button class="btn btn-primary" @click="createPage">Create Page</button>
+            <button type="button" class="btn btn-secondary" @click="closeModal">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="createPage">{{ editingPage ? 'Save Changes' : 'Create Page' }}</button>
           </div>
         </div>
       </div>
@@ -115,9 +115,13 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const showModal = ref(false)
+const editingPage = ref(null)
 const newPage = ref({ title: '', slug: '', template: 'Default' })
 
 const pageStats = ref([
@@ -147,16 +151,44 @@ function statusClass(status) {
   return { published: 'badge-success', draft: 'badge-warning', archived: 'badge-info' }[status] || 'badge-info'
 }
 
+function viewPage(page) {
+  router.push(`/pages/${page.id}`)
+}
+
+function editPage(page) {
+  router.push(`/pages/${page.id}`)
+}
+
+function closeModal() {
+  showModal.value = false
+  editingPage.value = null
+  newPage.value = { title: '', slug: '', template: 'Default' }
+}
+
+function deletePage(id) {
+  if (confirm('Delete this page?')) {
+    pages.value = pages.value.filter(p => p.id !== id)
+  }
+}
+
 function createPage() {
   if (newPage.value.title) {
-    pages.value.unshift({
-      id: Date.now(),
-      ...newPage.value,
-      status: 'draft',
-      author: 'Admin',
-      updated: 'just now'
-    })
+    if (editingPage.value) {
+      editingPage.value.title = newPage.value.title
+      editingPage.value.slug = newPage.value.slug
+      editingPage.value.template = newPage.value.template
+      editingPage.value.updated = 'just now'
+    } else {
+      pages.value.unshift({
+        id: Date.now(),
+        ...newPage.value,
+        status: 'draft',
+        author: 'Admin',
+        updated: 'just now'
+      })
+    }
     newPage.value = { title: '', slug: '', template: 'Default' }
+    editingPage.value = null
     showModal.value = false
   }
 }

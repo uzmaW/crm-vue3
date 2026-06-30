@@ -15,7 +15,7 @@
           placeholder="Search across all knowledge bases..."
           @keydown.enter="performSearch"
         />
-        <button class="btn btn-primary search-btn" @click="performSearch" :disabled="!query.trim()">
+        <button type="button" class="btn btn-primary search-btn" @click="performSearch" :disabled="!query.trim()">
           🔍 Search
         </button>
       </div>
@@ -55,7 +55,7 @@
           <div class="result-content" v-html="highlightQuery(result.content)"></div>
           <div class="result-footer">
             <span class="result-chunk">Chunk {{ result.chunk_index }} of {{ result.total_chunks }}</span>
-            <button class="btn btn-ghost btn-sm">Open Document →</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="openDocument(result)">Open Document →</button>
           </div>
         </div>
       </div>
@@ -70,7 +70,7 @@
     <div v-else class="search-suggestions" style="margin-top: 40px;">
       <h3 style="text-align: center; margin-bottom: 20px;">Popular Searches</h3>
       <div class="suggestions-grid">
-        <button v-for="suggestion in suggestions" :key="suggestion" class="suggestion-chip" @click="query = suggestion; performSearch()">
+        <button type="button" v-for="suggestion in suggestions" :key="suggestion" class="suggestion-chip" @click="query = suggestion; performSearch()">
           {{ suggestion }}
         </button>
       </div>
@@ -80,7 +80,9 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const query = ref('')
 const selectedKB = ref('')
 const searchMode = ref('hybrid')
@@ -156,6 +158,13 @@ function highlightQuery(content) {
   if (!query.value) return content
   const regex = new RegExp(`(${query.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi')
   return content.replace(regex, '<mark>$1</mark>')
+}
+
+function openDocument(result) {
+  const kb = knowledgeBases.value.find(k => k.name === result.kb_name)
+  if (kb) {
+    router.push(`/rag/kb/${kb.id}`)
+  }
 }
 </script>
 

@@ -1,6 +1,6 @@
 <template>
   <div class="theme-switcher" ref="switcherRef">
-    <button 
+    <button type="button" 
       class="btn btn-ghost btn-sm btn-ripple hover-scale hover-glow"
       @click="toggleDropdown"
       :title="'Theme: ' + themeStore.theme.name"

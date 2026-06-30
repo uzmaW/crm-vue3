@@ -10,7 +10,7 @@
         <div class="last-updated">
           <span>🔄 Last Updated: {{ lastUpdated }}</span>
         </div>
-        <button @click="refresh" class="btn btn-secondary" :disabled="loading">
+        <button type="button" @click="refresh" class="btn btn-secondary" :disabled="loading">
           <span>🔄 Refresh</span>
         </button>
       </div>
@@ -92,10 +92,10 @@
             </div>
           </div>
           <div class="module-actions">
-            <button @click="warmCache(module.name.toLowerCase())" class="btn btn-sm" title="Warm Cache">
+            <button type="button" @click="warmCache(module.name.toLowerCase())" class="btn btn-sm" title="Warm Cache">
               🔥 Warm
             </button>
-            <button @click="clearModuleCache(module.name.toLowerCase())" class="btn btn-sm btn-secondary" title="Clear Cache">
+            <button type="button" @click="clearModuleCache(module.name.toLowerCase())" class="btn btn-sm btn-secondary" title="Clear Cache">
               🗑️ Clear
             </button>
           </div>
@@ -218,7 +218,7 @@
             placeholder="Search keys..." 
             @input="debounceSearch"
           />
-          <button v-if="searchPattern" @click="clearSearch" class="btn btn-sm">✕</button>
+          <button type="button" v-if="searchPattern" @click="clearSearch" class="btn btn-sm">✕</button>
         </div>
         <div class="keys-filter">
           <select v-model="selectedType" @change="filterByType">
@@ -228,7 +228,7 @@
             <option value="object">Object</option>
           </select>
         </div>
-        <button @click="fetchKeys" class="btn btn-secondary" :disabled="loading">
+        <button type="button" @click="fetchKeys" class="btn btn-secondary" :disabled="loading">
           🔄 Refresh Keys
         </button>
       </div>
@@ -259,7 +259,7 @@
               <td>{{ key.size }}</td>
               <td>{{ formatTtl(key.ttl) }}</td>
               <td>
-                <button @click="flushKey(key.key)" class="btn btn-sm btn-danger" title="Flush Key">
+                <button type="button" @click="flushKey(key.key)" class="btn btn-sm btn-danger" title="Flush Key">
                   🗑️
                 </button>
               </td>
@@ -268,9 +268,9 @@
         </table>
       </div>
       <div class="keys-pagination" v-if="totalKeysCount > 50">
-        <button @click="prevPage" :disabled="currentPage === 1" class="btn btn-sm">← Previous</button>
+        <button type="button" @click="prevPage" :disabled="currentPage === 1" class="btn btn-sm">← Previous</button>
         <span>Page {{ currentPage }} of {{ totalPages }}</span>
-        <button @click="nextPage" :disabled="currentPage >= totalPages" class="btn btn-sm">Next →</button>
+        <button type="button" @click="nextPage" :disabled="currentPage >= totalPages" class="btn btn-sm">Next →</button>
       </div>
     </div>
 
@@ -290,7 +290,7 @@
               <option value="media">Media Library Only</option>
             </select>
           </div>
-          <button @click="clearCache" class="btn btn-danger" :disabled="loading">
+          <button type="button" @click="clearCache" class="btn btn-danger" :disabled="loading">
             🗑️ Clear Cache
           </button>
         </div>
@@ -308,7 +308,7 @@
               <option value="dashboard">Dashboard</option>
             </select>
           </div>
-          <button @click="warmAllCache" class="btn btn-primary" :disabled="loading">
+          <button type="button" @click="warmAllCache" class="btn btn-primary" :disabled="loading">
             🔥 Warm Cache
           </button>
         </div>
@@ -316,7 +316,7 @@
         <div class="action-card">
           <h3>Optimize Cache</h3>
           <p>Apply recommended cache optimizations</p>
-          <button @click="optimizeCache" class="btn btn-secondary" :disabled="loading">
+          <button type="button" @click="optimizeCache" class="btn btn-secondary" :disabled="loading">
             ⚡ Optimize
           </button>
         </div>
@@ -350,8 +350,8 @@
         <h3>{{ confirmTitle }}</h3>
         <p>{{ confirmMessage }}</p>
         <div class="modal-actions">
-          <button @click="cancelAction" class="btn btn-secondary">Cancel</button>
-          <button @click="confirmAction" class="btn btn-danger">Confirm</button>
+          <button type="button" @click="cancelAction" class="btn btn-secondary">Cancel</button>
+          <button type="button" @click="confirmAction" class="btn btn-danger">Confirm</button>
         </div>
       </div>
     </div>
@@ -359,7 +359,7 @@
     <!-- Success Toast -->
     <div class="toast" v-if="showToast" :class="toastType">
       <span>{{ toastMessage }}</span>
-      <button @click="hideToast" class="toast-close">✕</button>
+      <button type="button" @click="hideToast" class="toast-close">✕</button>
     </div>
   </div>
 </template>

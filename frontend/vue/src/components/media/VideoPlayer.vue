@@ -39,22 +39,22 @@
 
         <!-- Main Controls -->
         <div class="main-controls">
-          <button class="control-btn" @click.stop="togglePlay" title="Play/Pause">
+          <button type="button" class="control-btn" @click.stop="togglePlay" title="Play/Pause">
             <span v-if="!isPlaying">▶️</span>
             <span v-else>⏸️</span>
           </button>
           
-          <button class="control-btn" @click.stop="skip(-10)" title="Rewind 10s">
+          <button type="button" class="control-btn" @click.stop="skip(-10)" title="Rewind 10s">
             <span>⏪</span>
           </button>
           
-          <button class="control-btn" @click.stop="skip(10)" title="Forward 10s">
+          <button type="button" class="control-btn" @click.stop="skip(10)" title="Forward 10s">
             <span>⏩</span>
           </button>
 
           <!-- Volume -->
           <div class="volume-control">
-            <button class="control-btn" @click.stop="toggleMute" title="Mute">
+            <button type="button" class="control-btn" @click.stop="toggleMute" title="Mute">
               <span v-if="muted || volume === 0">🔇</span>
               <span v-else-if="volume < 0.3">🔊</span>
               <span v-else-if="volume < 0.7">🔈</span>
@@ -79,13 +79,13 @@
 
           <!-- Speed -->
           <div class="speed-control">
-            <button class="control-btn" @click.stop="toggleSpeed" title="Playback Speed">
+            <button type="button" class="control-btn" @click.stop="toggleSpeed" title="Playback Speed">
               <span>{{ speed }}x</span>
             </button>
           </div>
 
           <!-- Fullscreen -->
-          <button class="control-btn" @click.stop="toggleFullscreen" title="Fullscreen">
+          <button type="button" class="control-btn" @click.stop="toggleFullscreen" title="Fullscreen">
             <span v-if="!isFullscreen">⛶</span>
             <span v-else>⛷️</span>
           </button>
@@ -100,12 +100,12 @@
       <!-- Error State -->
       <div class="error-message" v-if="error">
         <span>❌ {{ error }}</span>
-        <button @click="retry">Retry</button>
+        <button type="button" @click="retry">Retry</button>
       </div>
 
       <!-- Overlay Controls (for touch devices) -->
       <div class="overlay-controls" v-if="showOverlay" @click="togglePlay">
-        <button class="overlay-btn" @click.stop="togglePlay">
+        <button type="button" class="overlay-btn" @click.stop="togglePlay">
           <span v-if="!isPlaying">▶️</span>
           <span v-else>⏸️</span>
         </button>

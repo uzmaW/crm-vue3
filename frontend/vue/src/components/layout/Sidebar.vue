@@ -126,6 +126,18 @@
             <span v-show="!appStore.sidebarCollapsed">Tenants</span>
           </Transition>
         </router-link>
+        <router-link to="/admin/users" class="nav-item nav-item-animate" :class="{ active: $route.path.startsWith('/admin/users') }" @click="closeMobile">
+          <span class="nav-icon">👥</span>
+          <Transition name="nav-text">
+            <span v-show="!appStore.sidebarCollapsed">Users</span>
+          </Transition>
+        </router-link>
+        <router-link to="/admin/roles" class="nav-item nav-item-animate" :class="{ active: $route.path.startsWith('/admin/roles') }" @click="closeMobile">
+          <span class="nav-icon">🔑</span>
+          <Transition name="nav-text">
+            <span v-show="!appStore.sidebarCollapsed">Roles & Permissions</span>
+          </Transition>
+        </router-link>
       </div>
     </nav>
 

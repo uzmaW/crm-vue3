@@ -2,7 +2,7 @@
   <div class="tenants-view animate-fadeIn">
     <div class="page-header">
       <h1>Tenant Management</h1>
-      <button class="btn btn-primary" @click="showModal = true">+ Add Tenant</button>
+      <button type="button" class="btn btn-primary" @click="showModal = true">+ Add Tenant</button>
     </div>
 
     <!-- Stats -->
@@ -46,9 +46,9 @@
             <span v-for="feature in tenant.features" :key="feature" class="badge badge-accent">{{ feature }}</span>
           </div>
           <div class="flex gap-2" style="margin-top: 16px;">
-            <button class="btn btn-secondary btn-sm" style="flex: 1;">Manage</button>
-            <button class="btn btn-ghost btn-sm">⚙️</button>
-            <button class="btn btn-ghost btn-sm" style="color: var(--theme-danger);">🗑️</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="flex: 1;" @click="manageTenant(tenant)">Manage</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="tenantSettings(tenant)">⚙️</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="color: var(--theme-danger);" @click="deleteTenant(tenant.id)">🗑️</button>
           </div>
         </div>
       </div>
@@ -59,7 +59,7 @@
         <div class="modal">
           <div class="modal-header">
             <h2>Add Tenant</h2>
-            <button class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
           </div>
           <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -78,8 +78,81 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showModal = false">Cancel</button>
-            <button class="btn btn-primary" @click="addTenant">Add Tenant</button>
+            <button type="button" class="btn btn-secondary" @click="showModal = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="addTenant">Add Tenant</button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+
+    <!-- Tenant Detail Modal -->
+    <Teleport to="body">
+      <div v-if="showDetail && selectedTenant" class="modal-overlay" @click.self="showDetail = false">
+        <div class="modal">
+          <div class="modal-header" :style="{ background: selectedTenant.gradient }">
+            <h2 style="color: white;">{{ selectedTenant.name }}</h2>
+            <button type="button" class="btn btn-ghost btn-sm" style="color: white;" @click="showDetail = false">✕</button>
+          </div>
+          <div class="modal-body">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px;">
+              <div class="stat-card">
+                <div class="stat-value">{{ selectedTenant.users }}</div>
+                <div class="stat-label">Users</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">{{ selectedTenant.contacts }}</div>
+                <div class="stat-label">Contacts</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">{{ selectedTenant.storage }}</div>
+                <div class="stat-label">Storage</div>
+              </div>
+            </div>
+            <div style="margin-bottom: 12px;">
+              <div class="info-label">Domain</div>
+              <div>{{ selectedTenant.domain }}</div>
+            </div>
+            <div style="margin-bottom: 12px;">
+              <div class="info-label">Status</div>
+              <span :class="['badge', selectedTenant.status === 'active' ? 'badge-success' : 'badge-warning']">{{ selectedTenant.status }}</span>
+            </div>
+            <div>
+              <div class="info-label">Features</div>
+              <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px;">
+                <span v-for="feature in selectedTenant.features" :key="feature" class="badge badge-accent">{{ feature }}</span>
+                <span v-if="!selectedTenant.features.length" style="color: var(--theme-textSecondary);">No features enabled</span>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" @click="showDetail = false">Close</button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+
+    <!-- Tenant Settings Modal -->
+    <Teleport to="body">
+      <div v-if="showSettings && selectedTenant" class="modal-overlay" @click.self="showSettings = false">
+        <div class="modal">
+          <div class="modal-header">
+            <h2>Settings: {{ selectedTenant.name }}</h2>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showSettings = false">✕</button>
+          </div>
+          <div class="modal-body">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div v-for="feature in ['CRM', 'AI', 'RAG', 'Face', 'Pages']" :key="feature" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--theme-surface); border-radius: 8px;">
+                <span style="font-weight: 500;">{{ feature }}</span>
+                <label style="position: relative; display: inline-block; width: 44px; height: 24px;">
+                  <input type="checkbox" :checked="selectedTenant.features.includes(feature)" @change="toggleFeature(feature)" style="opacity: 0; width: 0; height: 0;" />
+                  <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--theme-border); border-radius: 12px; transition: 0.3s;" :style="{ background: selectedTenant.features.includes(feature) ? 'var(--theme-success)' : '' }"></span>
+                  <span style="position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s;" :style="{ transform: selectedTenant.features.includes(feature) ? 'translateX(20px)' : '' }"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" @click="showSettings = false">Close</button>
           </div>
         </div>
       </div>
@@ -91,6 +164,9 @@
 import { ref } from 'vue'
 
 const showModal = ref(false)
+const showDetail = ref(false)
+const showSettings = ref(false)
+const selectedTenant = ref(null)
 const newTenant = ref({ name: '', domain: '', slug: '' })
 
 const tenantStats = ref([
@@ -130,6 +206,32 @@ function addTenant() {
     })
     newTenant.value = { name: '', domain: '', slug: '' }
     showModal.value = false
+  }
+}
+
+function manageTenant(tenant) {
+  selectedTenant.value = tenant
+  showDetail.value = true
+}
+
+function tenantSettings(tenant) {
+  selectedTenant.value = tenant
+  showSettings.value = true
+}
+
+function deleteTenant(id) {
+  if (confirm('Delete this tenant?')) {
+    tenants.value = tenants.value.filter(t => t.id !== id)
+  }
+}
+
+function toggleFeature(feature) {
+  if (!selectedTenant.value) return
+  const idx = selectedTenant.value.features.indexOf(feature)
+  if (idx >= 0) {
+    selectedTenant.value.features.splice(idx, 1)
+  } else {
+    selectedTenant.value.features.push(feature)
   }
 }
 </script>

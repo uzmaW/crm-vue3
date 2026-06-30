@@ -12,16 +12,25 @@ const routes = [
       { path: 'crm/contacts', name: 'crm-contacts', component: () => import('./views/crm/ContactsView.vue') },
       { path: 'crm/deals', name: 'crm-deals', component: () => import('./views/crm/DealsView.vue') },
       { path: 'crm/companies', name: 'crm-companies', component: () => import('./views/crm/CompaniesView.vue') },
+      { path: 'crm/companies/:id', name: 'crm-company-detail', component: () => import('./views/crm/CompanyDetailView.vue') },
 
       // Content
       { path: 'media', name: 'media', component: () => import('./views/MediaView.vue') },
       { path: 'pages', name: 'pages', component: () => import('./views/PagesView.vue') },
+      { path: 'pages/:id', name: 'page-detail', component: () => import('./views/crm/PageDetailView.vue') },
+      { path: 'pages/templates/:name', name: 'template-detail', component: () => import('./views/crm/TemplateDetailView.vue') },
 
       // Face
       { path: 'face', name: 'face', component: () => import('./views/FaceView.vue') },
 
       // Tenants
       { path: 'tenants', name: 'tenants', component: () => import('./views/TenantsView.vue') },
+
+      // Administration
+      { path: 'admin/users', name: 'admin-users', component: () => import('./views/admin/UsersView.vue') },
+      { path: 'admin/users/:id', name: 'admin-user-detail', component: () => import('./views/admin/UserDetailView.vue') },
+      { path: 'admin/roles', name: 'admin-roles', component: () => import('./views/admin/RolesView.vue') },
+      { path: 'admin/roles/:id', name: 'admin-role-detail', component: () => import('./views/admin/RoleDetailView.vue') },
 
       // AI Agents
       { path: 'ai/agents', name: 'ai-agents', component: () => import('./views/ai/AgentsView.vue') },
@@ -43,12 +52,13 @@ const routes = [
       { path: 'booking/calendar', name: 'booking-calendar', component: () => import('./views/BookingCalendarView.vue') },
       { path: 'booking/schedule', name: 'booking-schedule', component: () => import('./views/BookingScheduleView.vue') },
       { path: 'cache', name: 'cache', component: () => import('./views/CacheManagementView.vue') },
+      { path: ':pathMatch(.*)*', name: 'not-found', component: () => import('./views/DashboardView.vue') },
     ]
   }
 ]
 
 const router = createRouter({
-  history: createWebHistory('/vue/dist/'),
+  history: createWebHistory('/vue/'),
   routes
 })
 

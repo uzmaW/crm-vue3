@@ -7,7 +7,7 @@
           <span class="search-icon">🔍</span>
           <input v-model="search" class="input" placeholder="Search companies..." />
         </div>
-        <button class="btn btn-primary" @click="showModal = true">+ Add Company</button>
+        <button type="button" class="btn btn-primary" @click="showModal = true">+ Add Company</button>
       </div>
     </div>
 
@@ -38,8 +38,8 @@
             </div>
           </div>
           <div class="flex gap-2" style="margin-top: 12px;">
-            <button class="btn btn-secondary btn-sm" style="flex: 1;">View</button>
-            <button class="btn btn-ghost btn-sm">✏️</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="flex: 1;" @click="viewCompany(company)">View</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="editCompany(company)">✏️</button>
           </div>
         </div>
       </div>
@@ -50,7 +50,7 @@
         <div class="modal">
           <div class="modal-header">
             <h2>Add Company</h2>
-            <button class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
           </div>
           <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -69,8 +69,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showModal = false">Cancel</button>
-            <button class="btn btn-primary" @click="addCompany">Add Company</button>
+            <button type="button" class="btn btn-secondary" @click="showModal = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="addCompany">Add Company</button>
           </div>
         </div>
       </div>
@@ -80,7 +80,10 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { formatCurrency } from '../../composables/useFormatters'
+
+const router = useRouter()
 
 const search = ref('')
 const showModal = ref(false)
@@ -121,6 +124,14 @@ function addCompany() {
     newCompany.value = { name: '', industry: '', website: '' }
     showModal.value = false
   }
+}
+
+function viewCompany(company) {
+  router.push(`/crm/companies/${company.id}`)
+}
+
+function editCompany(company) {
+  router.push(`/crm/companies/${company.id}`)
 }
 </script>
 

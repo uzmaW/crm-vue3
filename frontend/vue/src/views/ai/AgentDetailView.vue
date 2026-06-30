@@ -8,7 +8,7 @@
       </div>
       <div class="flex gap-3">
         <router-link :to="`/ai/agents/${agent.id}/chat`" class="btn btn-primary">💬 Start Chat</router-link>
-        <button class="btn btn-secondary btn-sm">✏️ Edit</button>
+        <button type="button" class="btn btn-secondary btn-sm" @click="editAgent">✏️ Edit</button>
       </div>
     </div>
 
@@ -117,6 +117,45 @@
         </div>
       </div>
     </div>
+
+    <!-- Edit Agent Modal -->
+    <Teleport to="body">
+      <div v-if="showEdit" class="modal-overlay" @click.self="showEdit = false">
+        <div class="modal">
+          <div class="modal-header">
+            <h2>Edit Agent</h2>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showEdit = false">✕</button>
+          </div>
+          <div class="modal-body">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div>
+                <label class="info-label">Agent Name</label>
+                <input v-model="editForm.name" class="input" placeholder="Agent name" />
+              </div>
+              <div>
+                <label class="info-label">Model</label>
+                <select v-model="editForm.model" class="input">
+                  <option>gpt-4o</option>
+                  <option>gpt-4o-mini</option>
+                  <option>gpt-4-turbo</option>
+                  <option>gpt-3.5-turbo</option>
+                  <option>llama3</option>
+                  <option>codellama</option>
+                </select>
+              </div>
+              <div>
+                <label class="info-label">System Prompt</label>
+                <textarea v-model="editForm.system_prompt" class="input" rows="4" style="resize: vertical; min-height: 80px; font-family: var(--font-sans);"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" @click="showEdit = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="saveAgent">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -140,6 +179,9 @@ const agent = ref({
   last_active: '5 min ago'
 })
 
+const showEdit = ref(false)
+const editForm = ref({ name: '', model: '', system_prompt: '' })
+
 const conversations = ref([
   { id: 1, title: 'Q4 Pipeline Review', messages_count: 24, time: '2 hours ago' },
   { id: 2, title: 'Deal strategy for Acme Corp', messages_count: 18, time: '5 hours ago' },
@@ -157,6 +199,18 @@ const tasks = ref([
 
 function taskStatusClass(status) {
   return { completed: 'badge-success', running: 'badge-info', pending: 'badge-warning', failed: 'badge-danger' }[status] || 'badge-info'
+}
+
+function editAgent() {
+  editForm.value = { name: agent.value.name, model: agent.value.model, system_prompt: agent.value.system_prompt }
+  showEdit.value = true
+}
+
+function saveAgent() {
+  agent.value.name = editForm.value.name
+  agent.value.model = editForm.value.model
+  agent.value.system_prompt = editForm.value.system_prompt
+  showEdit.value = false
 }
 </script>
 

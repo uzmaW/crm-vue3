@@ -5,7 +5,7 @@ import { resolve } from 'path'
 export default defineConfig({
   plugins: [vue()],
   root: resolve(__dirname),
-  base: '/vue/dist/',
+  base: '/vue/',
   build: {
     outDir: resolve(__dirname, '../web/vue'),
     emptyOutDir: true,

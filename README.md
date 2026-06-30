@@ -50,11 +50,12 @@ composer update
 # Initialize for development
 php init --env=Development --overwrite=All
 
-# Run migrations
+# Run migrations (from project root)
 php yii migrate
 
-# Start development server
-php yii serve --port=8080
+# Start development server (from project root)
+php yii serve --docroot=frontend/web --port=8080
+# For backend: php yii serve --docroot=backend/web --port=8081
 ```
 
 ### Docker Installation (Recommended)
@@ -91,6 +92,7 @@ $contacts = Contact::find()->where(['tenant_id' => $tenant->id])->all();
 
 **Console Commands:**
 ```bash
+# Run from project root
 php yii tenant/create --name="Company" --domain="company.example.com" --slug="company"
 php yii tenant/list
 ```
@@ -201,6 +203,7 @@ ws.onmessage = (msg) => {
 
 **Console Command:**
 ```bash
+# Run from project root
 php yii rt/serve --host=0.0.0.0 --port=20081
 ```
 
@@ -455,6 +458,7 @@ $embedding = $provider->embed('What is PHP?');
 ### Unit Tests (Codeception)
 
 ```bash
+# Run from project root
 # Run all unit tests
 vendor/bin/codecept run common tests/unit
 
@@ -468,6 +472,7 @@ vendor/bin/codecept run common tests/unit/embedding
 ### Functional Tests
 
 ```bash
+# Run from project root
 # Run functional tests
 vendor/bin/codecept run frontend tests/functional
 ```
@@ -506,11 +511,11 @@ npm run test:all
 
 | Command | Description |
 |---------|-------------|
-| `php yii tenant/create` | Create a tenant |
-| `php yii tenant/list` | List all tenants |
-| `php yii tenant/delete` | Delete a tenant |
-| `php yii rt/serve` | Start WebSocket server |
-| `php yii migrate` | Run migrations |
+| `php yii tenant/create` | Create a tenant (run from root) |
+| `php yii tenant/list` | List all tenants (run from root) |
+| `php yii tenant/delete` | Delete a tenant (run from root) |
+| `php yii rt/serve` | Start WebSocket server (run from root) |
+| `php yii migrate` | Run migrations (run from root) |
 
 ---
 

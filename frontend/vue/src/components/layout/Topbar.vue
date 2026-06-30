@@ -1,12 +1,12 @@
 <template>
   <header class="topbar">
     <div class="topbar-left">
-      <button class="btn btn-ghost menu-toggle" @click="appStore.toggleSidebar()">☰</button>
+      <button type="button" class="btn btn-ghost menu-toggle" @click="appStore.toggleSidebar()">☰</button>
       <h2 class="topbar-title">{{ pageTitle }}</h2>
     </div>
     <div class="topbar-right">
       <ThemeSwitcher />
-      <button class="btn btn-ghost btn-sm" title="Notifications">🔔</button>
+      <button type="button" class="btn btn-ghost btn-sm" title="Notifications">🔔</button>
       <div class="user-avatar" :style="{ background: themeStore.theme.colors.gradient }">
         {{ userInitials }}
       </div>

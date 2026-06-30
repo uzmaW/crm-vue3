@@ -7,7 +7,7 @@
           <span class="search-icon">🔍</span>
           <input v-model="search" class="input" placeholder="Search agents..." />
         </div>
-        <button class="btn btn-primary" @click="showModal = true">+ Create Agent</button>
+        <button type="button" class="btn btn-primary" @click="showModal = true">+ Create Agent</button>
       </div>
     </div>
 
@@ -46,7 +46,7 @@
           <div class="flex gap-2" style="margin-top: 16px;">
             <router-link :to="`/ai/agents/${agent.id}/chat`" class="btn btn-primary btn-sm" style="flex: 1;">💬 Chat</router-link>
             <router-link :to="`/ai/agents/${agent.id}`" class="btn btn-secondary btn-sm">👁️</router-link>
-            <button class="btn btn-ghost btn-sm" style="color: var(--theme-danger);">🗑️</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="color: var(--theme-danger);" @click="deleteAgent(agent.id)">🗑️</button>
           </div>
         </div>
       </div>
@@ -57,7 +57,7 @@
         <div class="modal">
           <div class="modal-header">
             <h2>Create Agent</h2>
-            <button class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
           </div>
           <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -97,8 +97,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showModal = false">Cancel</button>
-            <button class="btn btn-primary" @click="createAgent">Create Agent</button>
+            <button type="button" class="btn btn-secondary" @click="showModal = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="createAgent">Create Agent</button>
           </div>
         </div>
       </div>
@@ -158,6 +158,12 @@ function createAgent() {
     })
     newAgent.value = { name: '', provider: 'openai', model: 'gpt-4o', system_prompt: '' }
     showModal.value = false
+  }
+}
+
+function deleteAgent(id) {
+  if (confirm('Delete this agent?')) {
+    agents.value = agents.value.filter(a => a.id !== id)
   }
 }
 </script>

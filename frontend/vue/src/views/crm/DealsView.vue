@@ -7,7 +7,7 @@
           <span class="search-icon">🔍</span>
           <input v-model="search" class="input" placeholder="Search deals..." />
         </div>
-        <button class="btn btn-primary" @click="showModal = true">+ New Deal</button>
+        <button type="button" class="btn btn-primary" @click="showModal = true">+ New Deal</button>
       </div>
     </div>
 
@@ -43,8 +43,8 @@
               </td>
               <td>
                 <div class="flex gap-2">
-                  <button class="btn btn-ghost btn-sm">✏️</button>
-                  <button class="btn btn-ghost btn-sm" style="color: var(--theme-danger);">🗑️</button>
+                  <button type="button" class="btn btn-ghost btn-sm" @click="editDeal(deal)">✏️</button>
+                  <button type="button" class="btn btn-ghost btn-sm" style="color: var(--theme-danger);" @click="deleteDeal(deal.id)">🗑️</button>
                 </div>
               </td>
             </tr>
@@ -58,7 +58,7 @@
         <div class="modal">
           <div class="modal-header">
             <h2>New Deal</h2>
-            <button class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
           </div>
           <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -87,8 +87,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showModal = false">Cancel</button>
-            <button class="btn btn-primary" @click="addDeal">Create Deal</button>
+            <button type="button" class="btn btn-secondary" @click="showModal = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="addDeal">Create Deal</button>
           </div>
         </div>
       </div>
@@ -135,6 +135,17 @@ function addDeal() {
     deals.value.push({ id: Date.now(), ...newDeal.value, status: 'open' })
     newDeal.value = { title: '', amount: 0, contact: '', stage: 'Lead' }
     showModal.value = false
+  }
+}
+
+function editDeal(deal) {
+  newDeal.value = { title: deal.title, amount: deal.amount, contact: deal.contact, stage: deal.stage }
+  showModal.value = true
+}
+
+function deleteDeal(id) {
+  if (confirm('Delete this deal?')) {
+    deals.value = deals.value.filter(d => d.id !== id)
   }
 }
 </script>

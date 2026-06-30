@@ -1,5 +1,13 @@
 <template>
   <div class="booking-calendar-view">
+    <!-- Notification Toast -->
+    <Teleport to="body">
+      <Transition name="fade">
+        <div v-if="notification.show" class="notification-toast" :class="notification.type" style="position: fixed; top: 20px; right: 20px; z-index: 9999; padding: 12px 20px; border-radius: 8px; color: white; font-weight: 500; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" :style="{ background: notification.type === 'error' ? '#ef4444' : notification.type === 'success' ? '#10b981' : '#3b82f6' }">
+          {{ notification.message }}
+        </div>
+      </Transition>
+    </Teleport>
     <!-- Page Header -->
     <Transition name="fade" appear>
       <div class="page-header animate-fade-in">
@@ -9,28 +17,28 @@
         </div>
         <div class="header-right animate-fade-in-up delay-200">
           <div class="view-selector">
-            <button 
+            <button type="button" 
               @click="changeView('month')" 
               class="view-btn transition-all hover-scale"
               :class="{ active: currentView === 'month' }"
             >
               <span>📅 Month</span>
             </button>
-            <button 
+            <button type="button" 
               @click="changeView('week')" 
               class="view-btn transition-all hover-scale"
               :class="{ active: currentView === 'week' }"
             >
               <span>📅 Week</span>
             </button>
-            <button 
+            <button type="button" 
               @click="changeView('day')" 
               class="view-btn transition-all hover-scale"
               :class="{ active: currentView === 'day' }"
             >
               <span>📅 Day</span>
             </button>
-            <button 
+            <button type="button" 
               @click="changeView('list')" 
               class="view-btn transition-all hover-scale"
               :class="{ active: currentView === 'list' }"
@@ -38,10 +46,10 @@
               <span>📋 List</span>
             </button>
           </div>
-          <button @click="goToToday" class="btn btn-secondary hover-scale hover-glow">
+          <button type="button" @click="goToToday" class="btn btn-secondary hover-scale hover-glow">
             <span>📍 Today</span>
           </button>
-          <button @click="openCreateModal" class="btn btn-primary hover-scale hover-glow">
+          <button type="button" @click="openCreateModal" class="btn btn-primary hover-scale hover-glow">
             <span>+ New Event</span>
           </button>
         </div>
@@ -51,10 +59,10 @@
     <!-- Calendar Navigation -->
     <Transition name="fade" appear>
       <div class="calendar-nav animate-fade-in delay-100">
-        <button @click="prev" class="nav-btn hover-scale transition-all">
+        <button type="button" @click="prev" class="nav-btn hover-scale transition-all">
           <span>←</span>
         </button>
-        <button @click="next" class="nav-btn hover-scale transition-all">
+        <button type="button" @click="next" class="nav-btn hover-scale transition-all">
           <span>→</span>
         </button>
         <div class="nav-title animate-pulse-slow">
@@ -75,7 +83,7 @@
 
     <!-- Calendar Grid -->
     <Transition name="fade" appear>
-      <div v-else class="calendar-container" v-show="!loading">
+      <div v-if="!loading" class="calendar-container">
       <!-- Month View -->
       <Transition name="view-fade" appear>
         <div v-if="currentView === 'month'" class="calendar-month-view" v-show="currentView === 'month'">
@@ -225,7 +233,8 @@
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </Transition>
 
     <!-- Event Details Modal -->
     <div v-if="showEventModal" class="modal-overlay" @click="closeEventModal">
@@ -233,7 +242,7 @@
         <div class="modal-header" :style="{ background: selectedEvent?.color || '#3b82f6' }">
           <h3 v-if="!editingEvent">{{ selectedEvent?.title }}</h3>
           <input v-else v-model="editData.title" class="edit-input" />
-          <button @click="closeEventModal" class="modal-close">✕</button>
+          <button type="button" @click="closeEventModal" class="modal-close">✕</button>
         </div>
         
         <div class="modal-body">
@@ -305,16 +314,16 @@
         </div>
 
         <div class="modal-footer">
-          <button v-if="!editingEvent" @click="editEvent" class="btn btn-secondary">
+          <button type="button" v-if="!editingEvent" @click="editEvent" class="btn btn-secondary">
             <span>✏️ Edit</span>
           </button>
-          <button v-if="editingEvent" @click="saveEvent" class="btn btn-primary">
+          <button type="button" v-if="editingEvent" @click="saveEvent" class="btn btn-primary">
             <span>💾 Save</span>
           </button>
-          <button @click="deleteEvent" class="btn btn-danger">
+          <button type="button" @click="deleteEvent" class="btn btn-danger">
             <span>🗑️ Delete</span>
           </button>
-          <button @click="closeEventModal" class="btn btn-secondary">
+          <button type="button" @click="closeEventModal" class="btn btn-secondary">
             <span>Close</span>
           </button>
         </div>
@@ -326,7 +335,7 @@
       <div class="modal" @click.stop>
         <div class="modal-header" style="background: #3b82f6">
           <h3>Create New Booking</h3>
-          <button @click="closeCreateModal" class="modal-close">✕</button>
+          <button type="button" @click="closeCreateModal" class="modal-close">✕</button>
         </div>
         
         <div class="modal-body">
@@ -369,10 +378,10 @@
         </div>
 
         <div class="modal-footer">
-          <button @click="createBooking" class="btn btn-primary" :disabled="!newBooking.title">
+          <button type="button" @click="createBooking" class="btn btn-primary" :disabled="!newBooking.title">
             <span>📅 Create Booking</span>
           </button>
-          <button @click="closeCreateModal" class="btn btn-secondary">
+          <button type="button" @click="closeCreateModal" class="btn btn-secondary">
             <span>Cancel</span>
           </button>
         </div>
@@ -397,6 +406,13 @@ import { storeToRefs } from 'pinia'
 
 const bookingStore = useBookingStore()
 const themeStore = useThemeStore()
+
+// Notification system
+const notification = ref({ show: false, message: '', type: 'info' })
+function showNotification(message, type = 'info') {
+  notification.value = { show: true, message, type }
+  setTimeout(() => { notification.value.show = false }, 3000)
+}
 
 const { events, loading } = storeToRefs(bookingStore)
 
@@ -728,7 +744,7 @@ const createBooking = async () => {
     await bookingStore.fetchCalendar(currentView.value)
   } catch (error) {
     console.error('Failed to create booking:', error)
-    alert('Failed to create booking. Please try again.')
+    showNotification('Failed to create booking. Please try again.', 'error')
   }
 }
 
@@ -760,7 +776,7 @@ const saveEvent = async () => {
     await bookingStore.fetchCalendar(currentView.value)
   } catch (error) {
     console.error('Failed to save event:', error)
-    alert('Failed to save event. Please try again.')
+    showNotification('Failed to save event. Please try again.', 'error')
   }
 }
 
@@ -774,7 +790,7 @@ const deleteEvent = async () => {
     await bookingStore.fetchCalendar(currentView.value)
   } catch (error) {
     console.error('Failed to delete event:', error)
-    alert('Failed to delete event. Please try again.')
+    showNotification('Failed to delete event. Please try again.', 'error')
   }
 }
 

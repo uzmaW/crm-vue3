@@ -3,8 +3,8 @@
     <div class="page-header">
       <h1>Face Detection</h1>
       <div class="flex gap-3">
-        <button class="btn btn-secondary btn-sm">📥 Export</button>
-        <button class="btn btn-primary" @click="showModal = true">+ New Collection</button>
+        <button type="button" class="btn btn-secondary btn-sm" @click="exportData">📥 Export</button>
+        <button type="button" class="btn btn-primary" @click="showModal = true">+ New Collection</button>
       </div>
     </div>
 
@@ -34,9 +34,9 @@
           </div>
           <p style="font-size: 13px; color: var(--theme-textSecondary); margin-bottom: 12px;">{{ collection.description }}</p>
           <div class="flex gap-2">
-            <button class="btn btn-secondary btn-sm" style="flex: 1;">View Collection</button>
-            <button class="btn btn-ghost btn-sm">✏️</button>
-            <button class="btn btn-ghost btn-sm" style="color: var(--theme-danger);">🗑️</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="flex: 1;" @click="viewCollection(collection)">View Collection</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="editCollection(collection)">✏️</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="color: var(--theme-danger);" @click="deleteCollection(collection.id)">🗑️</button>
           </div>
         </div>
       </div>
@@ -85,7 +85,7 @@
         <div class="modal">
           <div class="modal-header">
             <h2>New Face Collection</h2>
-            <button class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
           </div>
           <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -100,8 +100,38 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showModal = false">Cancel</button>
-            <button class="btn btn-primary" @click="createCollection">Create Collection</button>
+            <button type="button" class="btn btn-secondary" @click="showModal = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="createCollection">Create Collection</button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+    <Teleport to="body">
+      <div v-if="showDetail && selectedCollection" class="modal-overlay" @click.self="showDetail = false">
+        <div class="modal">
+          <div class="modal-header">
+            <h2>{{ selectedCollection.name }}</h2>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showDetail = false">✕</button>
+          </div>
+          <div class="modal-body">
+            <p style="margin-bottom: 16px; color: var(--theme-textSecondary);">{{ selectedCollection.description }}</p>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+              <div class="stat-card">
+                <div class="stat-value">{{ selectedCollection.count }}</div>
+                <div class="stat-label">Total Faces</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">{{ selectedCollection.faces?.length || 0 }}</div>
+                <div class="stat-label">Preview Shown</div>
+              </div>
+            </div>
+            <h4 style="margin: 16px 0 8px;">Face Thumbnails</h4>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <div v-for="(face, i) in selectedCollection.faces" :key="i" style="width: 48px; height: 48px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px;">{{ face }}</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" @click="showDetail = false">Close</button>
           </div>
         </div>
       </div>
@@ -113,6 +143,8 @@
 import { ref } from 'vue'
 
 const showModal = ref(false)
+const showDetail = ref(false)
+const selectedCollection = ref(null)
 const newCollection = ref({ name: '', description: '' })
 
 const faceStats = ref([
@@ -163,6 +195,33 @@ function createCollection() {
     })
     newCollection.value = { name: '', description: '' }
     showModal.value = false
+  }
+}
+
+function exportData() {
+  const data = JSON.stringify(collections.value, null, 2)
+  const blob = new Blob([data], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'face-collections-export.json'
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+function viewCollection(collection) {
+  selectedCollection.value = collection
+  showDetail.value = true
+}
+
+function editCollection(collection) {
+  newCollection.value = { name: collection.name, description: collection.description }
+  showModal.value = true
+}
+
+function deleteCollection(id) {
+  if (confirm('Delete this collection?')) {
+    collections.value = collections.value.filter(c => c.id !== id)
   }
 }
 </script>

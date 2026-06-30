@@ -11,7 +11,7 @@
       <div class="chat-sidebar">
         <div class="chat-sidebar-header">
           <h3>Chat Sessions</h3>
-          <button class="btn btn-primary btn-sm" @click="newChat">+ New</button>
+          <button type="button" class="btn btn-primary btn-sm" @click="newChat">+ New</button>
         </div>
         <div class="conversation-list">
           <div v-for="chat in chats" :key="chat.id" :class="['conv-item', { active: activeChatId === chat.id }]" @click="selectChat(chat)">
@@ -55,7 +55,7 @@
         <div class="chat-input-area">
           <div class="chat-input-wrapper">
             <textarea v-model="inputText" class="chat-input" placeholder="Ask a question about your documents..." @keydown.enter.exact.prevent="send" rows="1"></textarea>
-            <button class="btn btn-primary send-btn" @click="send" :disabled="!inputText.trim() || sending">➤</button>
+            <button type="button" class="btn btn-primary send-btn" @click="send" :disabled="!inputText.trim() || sending">➤</button>
           </div>
           <div class="chat-input-hint">Answers are retrieved from your knowledge base documents</div>
         </div>

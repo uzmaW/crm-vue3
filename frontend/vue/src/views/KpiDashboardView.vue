@@ -11,7 +11,7 @@
           <div class="last-updated">
             <span class="animate-pulse-slow">🔄 Last Updated: {{ lastUpdated }}</span>
           </div>
-          <button @click="refresh" class="btn btn-secondary hover-scale hover-glow" :disabled="loading">
+          <button type="button" @click="refresh" class="btn btn-secondary hover-scale hover-glow" :disabled="loading">
             <Transition name="spin" mode="out-in">
               <span v-if="!loading" key="refresh">🔄 Refresh</span>
               <span v-else key="loading" class="animate-spin">🌀</span>
@@ -48,7 +48,7 @@
     <!-- KPI Categories Tabs -->
     <Transition name="fade" appear>
       <div class="categories-tabs" v-if="!activeCategory" v-show="!activeCategory">
-        <button 
+        <button type="button" 
           v-for="(cat, idx) in categories" 
           :key="cat.key"
           :class="['tab-btn transition-all hover-lift', { active: activeTab === cat.key }]"
@@ -249,8 +249,8 @@
               <p class="alert-meta animate-fade-in" :style="{ animationDelay: (idx * 0.1 + 0.25) + 's' }">KPI: {{ alert.kpi }} | {{ alert.timestamp }}</p>
             </div>
             <div class="alert-footer">
-              <button class="btn btn-sm hover-scale">Acknowledge</button>
-              <button class="btn btn-sm btn-secondary hover-scale">Snooze</button>
+              <button type="button" class="btn btn-sm hover-scale">Acknowledge</button>
+              <button type="button" class="btn btn-sm btn-secondary hover-scale">Snooze</button>
             </div>
           </div>
 
@@ -264,7 +264,7 @@
               <p class="alert-meta animate-fade-in" :style="{ animationDelay: (alerts.critical.length + idx) * 0.1 + 0.25 + 's' }">KPI: {{ alert.kpi }} | {{ alert.timestamp }}</p>
             </div>
             <div class="alert-footer">
-              <button class="btn btn-sm hover-scale">Investigate</button>
+              <button type="button" class="btn btn-sm hover-scale">Investigate</button>
             </div>
           </div>
 

@@ -1,5 +1,13 @@
 <template>
   <div class="booking-schedule-view">
+    <!-- Notification Toast -->
+    <Teleport to="body">
+      <Transition name="fade">
+        <div v-if="notification.show" class="notification-toast" :class="notification.type" style="position: fixed; top: 20px; right: 20px; z-index: 9999; padding: 12px 20px; border-radius: 8px; color: white; font-weight: 500; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" :style="{ background: notification.type === 'error' ? '#ef4444' : notification.type === 'success' ? '#10b981' : '#3b82f6' }">
+          {{ notification.message }}
+        </div>
+      </Transition>
+    </Teleport>
     <!-- Page Header -->
     <Transition name="fade" appear>
       <div class="page-header animate-fade-in">
@@ -9,18 +17,18 @@
         </div>
         <div class="header-right animate-fade-in-up delay-200">
           <div class="date-nav">
-            <button @click="prevDay" class="nav-btn transition-all hover-scale" :disabled="!canGoPrev">
+            <button type="button" @click="prevDay" class="nav-btn transition-all hover-scale" :disabled="!canGoPrev">
               <span>←</span>
             </button>
-            <button @click="nextDay" class="nav-btn transition-all hover-scale" :disabled="!canGoNext">
+            <button type="button" @click="nextDay" class="nav-btn transition-all hover-scale" :disabled="!canGoNext">
               <span>→</span>
             </button>
             <input type="date" v-model="selectedDate" @change="loadSlots" class="date-input transition-colors" />
-            <button @click="goToToday" class="btn btn-sm btn-secondary hover-scale hover-glow">
+            <button type="button" @click="goToToday" class="btn btn-sm btn-secondary hover-scale hover-glow">
               <span>Today</span>
             </button>
           </div>
-          <button @click="openCreateModal" class="btn btn-primary hover-scale hover-glow">
+          <button type="button" @click="openCreateModal" class="btn btn-primary hover-scale hover-glow">
             <span>+ Quick Book</span>
           </button>
         </div>
@@ -38,7 +46,7 @@
     </Transition>
 
     <Transition name="fade" appear>
-      <div v-else class="schedule-container" v-show="!loading">
+      <div v-if="!loading" class="schedule-container">
         <!-- Date Header -->
         <div class="date-header animate-fade-in-up">
           <h2>{{ formattedDate }}</h2>
@@ -105,27 +113,29 @@
             </div>
             
             <div class="cell actions-col">
-              <button v-if="slot.available" @click.stop="quickBook(idx)" class="action-btn book-btn" title="Quick Book">
+              <button type="button" v-if="slot.available" @click.stop="openQuickBook(idx)" class="action-btn book-btn" title="Quick Book">
                 <span>📅</span>
               </button>
-              <button v-if="slot.booked" @click.stop="viewBooking(slot)" class="action-btn view-btn" title="View Booking">
+              <button type="button" v-if="slot.booked" @click.stop="viewBooking(slot)" class="action-btn view-btn" title="View Booking">
                 <span>👁️</span>
               </button>
-              <button v-if="slot.booked" @click.stop="rescheduleSlot(idx)" class="action-btn reschedule-btn" title="Reschedule">
+              <button type="button" v-if="slot.booked" @click.stop="rescheduleSlot(idx)" class="action-btn reschedule-btn" title="Reschedule">
                 <span>🔄</span>
               </button>
             </div>
           </div>
+            </TransitionGroup>
         </div>
       </div>
+      </Transition>
 
       <!-- Bulk Actions -->
       <div class="bulk-actions" v-if="selectedSlots.length > 0">
         <p>Selected: {{ selectedSlots.length }} slot(s)</p>
-        <button @click="blockSlots" class="btn btn-secondary" :disabled="loading">
+        <button type="button" @click="blockSlots" class="btn btn-secondary" :disabled="loading">
           <span>🚫 Block Selected</span>
         </button>
-        <button @click="clearSelection" class="btn btn-secondary">
+        <button type="button" @click="clearSelection" class="btn btn-secondary">
           <span>✕ Clear Selection</span>
         </button>
       </div>
@@ -141,7 +151,7 @@
           <select v-model="endTime" class="time-select">
             <option v-for="time in availableTimes" :key="time" :value="time">{{ time }}</option>
           </select>
-          <button @click="findAvailableRange" class="btn btn-primary" :disabled="!startTime || !endTime">
+          <button type="button" @click="findAvailableRange" class="btn btn-primary" :disabled="!startTime || !endTime">
             <span>🔍 Find Availability</span>
           </button>
         </div>
@@ -161,7 +171,7 @@
           
           <div v-if="recurringType !== 'none' && recurringType !== 'custom'" class="recurring-options">
             <input type="number" v-model="recurringCount" min="1" max="52" placeholder="Occurrences" class="recurring-input" />
-            <button @click="createRecurringBooking" class="btn btn-primary" :disabled="!recurringType || recurringCount < 1">
+            <button type="button" @click="createRecurringBooking" class="btn btn-primary" :disabled="!recurringType || recurringCount < 1">
               <span>🔄 Create Recurring</span>
             </button>
           </div>
@@ -174,7 +184,7 @@
               <option value="every-monday">Every Monday</option>
               <option value="every-friday">Every Friday</option>
             </select>
-            <button @click="createRecurringBooking" class="btn btn-primary" :disabled="!customRecurring">
+            <button type="button" @click="createRecurringBooking" class="btn btn-primary" :disabled="!customRecurring">
               <span>🔄 Create Custom</span>
             </button>
           </div>
@@ -195,18 +205,19 @@
               <p class="weekday">{{ formatDate(date.date, 'weekday') }}</p>
               <p class="slots-count">{{ date.available_slots.length }} slots available</p>
             </div>
-            <button class="book-now-btn">Book Now</button>
+            <button type="button" class="book-now-btn">Book Now</button>
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </Transition>
 
     <!-- Quick Book Modal -->
     <div v-if="showQuickBookModal" class="modal-overlay" @click="closeQuickBookModal">
       <div class="modal" @click.stop>
         <div class="modal-header" style="background: #10b981">
           <h3>Quick Book</h3>
-          <button @click="closeQuickBookModal" class="modal-close">✕</button>
+          <button type="button" @click="closeQuickBookModal" class="modal-close">✕</button>
         </div>
         
         <div class="modal-body">
@@ -241,10 +252,10 @@
         </div>
 
         <div class="modal-footer">
-          <button @click="confirmQuickBook" class="btn btn-primary" :disabled="!quickBook.title">
+          <button type="button" @click="confirmQuickBook" class="btn btn-primary" :disabled="!quickBook.title">
             <span>✅ Confirm Booking</span>
           </button>
-          <button @click="closeQuickBookModal" class="btn btn-secondary">
+          <button type="button" @click="closeQuickBookModal" class="btn btn-secondary">
             <span>Cancel</span>
           </button>
         </div>
@@ -256,7 +267,7 @@
       <div class="modal" @click.stop>
         <div class="modal-header" :style="{ background: selectedBooking?.color || '#3b82f6' }">
           <h3>{{ selectedBooking?.title }}</h3>
-          <button @click="closeBookingModal" class="modal-close">✕</button>
+          <button type="button" @click="closeBookingModal" class="modal-close">✕</button>
         </div>
         
         <div class="modal-body">
@@ -311,13 +322,13 @@
         </div>
 
         <div class="modal-footer">
-          <button @click="rescheduleBooking" class="btn btn-secondary">
+          <button type="button" @click="rescheduleBooking" class="btn btn-secondary">
             <span>🔄 Reschedule</span>
           </button>
-          <button @click="cancelBooking" class="btn btn-danger">
+          <button type="button" @click="cancelBooking" class="btn btn-danger">
             <span>❌ Cancel Booking</span>
           </button>
-          <button @click="closeBookingModal" class="btn btn-secondary">
+          <button type="button" @click="closeBookingModal" class="btn btn-secondary">
             <span>Close</span>
           </button>
         </div>
@@ -329,7 +340,7 @@
       <div class="modal" @click.stop>
         <div class="modal-header" style="background: #f59e0b">
           <h3>Reschedule Booking</h3>
-          <button @click="closeRescheduleModal" class="modal-close">✕</button>
+          <button type="button" @click="closeRescheduleModal" class="modal-close">✕</button>
         </div>
         
         <div class="modal-body">
@@ -349,7 +360,7 @@
           <div class="available-slots-preview" v-if="rescheduleAvailable.length > 0">
             <h4>Available Slots on {{ rescheduleData.date }}</h4>
             <div class="slot-chips">
-              <button v-for="slot in rescheduleAvailable" :key="slot.time" 
+              <button type="button" v-for="slot in rescheduleAvailable" :key="slot.time" 
                 @click="selectRescheduleSlot(slot)" 
                 class="slot-chip"
                 :class="{ selected: rescheduleData.start_time === slot.time }">
@@ -360,10 +371,10 @@
         </div>
 
         <div class="modal-footer">
-          <button @click="confirmReschedule" class="btn btn-primary" :disabled="!rescheduleData.date || !rescheduleData.start_time || !rescheduleData.end_time">
+          <button type="button" @click="confirmReschedule" class="btn btn-primary" :disabled="!rescheduleData.date || !rescheduleData.start_time || !rescheduleData.end_time">
             <span>✅ Confirm Reschedule</span>
           </button>
-          <button @click="closeRescheduleModal" class="btn btn-secondary">
+          <button type="button" @click="closeRescheduleModal" class="btn btn-secondary">
             <span>Cancel</span>
           </button>
         </div>
@@ -382,6 +393,13 @@ const bookingStore = useBookingStore()
 const themeStore = useThemeStore()
 
 const { slots, loading } = storeToRefs(bookingStore)
+
+// Notification system
+const notification = ref({ show: false, message: '', type: 'info' })
+function showNotification(message, type = 'info') {
+  notification.value = { show: true, message, type }
+  setTimeout(() => { notification.value.show = false }, 3000)
+}
 
 // State
 const selectedDate = ref(new Date().toISOString().split('T')[0])
@@ -607,7 +625,7 @@ const closeQuickBookModal = () => {
   }
 }
 
-const quickBook = () => {
+const openQuickBook = () => {
   const slotIndex = selectedSlot.value
   if (slotIndex === null || !timeSlots.value[slotIndex]?.available) return
   
@@ -646,7 +664,7 @@ const confirmQuickBook = async () => {
     await loadSlots()
   } catch (error) {
     console.error('Failed to create booking:', error)
-    alert('Failed to create booking. Please try again.')
+    showNotification('Failed to create booking. Please try again.', 'error')
   }
 }
 
@@ -741,7 +759,7 @@ const confirmReschedule = async () => {
     await loadSlots()
   } catch (error) {
     console.error('Failed to reschedule:', error)
-    alert('Failed to reschedule. Please try again.')
+    showNotification('Failed to reschedule. Please try again.', 'error')
   }
 }
 
@@ -771,7 +789,7 @@ const cancelBooking = async () => {
     await loadSlots()
   } catch (error) {
     console.error('Failed to cancel booking:', error)
-    alert('Failed to cancel booking. Please try again.')
+    showNotification('Failed to cancel booking. Please try again.', 'error')
   }
 }
 
@@ -783,7 +801,7 @@ const findAvailableRange = async () => {
     if (response.ok) {
       const data = await response.json()
       if (data.success) {
-        alert(`Found ${data.available ? 'available' : 'no available'} slots for the selected range`)
+        showNotification(`Found ${data.available ? 'available' : 'no available'} slots for the selected range`, data.available ? 'success' : 'info')
       }
     }
   } catch (error) {
@@ -834,11 +852,11 @@ const createRecurringBooking = async () => {
       await bookingStore.createBooking(booking)
     }
     
-    alert(`Created ${bookings.length} recurring bookings`)
+    showNotification(`Created ${bookings.length} recurring bookings`, 'success')
     await loadSlots()
   } catch (error) {
     console.error('Failed to create recurring bookings:', error)
-    alert('Failed to create recurring bookings. Please try again.')
+    showNotification('Failed to create recurring bookings. Please try again.', 'error')
   }
 }
 
@@ -874,7 +892,7 @@ const blockSlots = async () => {
   if (selectedSlots.value.length === 0) return
   
   // This would typically call an API to block/unblock slots
-  alert(`Would block ${selectedSlots.value.length} slots`)
+  showNotification(`Would block ${selectedSlots.value.length} slots`, 'info')
   clearSelection()
 }
 

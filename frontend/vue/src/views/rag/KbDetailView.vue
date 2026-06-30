@@ -8,7 +8,7 @@
       </div>
       <div class="flex gap-3">
         <router-link :to="`/rag/kb/${kb.id}/chat`" class="btn btn-primary">💬 Chat with KB</router-link>
-        <button class="btn btn-secondary" @click="showAddDoc = true">+ Add Document</button>
+        <button type="button" class="btn btn-secondary" @click="showAddDoc = true">+ Add Document</button>
       </div>
     </div>
 
@@ -24,7 +24,7 @@
       <div class="card">
         <div class="card-header">
           <h3>Documents</h3>
-          <button class="btn btn-ghost btn-sm" @click="showAddDoc = true">+ Add</button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="showAddDoc = true">+ Add</button>
         </div>
         <div class="card-body">
           <div v-for="doc in documents" :key="doc.id" class="doc-row">
@@ -63,7 +63,7 @@
         <div class="modal">
           <div class="modal-header">
             <h2>Add Document</h2>
-            <button class="btn btn-ghost btn-sm" @click="showAddDoc = false">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showAddDoc = false">✕</button>
           </div>
           <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -97,8 +97,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showAddDoc = false">Cancel</button>
-            <button class="btn btn-primary" @click="addDocument">Add Document</button>
+            <button type="button" class="btn btn-secondary" @click="showAddDoc = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="addDocument">Add Document</button>
           </div>
         </div>
       </div>

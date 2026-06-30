@@ -2,7 +2,7 @@
   <div class="aichat-view animate-fadeIn">
     <div class="page-header">
       <h1>AI Chat</h1>
-      <button class="btn btn-primary" @click="showNewSession = true">+ New Chat</button>
+      <button type="button" class="btn btn-primary" @click="showNewSession = true">+ New Chat</button>
     </div>
 
     <div class="grid grid-4" style="margin-bottom: 24px;">
@@ -62,7 +62,7 @@
         <div class="chat-input-area">
           <div class="chat-input-wrapper">
             <textarea v-model="inputText" class="chat-input" placeholder="Ask me anything..." @keydown.enter.exact.prevent="send" rows="1"></textarea>
-            <button class="btn btn-primary send-btn" @click="send" :disabled="!inputText.trim() || sending">➤</button>
+            <button type="button" class="btn btn-primary send-btn" @click="send" :disabled="!inputText.trim() || sending">➤</button>
           </div>
         </div>
       </div>
@@ -85,7 +85,7 @@
                 <td>{{ session.messages_count || 0 }}</td>
                 <td style="color: var(--theme-textSecondary);">{{ session.time }}</td>
                 <td>
-                  <button class="btn btn-primary btn-sm" @click="selectSession(session)">Open →</button>
+                  <button type="button" class="btn btn-primary btn-sm" @click="selectSession(session)">Open →</button>
                 </td>
               </tr>
             </tbody>
@@ -100,7 +100,7 @@
         <div class="modal">
           <div class="modal-header">
             <h2>New Chat Session</h2>
-            <button class="btn btn-ghost btn-sm" @click="showNewSession = false">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showNewSession = false">✕</button>
           </div>
           <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -133,8 +133,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showNewSession = false">Cancel</button>
-            <button class="btn btn-primary" @click="createSession">Start Chat</button>
+            <button type="button" class="btn btn-secondary" @click="showNewSession = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="createSession">Start Chat</button>
           </div>
         </div>
       </div>

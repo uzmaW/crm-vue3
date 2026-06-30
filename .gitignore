@@ -1,52 +1,73 @@
-# yii console commands
+# Yii2
 /yii
 /yii_test
 /yii_test.bat
+/runtime
+/frontend/runtime
+/backend/runtime
+/console/runtime
 
-# phpstorm project files
-.idea
-
-# visual studio code project files
-.vscode
-
-# netbeans project files
-nbproject
-
-# zend studio for eclipse project files
-.buildpath
-.project
-.settings
-
-# windows thumbnail cache
-Thumbs.db
-
-# composer vendor dir
+# Composer
 /vendor
+/composer.phar
+/composer.lock
 
-# composer itself is not needed
-composer.phar
-composer.lock
-
-# Mac DS_Store Files
-.DS_Store
-
-# node
-/node_modules
-/package.json
-/package-lock.json
-
-# phpunit itself is not needed
-phpunit.phar
-# local phpunit config
-/phpunit.xml
-
-# vagrant runtime
-/.vagrant
-
-# ignore generated files
+# Frontend generated files
 /frontend/web/index.php
 /frontend/web/index-test.php
 /frontend/web/robots.txt
 /backend/web/index.php
 /backend/web/index-test.php
 /backend/web/robots.txt
+/frontend/web/uploads/
+
+# Vue / Node
+/node_modules
+/frontend/vue/node_modules
+/frontend/vue/dist
+/package.json
+/package-lock.json
+/frontend/vue/package-lock.json
+
+# Build output
+/frontend/web/vue/assets/
+/frontend/web/vue/index.html
+/frontend/web/vue/.vite/
+
+# Environment / Secrets
+.env
+.env.*
+*.local
+newjune2026.txt
+
+# IDE
+.idea
+.vscode
+.nbproject
+.buildpath
+.project
+.settings
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+/runtime/logs/
+
+# PHPUnit
+/phpunit.xml
+phpunit.phar
+
+# Vagrant
+/.vagrant
+
+# Misc
+*.bak
+*.tmp
+*.cache

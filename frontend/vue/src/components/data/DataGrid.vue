@@ -16,7 +16,7 @@
             :placeholder="searchPlaceholder || 'Search...'"
             @input="debounceSearch"
           />
-          <button v-if="searchQuery" @click="clearSearch" class="clear-btn">✕</button>
+          <button type="button" v-if="searchQuery" @click="clearSearch" class="clear-btn">✕</button>
         </div>
         
         <!-- Filters -->
@@ -37,7 +37,7 @@
     <!-- Grid Toolbar -->
     <div class="grid-toolbar" v-if="toolbar">
       <div class="toolbar-left">
-        <button 
+        <button type="button" 
           v-if="selectable" 
           @click="selectAll" 
           class="btn btn-sm"
@@ -46,7 +46,7 @@
           <span v-if="allSelected">✓ Deselect All</span>
           <span v-else>✓ Select All</span>
         </button>
-        <button v-if="selectable && selectedRows.length > 0" @click="deselectAll" class="btn btn-sm btn-secondary">
+        <button type="button" v-if="selectable && selectedRows.length > 0" @click="deselectAll" class="btn btn-sm btn-secondary">
           Clear Selection ({{ selectedRows.length }})
         </button>
       </div>
@@ -155,7 +155,7 @@
         </span>
       </div>
       <div class="pagination-center">
-        <button 
+        <button type="button" 
           @click="prevPage" 
           :disabled="!hasPrevPage"
           class="btn btn-sm"
@@ -172,7 +172,7 @@
             :max="totalPages"
           /> of {{ totalPages }}
         </span>
-        <button 
+        <button type="button" 
           @click="nextPage" 
           :disabled="!hasNextPage"
           class="btn btn-sm"

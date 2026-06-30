@@ -3,8 +3,8 @@
     <div class="page-header">
       <h1>CRM Overview</h1>
       <div class="flex gap-3">
-        <button class="btn btn-secondary btn-sm">📥 Export</button>
-        <button class="btn btn-primary btn-sm">+ New Deal</button>
+        <button type="button" class="btn btn-secondary btn-sm" @click="exportData">📥 Export</button>
+        <router-link to="/crm/deals" class="btn btn-primary btn-sm">+ New Deal</router-link>
       </div>
     </div>
 
@@ -63,7 +63,21 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { formatCurrency } from '../composables/useFormatters'
+
+const router = useRouter()
+
+function exportData() {
+  const data = JSON.stringify({ stats: crmStats.value, pipeline: pipeline.value }, null, 2)
+  const blob = new Blob([data], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'crm-export.json'
+  a.click()
+  URL.revokeObjectURL(url)
+}
 
 const crmStats = ref([
   { icon: '👤', value: '2,847', label: 'Total Contacts' },

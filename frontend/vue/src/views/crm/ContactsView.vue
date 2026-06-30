@@ -7,7 +7,7 @@
           <span class="search-icon">🔍</span>
           <input v-model="search" class="input" placeholder="Search contacts..." />
         </div>
-        <button class="btn btn-primary" @click="showModal = true">+ Add Contact</button>
+        <button type="button" class="btn btn-primary" @click="showModal = true">+ Add Contact</button>
       </div>
     </div>
 
@@ -44,8 +44,8 @@
               </td>
               <td>
                 <div class="flex gap-2">
-                  <button class="btn btn-ghost btn-sm">✏️</button>
-                  <button class="btn btn-ghost btn-sm" style="color: var(--theme-danger);">🗑️</button>
+                  <button type="button" class="btn btn-ghost btn-sm" @click="editContact(contact)">✏️</button>
+                  <button type="button" class="btn btn-ghost btn-sm" style="color: var(--theme-danger);" @click="deleteContact(contact.id)">🗑️</button>
                 </div>
               </td>
             </tr>
@@ -60,7 +60,7 @@
         <div class="modal">
           <div class="modal-header">
             <h2>Add Contact</h2>
-            <button class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="showModal = false">✕</button>
           </div>
           <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -83,8 +83,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" @click="showModal = false">Cancel</button>
-            <button class="btn btn-primary" @click="addContact">Add Contact</button>
+            <button type="button" class="btn btn-secondary" @click="showModal = false">Cancel</button>
+            <button type="button" class="btn btn-primary" @click="addContact">Add Contact</button>
           </div>
         </div>
       </div>
@@ -121,6 +121,17 @@ function addContact() {
     contacts.value.push({ id: Date.now(), ...newContact.value, status: 'active' })
     newContact.value = { name: '', email: '', company: '', phone: '' }
     showModal.value = false
+  }
+}
+
+function editContact(contact) {
+  newContact.value = { name: contact.name, email: contact.email, company: contact.company, phone: contact.phone }
+  showModal.value = true
+}
+
+function deleteContact(id) {
+  if (confirm('Delete this contact?')) {
+    contacts.value = contacts.value.filter(c => c.id !== id)
   }
 }
 </script>

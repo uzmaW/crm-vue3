@@ -106,6 +106,12 @@ return [
                 'api/rag/chats/<chatId>/messages' => 'api/rag/messages',
                 'api/rag/chats/<chatId>/send' => 'api/rag/send',
                 'api/rag/search' => 'api/rag/search',
+                // User Management API
+                'api/users' => 'api/users/index',
+                'api/users/<id>' => 'api/users/view',
+                'api/roles' => 'api/roles/index',
+                'api/roles/<id>' => 'api/roles/view',
+                'api/permissions' => 'api/roles/permissions',
             ],
         ],
     ],
